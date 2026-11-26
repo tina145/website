@@ -979,8 +979,8 @@ a.ak-item:hover .ak-go { text-shadow: 0 0 10px var(--accent-glow); }
     max-height: 0; overflow: hidden;
     transition: max-height 0.3s ease;
   }
-  /* 12 项导航（2026-10-16 又加了「工具」）需要 ~760px；历次：7 项 420 / 8 项 520 / 9 项 580 / 10 项 640 / 11 项 700 / 12 项 760 */
-  .nav-links.open { max-height: 760px; }
+  /* 13 项导航（2026-11-26 又加了「宽带装维」）需要 ~820px；历次：7 项 420 / 8 项 520 / 9 项 580 / 10 项 640 / 11 项 700 / 12 项 760 / 13 项 820 */
+  .nav-links.open { max-height: 820px; }
   .nav-links li { padding: 0.9rem 1.5rem; border-top: 1px solid rgba(111, 168, 255, 0.12); }
 
   /* 移动端：整页固定背景层的星空图会被放大裁切，把取景挪到偏右（角色在图的右侧） */

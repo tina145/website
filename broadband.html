@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宽带装维 · tina的小窝</title>
+  <meta name="description" content="宽带装维相关的内容，之后慢慢填。" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- 站点图标（由 avatar.png 缩放生成） -->
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+
+  <!-- 分享卡片：QQ / 微信 / B站 / 微博 抓的就是这些 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="tina的小窝" />
+  <meta property="og:title" content="宽带装维 · tina的小窝" />
+  <meta property="og:description" content="宽带装维相关的内容，之后慢慢填。" />
+  <meta property="og:url" content="https://tina-9yg.pages.dev/broadband" />
+  <meta property="og:image" content="https://tina-9yg.pages.dev/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="星空下的兽耳娘插画" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 顶栏：只在窄屏出现（宽屏由左侧导航接管），窄屏保留汉堡菜单 -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav-logo" href="index.html">✦ <span>tina的小窝</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="about.html">关于我</a></li>
+        <li><a href="gal.html">galgame</a></li>
+        <li><a href="yugioh.html">游戏王</a></li>
+        <li><a href="minigames.html">小游戏</a></li>
+        <li><a href="karaoke.html">卡拉OK</a></li>
+        <li><a href="apikey.html">API KEY</a></li>
+        <li><a href="aihistory.html">AI发展历程</a></li>
+        <li><a href="learning.html">学习视频</a></li>
+        <li><a href="aigenvideo.html">AI生成视频</a></li>
+        <li><a href="tools.html">工具</a></li>
+        <li><a href="broadband.html">宽带装维</a></li>
+        <li><a href="contact.html">联系</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 左侧导航：桌面端就是全站的主导航（顶栏只在窄屏出现，见 style.css）
+       站点是分页的，每个页面是独立文件，所以「当前是哪一页」直接写死在 HTML 里
+       （is-active + aria-current），不靠 JS 判断 -->
+  <nav class="side-index" id="sideIndex" aria-label="站点导航">
+    <a class="side-index-logo" href="index.html">✦ <span>tina的小窝</span></a>
+    <ul class="side-index-list">
+      <li><a class="side-index-link" href="index.html">主页</a></li>
+      <li><a class="side-index-link" href="about.html">关于我</a></li>
+      <li><a class="side-index-link" href="gal.html">galgame</a></li>
+      <li><a class="side-index-link" href="yugioh.html">游戏王</a></li>
+      <li><a class="side-index-link" href="minigames.html">小游戏</a></li>
+      <li><a class="side-index-link" href="karaoke.html">卡拉OK</a></li>
+      <li><a class="side-index-link" href="apikey.html">API KEY</a></li>
+      <li><a class="side-index-link" href="aihistory.html">AI发展历程</a></li>
+      <li><a class="side-index-link" href="learning.html">学习视频</a></li>
+      <li><a class="side-index-link" href="aigenvideo.html">AI生成视频</a></li>
+      <li><a class="side-index-link" href="tools.html">工具</a></li>
+      <li><a class="side-index-link is-active" href="broadband.html" aria-current="page">宽带装维</a></li>
+      <li><a class="side-index-link" href="contact.html">联系</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- 宽带装维：2026-11-26 新建的第 13 个分区。
+         先只搭骨架，内容留给 tina 之后自己填；没有数据文件、没有渲染脚本。 -->
+    <section class="section" id="broadband">
+      <div class="container">
+        <h2 class="section-title">宽带装维 <span class="title-star">✦</span></h2>
+
+        <div class="todo-box">
+          <p class="todo-title">待填写</p>
+          <p class="todo-hint">这一页还空着，宽带装维相关的内容之后慢慢填。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 tina · Made with ✦ under a starry night</p>
+    </div>
+  </footer>
+
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc39219d9144c998ec463622b964f8"}'></script><!-- End Cloudflare Web Analytics -->
+  <script src="script.js"></script>
+</body>
+</html>
