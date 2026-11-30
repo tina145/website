@@ -19,10 +19,12 @@
 | `/learning` | `learning.html` | 学习视频卡片墙，点一张打开 B站 |
 | `/aigenvideo` | `aigenvideo.html` | AI 生成视频卡片墙，点一张打开 B站 |
 | `/tools` | `tools.html` | 工具入口：ClashCloud 用户中心 / Ollama 官网 / Clash Verge Rev 下载 |
-| `/broadband` | `broadband.html` | 宽带装维：先搭骨架，内容待填写 |
+| `/broadband` | `broadband.html` | 宽带装维：课程入口，进入 `/broadband/course/` 讲义 |
 | `/contact` | `contact.html` | 联系方式 |
 
 带 `.html` 的地址（例如 `/about.html`）由 Cloudflare Pages 用 308 跳到上表的干净地址。
+
+`/broadband/course/`：宽带装维课程讲义子页，从 `/broadband` 的卡片进入，不在左侧导航单独占一项。
 
 ## 文件结构
 
@@ -37,7 +39,7 @@
   - `learning.js` → 学习视频卡片墙
   - `aigenvideo.js` → AI 生成视频卡片墙
 - **渲染脚本**：`yugioh-render.js`、`aihistory-render.js`、`learning-render.js`、`aigenvideo-render.js`
-- **`apikey.html` / `tools.html` / `broadband.html` 没有数据文件**：内容少或还没填，直接写在页面 HTML 里；前两页共用 `style.css` 里的 `.ak-list` / `.ak-item`
+- **`apikey.html` / `tools.html` / `broadband.html` 没有数据文件**：内容少或只是入口，直接写在页面 HTML 里；前两页共用 `style.css` 里的 `.ak-list` / `.ak-item`。**`broadband/course/index.html` 是自包含的讲义子页**，带自己的背景图，不加载站点的 `style.css`。
 - **游戏**：`game2048.js`、`gamegomoku.js`、`gametetris.js`（三个互相独立）
 - **素材**：`avatar.png`、`bg.webp` / `bg-mobile.webp`（整页固定背景，桌面 / 竖屏各一张）、`cover-*.webp`、`og-image.jpg`、favicon 与社交图标
 
@@ -78,3 +80,5 @@ Cloudflare Pages 绑定本仓库，**push 到 `master` 就自动构建上线**�
 代码以 **MIT 许可**开源，全文见 `LICENSE`。
 
 图片素材（`avatar.png`、`bg.png` / `bg.webp` / `bg-mobile.webp`、`cover-*.webp`、`og-image.jpg`、`favicon.ico` / `favicon-32.png`、`apple-touch-icon.png`、`icon-*.png` / `icon-*.ico`）是个人素材，**不随 MIT 一并授权**，转载或商用前请先联系。
+
+`/broadband/course/` 的背景二创图《五人乐队 · 舞台 Live》来自社区（角色原设 ZipZipPipe，图源蓝色大肥鱼），版权归原作者，仅作个人学习展示。

@@ -1,0 +1,5727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宽带装维讲义 · tina的小窝</title>
+  <meta name="description" content="宽带装维 1 对 1 课程：6 课 / 18 个内化点，含 6 份详解讲义与速查卡，只学装维现场用得上的判断。" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- 站点图标（由 avatar.png 缩放生成） -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+  <!-- 分享卡片 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="tina的小窝" />
+  <meta property="og:title" content="宽带装维讲义 · tina的小窝" />
+  <meta property="og:description" content="6 课 / 18 个内化点，含 6 份详解讲义与速查卡。" />
+  <meta property="og:url" content="https://tina-9yg.pages.dev/broadband/course/" />
+  <meta property="og:image" content="https://tina-9yg.pages.dev/og-image.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="星空下的兽耳娘插画" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+
+  <style>
+    /* ================= 基础与变量 ================= */
+    :root {
+      --bg-deep: #141432;
+      --bg-mid: #1e1e4d;
+      --card-bg: rgba(30, 30, 77, 0.55);
+      --accent: #6fa8ff;
+      --accent-glow: rgba(111, 168, 255, 0.45);
+      --text: #f2f3ff;
+      --text-dim: #b9bde0;
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      --bg-photo: url("bg.webp");
+    }
+
+    /* 竖屏换竖版背景：与站点保持一致 */
+    @media (max-aspect-ratio: 1/1) {
+      :root { --bg-photo: url("bg-mobile.webp"); }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--text);
+      background: var(--bg-deep);
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    main { flex: 1 0 auto; }
+
+    /* 整页固定背景层：压暗渐变 → 两团光晕 → 星空图 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 70% at 30% 42%, rgba(16, 16, 44, 0.50), transparent 72%),
+        linear-gradient(90deg,
+          rgba(16, 16, 44, 0.88) 0%,
+          rgba(16, 16, 44, 0.70) 34%,
+          rgba(16, 16, 44, 0.32) 64%,
+          rgba(16, 16, 44, 0.08) 100%),
+        linear-gradient(180deg,
+          rgba(16, 16, 44, 0.40) 0%,
+          rgba(16, 16, 44, 0.32) 48%,
+          rgba(16, 16, 44, 0.64) 100%),
+        radial-gradient(ellipse 80% 50% at 70% -10%, rgba(90, 70, 180, 0.22), transparent),
+        radial-gradient(ellipse 60% 40% at 20% 110%, rgba(60, 80, 200, 0.18), transparent),
+        var(--bg-photo) center 30% / cover no-repeat;
+    }
+
+    .container { width: min(960px, 92%); margin: 0 auto; }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-shadow: 0 0 10px var(--accent-glow); }
+
+    /* ================= 导航 ================= */
+    .site-header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(20, 20, 50, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(111, 168, 255, 0.18);
+    }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.8rem 0;
+    }
+
+    .nav-logo { font-weight: 700; font-size: 1.1rem; color: var(--text); }
+
+    .nav-links { display: flex; gap: 1.4rem; list-style: none; }
+    .nav-links a {
+      color: var(--text-dim); font-weight: 500;
+      transition: color 0.2s, text-shadow 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); text-shadow: 0 0 12px var(--accent-glow); }
+
+    .nav-toggle {
+      display: none; background: none; border: 0; cursor: pointer;
+      padding: 0.4rem;
+    }
+    .nav-toggle span {
+      display: block; width: 24px; height: 2px; margin: 5px 0;
+      background: var(--text); border-radius: 2px;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+    .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ================= 左侧索引 ================= */
+    .side-index {
+      position: fixed;
+      top: 1.2rem;
+      left: max(0.9rem, calc((100vw - 960px) / 2 - 170px));
+      z-index: 90;
+      width: 132px;
+      max-height: calc(100vh - 2.4rem);
+      overflow-y: auto;
+      padding: 0.85rem 0.7rem;
+      background: rgba(20, 20, 50, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(111, 168, 255, 0.22);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .side-index-logo {
+      display: block;
+      margin: 0 0 0.7rem;
+      padding: 0 0.35rem 0.7rem;
+      font-size: 0.9rem; font-weight: 700; color: var(--text);
+      border-bottom: 1px solid rgba(111, 168, 255, 0.18);
+    }
+
+    .side-index-list {
+      display: flex; flex-direction: column; gap: 0.1rem; list-style: none;
+    }
+
+    .side-index-link {
+      position: relative; display: block;
+      padding: 0.32rem 0.5rem 0.32rem 0.85rem;
+      font-size: 0.86rem; color: var(--text-dim);
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s, text-shadow 0.2s;
+    }
+    .side-index-link::before {
+      content: ""; position: absolute; left: 0; top: 50%;
+      width: 2px; height: 0.85em; border-radius: 2px;
+      transform: translateY(-50%);
+      background: rgba(111, 168, 255, 0.3);
+      transition: background 0.2s, box-shadow 0.2s, height 0.2s;
+    }
+    .side-index-link:hover { color: var(--text); background: rgba(111, 168, 255, 0.1); }
+    .side-index-link.is-active { color: var(--text); text-shadow: 0 0 12px var(--accent-glow); }
+    .side-index-link.is-active::before {
+      height: 1.15em; background: var(--accent); box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* ================= 首屏 ================= */
+    .hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex; align-items: center;
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 62%; }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.1rem;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+    .back-link:hover { color: var(--accent); }
+
+    .hero-kicker {
+      color: var(--accent); letter-spacing: 0.15em;
+      font-weight: 600; font-size: 0.85rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      margin: 0.4rem 0;
+      text-shadow: 0 0 18px var(--accent-glow), 0 2px 8px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-tagline {
+      color: var(--text); font-size: 1.1rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      max-width: 36rem;
+    }
+
+    .hero-meta {
+      margin-top: 0.9rem;
+      color: var(--text-dim); font-size: 0.86rem;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    .hero-actions { display: flex; gap: 1rem; margin-top: 1.6rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-block; padding: 0.7rem 1.6rem;
+      border-radius: 999px; font-weight: 600;
+      transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn-glow {
+      background: var(--accent); color: #101028;
+      box-shadow: 0 0 18px var(--accent-glow);
+    }
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px var(--accent-glow);
+      text-shadow: none;
+    }
+    .btn-ghost {
+      border: 1.5px solid var(--accent); color: var(--text);
+      background: rgba(16, 16, 44, 0.5);
+    }
+    .btn-ghost:hover { background: rgba(111, 168, 255, 0.22); transform: translateY(-2px); }
+
+    /* ================= 区块 ================= */
+    .section { padding: 4.5rem 0; }
+    .section, .hero { scroll-margin-top: 80px; }
+
+    .section-title {
+      font-size: 1.7rem; margin-bottom: 1.6rem;
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+    .title-star { color: var(--accent); }
+
+    .section-lead {
+      color: var(--text-dim);
+      margin: -0.8rem 0 1.5rem;
+      max-width: 44rem;
+    }
+
+    /* ================= 卡片 ================= */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(111, 168, 255, 0.22);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.6rem;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(111, 168, 255, 0.5);
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.45), 0 0 20px var(--accent-glow);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+    }
+    .card h3 { margin-bottom: 0.5rem; color: var(--text); }
+    .card p { color: var(--text-dim); }
+
+    /* ================= 概览统计 ================= */
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 1.6rem;
+      margin-bottom: 1.6rem;
+    }
+    .stat {
+      display: flex; align-items: baseline; gap: 0.4rem;
+      color: var(--text-dim); font-size: 0.88rem;
+    }
+    .stat b {
+      font-size: 1.5rem; color: var(--accent);
+      text-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    /* ================= 课程地图 ================= */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .course-card {
+      display: flex; flex-direction: column;
+      min-height: 100%;
+    }
+
+    .course-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.6rem; margin-bottom: 0.7rem;
+    }
+
+    .course-code {
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .badge {
+      font-size: 0.72rem; line-height: 1.5;
+      padding: 0.1rem 0.6rem; border-radius: 999px;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .badge-done {
+      color: #8fe3b0; border-color: rgba(143, 227, 176, 0.35);
+      background: rgba(143, 227, 176, 0.1);
+    }
+    .badge-current {
+      color: #ffd27a; border-color: rgba(255, 210, 122, 0.4);
+      background: rgba(255, 210, 122, 0.1);
+    }
+    .badge-todo {
+      color: var(--text-dim); border-color: rgba(185, 189, 224, 0.25);
+      background: rgba(185, 189, 224, 0.06);
+    }
+
+    .course-card h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
+
+    .course-points {
+      color: var(--text-dim); font-size: 0.9rem;
+    }
+
+    .course-note {
+      margin-top: auto; padding-top: 0.9rem;
+      font-size: 0.78rem; color: var(--text-dim); opacity: 0.85;
+    }
+
+    /* ================= 学习进度 ================= */
+    .progress-card { padding: 1.6rem; }
+
+    .progress-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      gap: 1rem; flex-wrap: wrap; margin-bottom: 0.7rem;
+    }
+    .progress-head h3 { margin: 0; }
+    .progress-num { color: var(--text-dim); font-size: 0.9rem; }
+    .progress-num b { color: var(--accent); font-size: 1.2rem; }
+
+    .progress-track {
+      height: 10px; border-radius: 999px; overflow: hidden;
+      background: rgba(111, 168, 255, 0.12);
+      border: 1px solid rgba(111, 168, 255, 0.18);
+    }
+    .progress-fill {
+      height: 100%; width: 33.33%;
+      background: linear-gradient(90deg, var(--accent), #9d7bff);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .progress-note {
+      margin-top: 0.8rem; color: var(--text-dim); font-size: 0.86rem;
+    }
+
+    .lesson-list {
+      list-style: none; margin-top: 1.6rem;
+      display: grid; gap: 0.5rem;
+    }
+    .lesson-row {
+      display: flex; align-items: baseline; gap: 0.7rem;
+      padding: 0.55rem 0.2rem;
+      border-bottom: 1px solid rgba(111, 168, 255, 0.1);
+      font-size: 0.9rem;
+    }
+    .lesson-row:last-child { border-bottom: 0; }
+    .lesson-row .code {
+      flex: 0 0 2.4rem; color: var(--accent); font-weight: 700;
+      font-size: 0.78rem; letter-spacing: 0.08em;
+    }
+    .lesson-row .name { flex: 1; color: var(--text); }
+    .lesson-row .state { color: var(--text-dim); font-size: 0.8rem; white-space: nowrap; }
+    .lesson-row.is-current .name { color: #ffd27a; }
+    .lesson-row.is-done .state { color: #8fe3b0; }
+
+    /* ================= 讲义 ================= */
+    .course-note a { color: var(--accent); font-weight: 600; }
+    .course-note a:hover { text-shadow: 0 0 10px var(--accent-glow); }
+
+    .lesson-tabs {
+      display: flex; flex-wrap: wrap; gap: 0.45rem;
+      margin-bottom: 1.2rem;
+      padding: 0.45rem;
+      background: rgba(16, 16, 44, 0.55);
+      border: 1px solid rgba(111, 168, 255, 0.18);
+      border-radius: 999px;
+      backdrop-filter: blur(12px);
+    }
+    .lesson-tab {
+      font: inherit; font-size: 0.82rem; cursor: pointer;
+      padding: 0.4rem 0.85rem; border-radius: 999px;
+      color: var(--text-dim); background: transparent;
+      border: 1px solid transparent;
+      transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .lesson-tab:hover { color: var(--text); background: rgba(111, 168, 255, 0.12); }
+    .lesson-tab.is-active {
+      color: #101028; background: var(--accent); border-color: var(--accent);
+      box-shadow: 0 0 14px var(--accent-glow); font-weight: 700;
+    }
+    .lesson-tab:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+    .lesson-panel {
+      padding: 1.5rem;
+      background: linear-gradient(180deg, rgba(18, 18, 46, 0.88), rgba(14, 14, 38, 0.82));
+      border: 1px solid rgba(111, 168, 255, 0.22);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+    }
+    .lesson-panel[hidden] { display: none; }
+
+    .lesson-content { color: var(--text-dim); font-size: 0.95rem; }
+    .lesson-content h3 {
+      font-size: 1.45rem; line-height: 1.4; color: var(--text);
+      margin: 0 0 1rem; text-shadow: 0 0 12px var(--accent-glow);
+    }
+    .lesson-content h4 {
+      font-size: 1.12rem; color: var(--text);
+      margin: 2rem 0 0.6rem; padding-top: 0.9rem;
+      border-top: 1px solid rgba(111, 168, 255, 0.14);
+    }
+    .lesson-content h5 { font-size: 1rem; color: var(--accent); margin: 1.4rem 0 0.4rem; }
+    .lesson-content h6 { font-size: 0.92rem; color: var(--text); margin: 1.1rem 0 0.3rem; }
+    .lesson-content h4, .lesson-content h5 { scroll-margin-top: 90px; }
+    .lesson-content p { margin: 0.6rem 0; }
+    .lesson-content strong { color: var(--text); }
+    .lesson-content ul, .lesson-content ol { margin: 0.5rem 0 0.8rem 1.4rem; }
+    .lesson-content li { margin: 0.25rem 0; }
+    .lesson-content li.task {
+      list-style: none; margin-left: -1.2rem;
+      display: flex; gap: 0.5rem; align-items: flex-start;
+    }
+    .lesson-content li.task .box {
+      flex: 0 0 auto; width: 14px; height: 14px; margin-top: 0.35rem;
+      border: 1px solid var(--accent); border-radius: 3px;
+      background: rgba(111, 168, 255, 0.08);
+    }
+    .lesson-content blockquote {
+      margin: 0.9rem 0; padding: 0.65rem 0.95rem;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: rgba(111, 168, 255, 0.07);
+      color: var(--text-dim);
+    }
+    .lesson-content blockquote p { margin: 0.2rem 0; }
+    .lesson-content code {
+      font-family: ui-monospace, Consolas, "Courier New", monospace;
+      font-size: 0.88em; color: #cfe0ff;
+      background: rgba(111, 168, 255, 0.12);
+      padding: 0.1em 0.35em; border-radius: 4px;
+    }
+    .lesson-content pre {
+      margin: 0.8rem 0 1.1rem; padding: 0.95rem 1.05rem;
+      background: rgba(8, 8, 26, 0.78);
+      border: 1px solid rgba(111, 168, 255, 0.18);
+      border-radius: 10px;
+      overflow-x: auto;
+      line-height: 1.55;
+    }
+    .lesson-content pre code {
+      background: none; padding: 0; color: #dce6ff; font-size: 0.84rem;
+    }
+    .table-wrap { overflow-x: auto; margin: 0.8rem 0 1.1rem; }
+    .lesson-content table {
+      width: 100%; border-collapse: collapse;
+      font-size: 0.88rem; min-width: 32rem;
+    }
+    .lesson-content th, .lesson-content td {
+      border: 1px solid rgba(111, 168, 255, 0.18);
+      padding: 0.45rem 0.55rem; text-align: left; vertical-align: top;
+    }
+    .lesson-content th { background: rgba(111, 168, 255, 0.12); color: var(--text); }
+    .lesson-content tr:nth-child(even) td { background: rgba(111, 168, 255, 0.03); }
+    .lesson-content hr { border: 0; border-top: 1px solid rgba(111, 168, 255, 0.15); margin: 1.8rem 0; }
+
+    .lesson-toc {
+      margin: 0 0 1.2rem; padding: 0.7rem 0.95rem;
+      border: 1px solid rgba(111, 168, 255, 0.18);
+      border-radius: 10px;
+      background: rgba(111, 168, 255, 0.05);
+    }
+    .lesson-toc summary { cursor: pointer; color: var(--text); font-weight: 600; font-size: 0.9rem; }
+    .lesson-toc .toc { margin-top: 0.5rem; }
+    .lesson-toc ul { list-style: none; margin: 0; padding-left: 0.9rem; }
+    .lesson-toc > .toc > ul { padding-left: 0; }
+    .lesson-toc li { margin: 0.2rem 0; }
+    .lesson-toc a { color: var(--text-dim); font-size: 0.86rem; }
+    .lesson-toc a:hover { color: var(--accent); }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 1rem;
+    }
+    .quick-card {
+      min-width: 0;
+      padding: 1rem 1.1rem;
+      background: rgba(18, 18, 46, 0.80);
+      border: 1px solid rgba(111, 168, 255, 0.22);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .quick-card h3 { font-size: 0.95rem; margin-bottom: 0.55rem; color: var(--text); }
+    .quick-card pre {
+      max-width: 100%;
+      margin: 0; padding: 0.8rem;
+      background: rgba(8, 8, 26, 0.78);
+      border: 1px solid rgba(111, 168, 255, 0.18);
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: ui-monospace, Consolas, "Courier New", monospace;
+      font-size: 0.78rem; line-height: 1.6; color: #dce6ff;
+    }
+
+    /* ================= 占位块 ================= */
+    .todo-box {
+      padding: 1.6rem 1.4rem; text-align: center;
+      border: 1px dashed rgba(111, 168, 255, 0.35);
+      border-radius: var(--radius);
+      background: rgba(111, 168, 255, 0.05);
+    }
+    .todo-title { font-weight: 700; color: var(--text); }
+    .todo-hint { margin-top: 0.35rem; font-size: 0.86rem; color: var(--text-dim); }
+
+    /* ================= 说明 ================= */
+    .about-card p { color: var(--text-dim); margin-bottom: 0.6rem; }
+    .about-card p:last-child { margin-bottom: 0; }
+    .about-card strong { color: var(--text); }
+    .about-card .credit { font-size: 0.78rem; opacity: 0.78; }
+
+    /* ================= 页脚 ================= */
+    .site-footer {
+      padding: 1.8rem 0; text-align: center;
+      color: var(--text-dim); font-size: 0.9rem;
+      border-top: 1px solid rgba(111, 168, 255, 0.15);
+    }
+
+    /* ================= 响应式 ================= */
+    @media (min-width: 1000px) {
+      .lesson-tabs {
+        position: sticky; top: 68px; z-index: 30;
+        background: rgba(16, 16, 44, 0.9);
+      }
+      .lesson-content h4, .lesson-content h5 { scroll-margin-top: 140px; }
+    }
+
+    @media (min-width: 1300px) {
+      .site-header { display: none; }
+      .section, .hero { scroll-margin-top: 24px; }
+      .lesson-content h4, .lesson-content h5 { scroll-margin-top: 80px; }
+      .lesson-tabs { top: 0.75rem; }
+    }
+
+    @media (max-width: 1299px) {
+      .side-index { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-toggle { display: block; }
+
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: rgba(20, 20, 50, 0.96);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(111, 168, 255, 0.2);
+        max-height: 0; overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+      .nav-links.open { max-height: 380px; }
+      .nav-links li {
+        padding: 0.9rem 1.5rem;
+        border-top: 1px solid rgba(111, 168, 255, 0.12);
+      }
+
+      body::before {
+        background:
+          linear-gradient(180deg,
+            rgba(16, 16, 44, 0.70) 0%,
+            rgba(16, 16, 44, 0.58) 45%,
+            rgba(16, 16, 44, 0.80) 100%),
+          radial-gradient(ellipse 95% 48% at 50% 32%, rgba(16, 16, 44, 0.50), transparent),
+          var(--bg-photo) center 30% / cover no-repeat;
+      }
+      .hero-tagline { text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92), 0 0 18px rgba(0, 0, 0, 0.55); }
+      .hero { min-height: 76vh; }
+      .hero-inner { max-width: 92%; }
+      .hero-tagline { font-size: 1rem; }
+
+      .stats { gap: 1.1rem; }
+      .course-grid { grid-template-columns: 1fr; }
+      .lesson-row { flex-wrap: wrap; gap: 0.35rem 0.7rem; }
+      .lesson-row .name { flex: 1 0 100%; order: 3; }
+
+      .lesson-tabs { border-radius: var(--radius); }
+      .lesson-tab { font-size: 0.78rem; padding: 0.35rem 0.65rem; }
+      .lesson-panel { padding: 1rem; }
+      .lesson-content h3 { font-size: 1.25rem; }
+      .lesson-content h4 { font-size: 1.02rem; }
+      .lesson-content table { min-width: 0; font-size: 0.8rem; }
+      .lesson-content th, .lesson-content td { padding: 0.35rem 0.4rem; }
+      .quick-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card, .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶栏：窄屏出现；宽屏由左侧导航接管 -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a class="nav-logo" href="#top">✦ <span>宽带装维</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#overview">概览</a></li>
+        <li><a href="#map">课程地图</a></li>
+        <li><a href="#lessons">讲义</a></li>
+        <li><a href="#progress">学习进度</a></li>
+        <li><a href="#cards">速查卡</a></li>
+        <li><a href="#about">说明</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 左侧导航：桌面端的主导航 -->
+  <nav class="side-index" aria-label="页面导航">
+    <a class="side-index-logo" href="#top">✦ <span>宽带装维</span></a>
+    <ul class="side-index-list">
+      <li><a class="side-index-link is-active" href="#overview" aria-current="true">概览</a></li>
+      <li><a class="side-index-link" href="#map">课程地图</a></li>
+      <li><a class="side-index-link" href="#lessons">讲义</a></li>
+      <li><a class="side-index-link" href="#progress">学习进度</a></li>
+      <li><a class="side-index-link" href="#cards">速查卡</a></li>
+      <li><a class="side-index-link" href="#about">说明</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-inner">
+          <a class="back-link" href="/broadband.html">← 返回宽带装维</a>
+          <p class="hero-kicker">BROADBAND · 装维</p>
+          <h1 class="hero-title">宽带装维</h1>
+          <p class="hero-tagline">
+            网络常识与组网认知 · 1 对 1 课程。<br />
+            只学装维现场用得上的判断：6 课 / 18 个内化点。
+          </p>
+          <p class="hero-meta">讲义版 · 2026-11-30</p>
+          <div class="hero-actions">
+            <a class="btn btn-glow" href="#map">看课程地图</a>
+            <a class="btn btn-ghost" href="#lessons">看讲义</a>
+            <a class="btn btn-ghost" href="#progress">看学习进度</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 概览 -->
+    <section class="section" id="overview">
+      <div class="container">
+        <h2 class="section-title">概览 <span class="title-star">✦</span></h2>
+        <p class="section-lead">
+          6 课、18 个内化点、当堂验收。6 份详解讲义和速查卡已经接进本页。
+        </p>
+
+        <div class="stats">
+          <div class="stat"><b>6</b> 课</div>
+          <div class="stat"><b>18</b> 个内化点</div>
+          <div class="stat"><b>2</b> 课已完成</div>
+          <div class="stat"><b>S03</b> 当前</div>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <h3>课程定位</h3>
+            <p>不是网络专业课，也不是考证课。目标是上门能看懂、开通能判断、故障能分段。</p>
+          </article>
+          <article class="card">
+            <h3>教学节奏</h3>
+            <p>每课最多 3 个内化点；先发预告，确认后开讲；讲完一个点做一次 30 秒检查。</p>
+          </article>
+          <article class="card">
+            <h3>验收方式</h3>
+            <p>作业 3 题，下次课先查；掌握度按 A / B / C 如实记；错题记“错因 + 正确判据”。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 课程地图 -->
+    <section class="section" id="map">
+      <div class="container">
+        <h2 class="section-title">课程地图 <span class="title-star">✦</span></h2>
+        <p class="section-lead">
+          6 课总表。点每张卡片底部的「查看讲义」直接跳到对应内容；课堂记录仍在 08-学习记录.md。
+        </p>
+
+        <div class="course-grid">
+          <article class="card course-card">
+            <div class="course-head">
+              <span class="course-code">S01</span>
+              <span class="badge badge-done">已完成 · B</span>
+            </div>
+            <h3>地址四件套</h3>
+            <p class="course-points">① 四件套角色　② 地址路径　③ 三类故障指向</p>
+            <p class="course-note">已完成 · <a class="lesson-link" href="#lessons" data-lesson="s01">查看讲义 →</a></p>
+          </article>
+
+          <article class="card course-card">
+            <div class="course-head">
+              <span class="course-code">S02</span>
+              <span class="badge badge-done">已完成 · B</span>
+            </div>
+            <h3>谁在拨号</h3>
+            <p class="course-points">① PPPoE / DHCP / 静态　② 桥接 / 路由与双重 NAT　③ 691 / 678</p>
+            <p class="course-note">已完成 · <a class="lesson-link" href="#lessons" data-lesson="s02">查看讲义 →</a></p>
+          </article>
+
+          <article class="card course-card">
+            <div class="course-head">
+              <span class="course-code">S03</span>
+              <span class="badge badge-current">待开课</span>
+            </div>
+            <h3>三条命令分段</h3>
+            <p class="course-points">① ping 三段　② tracert　③ ipconfig / nslookup</p>
+            <p class="course-note">预告已发 · <a class="lesson-link" href="#lessons" data-lesson="s03">查看讲义 →</a></p>
+          </article>
+
+          <article class="card course-card">
+            <div class="course-head">
+              <span class="course-code">S04</span>
+              <span class="badge badge-todo">未开始</span>
+            </div>
+            <h3>FTTH 链路与设备</h3>
+            <p class="course-points">① 链路图　② 光猫接口 / 指示灯　③ 故障分段</p>
+            <p class="course-note">未开始 · <a class="lesson-link" href="#lessons" data-lesson="s04">查看讲义 →</a></p>
+          </article>
+
+          <article class="card course-card">
+            <div class="course-head">
+              <span class="course-code">S05</span>
+              <span class="badge badge-todo">未开始</span>
+            </div>
+            <h3>光功率与家庭组网</h3>
+            <p class="course-points">① dBm / 收光　② 光衰来源　③ 组网方案</p>
+            <p class="course-note">未开始 · <a class="lesson-link" href="#lessons" data-lesson="s05">查看讲义 →</a></p>
+          </article>
+
+          <article class="card course-card">
+            <div class="course-head">
+              <span class="course-code">S06</span>
+              <span class="badge badge-todo">未开始</span>
+            </div>
+            <h3>业务、无线与测速</h3>
+            <p class="course-points">① 业务分离 / IPTV　② 2.4G / 5G / 信道　③ 测速</p>
+            <p class="course-note">未开始 · <a class="lesson-link" href="#lessons" data-lesson="s06">查看讲义 →</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 讲义 -->
+    <section class="section" id="lessons">
+      <div class="container">
+        <h2 class="section-title">讲义 <span class="title-star">✦</span></h2>
+        <p class="section-lead">
+          6 份详解讲义，按课切换。每份保留“先看图 → 内化点 → 陷阱 → 速查卡 → 作业 → 验收”。
+        </p>
+
+        <div class="lesson-tabs" role="tablist" aria-label="六课讲义">
+          <button class="lesson-tab is-active" id="tab-s01" role="tab" aria-selected="true" aria-controls="lesson-s01" data-tab="s01" tabindex="0">S01 地址四件套</button>
+          <button class="lesson-tab" id="tab-s02" role="tab" aria-selected="false" aria-controls="lesson-s02" data-tab="s02" tabindex="-1">S02 谁在拨号</button>
+          <button class="lesson-tab" id="tab-s03" role="tab" aria-selected="false" aria-controls="lesson-s03" data-tab="s03" tabindex="-1">S03 三条命令分段</button>
+          <button class="lesson-tab" id="tab-s04" role="tab" aria-selected="false" aria-controls="lesson-s04" data-tab="s04" tabindex="-1">S04 FTTH 链路与设备</button>
+          <button class="lesson-tab" id="tab-s05" role="tab" aria-selected="false" aria-controls="lesson-s05" data-tab="s05" tabindex="-1">S05 光功率与家庭组网</button>
+          <button class="lesson-tab" id="tab-s06" role="tab" aria-selected="false" aria-controls="lesson-s06" data-tab="s06" tabindex="-1">S06 业务、无线与测速</button>
+        </div>
+
+        <div class="lesson-panels">
+<section class="lesson-panel is-active" id="lesson-s01" role="tabpanel" aria-labelledby="tab-s01">
+<div class="lesson-content">
+<details class="lesson-toc"><summary>本课目录</summary><div class="toc">
+<ul>
+<li><a href="#s01-0-先建立一张图">0. 先建立一张图</a></li>
+<li><a href="#s01-内化点一-四件套各管什么">内化点一：四件套各管什么</a><ul>
+<li><a href="#s01-1-1-ip-地址-设备在当前网络里的-门牌号">1.1 IP 地址：设备在当前网络里的“门牌号”</a></li>
+<li><a href="#s01-1-2-子网掩码-判断-谁跟我是一个小区">1.2 子网掩码：判断“谁跟我是一个小区”</a></li>
+<li><a href="#s01-1-3-网关-出小区的-大门">1.3 网关：出小区的“大门”</a></li>
+<li><a href="#s01-1-4-dns-把域名翻译成-ip-的-查号台">1.4 DNS：把域名翻译成 IP 的“查号台”</a></li>
+</ul>
+</li>
+<li><a href="#s01-内化点二-地址从哪来-数据从哪走">内化点二：地址从哪来，数据从哪走</a><ul>
+<li><a href="#s01-2-1-dhcp-地址是谁自动发的">2.1 DHCP：地址是谁自动发的</a></li>
+<li><a href="#s01-2-2-一次上网的完整路径">2.2 一次上网的完整路径</a></li>
+<li><a href="#s01-2-3-公网-私网和-nat-为什么家里能用这么多设备">2.3 公网、私网和 NAT：为什么家里能用这么多设备</a></li>
+</ul>
+</li>
+<li><a href="#s01-内化点三-三类典型故障怎么分">内化点三：三类典型故障怎么分</a><ul>
+<li><a href="#s01-3-1-第一类-没地址">3.1 第一类：没地址</a></li>
+<li><a href="#s01-3-2-第二类-有地址-但网关不通">3.2 第二类：有地址，但网关不通</a></li>
+<li><a href="#s01-3-3-第三类-网关通-域名不通">3.3 第三类：网关通，域名不通</a></li>
+<li><a href="#s01-3-4-三类都通-网页还打不开">3.4 三类都通，网页还打不开</a></li>
+<li><a href="#s01-3-5-一张判断流程图">3.5 一张判断流程图</a></li>
+</ul>
+</li>
+<li><a href="#s01-本课陷阱-五个常见错解">本课陷阱：五个常见错解</a><ul>
+<li><a href="#s01-陷阱-1-手机有-ip-就说明网络正常">陷阱 1：“手机有 IP 就说明网络正常。”</a></li>
+<li><a href="#s01-陷阱-2-能-ping-通-114-114-114-114-网页打不开-一定是-dns">陷阱 2：“能 ping 通 114.114.114.114，网页打不开，一定是 DNS。”</a></li>
+<li><a href="#s01-陷阱-3-网关一定是-192-168-1-1">陷阱 3：“网关一定是 192.168.1.1。”</a></li>
+<li><a href="#s01-陷阱-4-dns-填-8-8-8-8-一定更快">陷阱 4：“DNS 填 8.8.8.8 一定更快。”</a></li>
+<li><a href="#s01-陷阱-5-能上微信-就说明网络没问题">陷阱 5：“能上微信，就说明网络没问题。”</a></li>
+</ul>
+</li>
+<li><a href="#s01-本课速查卡">本课速查卡</a></li>
+<li><a href="#s01-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</a></li>
+<li><a href="#s01-验收标准">验收标准</a></li>
+</ul>
+</div>
+</details><h3 id="s01-s01-地址四件套-ip-掩码-网关-dns-详解" class="lesson-title">S01 · 地址四件套：IP、掩码、网关、DNS（详解）</h3>
+<blockquote>
+<p>对应课程地图：S01｜3 个内化点｜建议 45–55 分钟
+用法：课前不用通读；课后按内化点复习；上门时只看最后一页速查卡。
+边界：不学 IP 分类、子网划分计算、CIDR、NAT 表项、DNS 递归/迭代。</p>
+</blockquote>
+<hr />
+<h4 id="s01-0-先建立一张图">0. 先建立一张图</h4>
+<p>一台手机或电脑要上网，先要回答四个问题：</p>
+<pre><code class="language-text">我是谁？            → IP 地址
+我在哪个范围里？    → 子网掩码
+出这个范围走哪扇门？→ 网关
+域名去哪查成 IP？   → DNS
+</code></pre>
+<p>四个参数合起来叫“地址四件套”。它们不是四个孤立的名词，而是一条链：</p>
+<pre><code class="language-text">手机/电脑
+  │  ① DHCP：自动拿到 IP、掩码、网关、DNS
+  ▼
+路由器 / 光猫（LAN 口，通常就是网关）
+  │  ② 网关：数据先交给它
+  │  ③ NAT：私网地址换成公网地址
+  ▼
+外网
+  │  ④ DNS：把 www.xxx.com 查成 IP
+  ▼
+网站服务器
+</code></pre>
+<p><strong>本课最重要的判断顺序</strong>：</p>
+<blockquote>
+<p>先看有没有地址 → 再看网关通不通 → 再看 DNS 通不通 → 最后才怀疑应用。</p>
+</blockquote>
+<p>不要一上来就说“DNS 坏了”或“光猫坏了”。先分段，再定因。</p>
+<hr />
+<h4 id="s01-内化点一-四件套各管什么">内化点一：四件套各管什么</h4>
+<h5 id="s01-1-1-ip-地址-设备在当前网络里的-门牌号">1.1 IP 地址：设备在当前网络里的“门牌号”</h5>
+<p><strong>是什么</strong></p>
+<p>IP 地址是设备接入网络后得到的逻辑地址。IPv4 地址长这样：</p>
+<pre><code class="language-text">192.168.1.104
+</code></pre>
+<p>四段数字，每段 0–255，中间用点隔开。它由两部分组成：</p>
+<ul>
+<li><strong>网络部分</strong>：表示“在哪个小区”；</li>
+<li><strong>主机部分</strong>：表示“小区里的哪一户”。</li>
+</ul>
+<p>具体哪几位是网络、哪几位是主机，由子网掩码决定。本课不学子网划分，只需要会看、会比较。</p>
+<p><strong>私网地址和公网地址</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>范围</th>
+<th>特点</th>
+<th>现场例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>私网</td>
+<td><code>192.168.0.0</code>–<code>192.168.255.255</code></td>
+<td>家里/单位内部使用，不能直接上互联网</td>
+<td>手机 <code>192.168.1.104</code></td>
+</tr>
+<tr>
+<td>私网</td>
+<td><code>10.0.0.0</code>–<code>10.255.255.255</code></td>
+<td>大内网、企业、部分运营商设备</td>
+<td>光猫管理地址 <code>10.0.0.1</code></td>
+</tr>
+<tr>
+<td>私网</td>
+<td><code>172.16.0.0</code>–<code>172.31.255.255</code></td>
+<td>企业、部分内部网络</td>
+<td><code>172.16.5.20</code></td>
+</tr>
+<tr>
+<td>公网</td>
+<td>其余可路由地址</td>
+<td>互联网上唯一，可直接被访问</td>
+<td>宽带 WAN 地址</td>
+</tr>
+</tbody>
+</table></div>
+<p>私网地址不能直接出现在互联网上，必须经过光猫或路由器的 <strong>NAT</strong>（地址转换）换成公网地址。NAT 就是“小区前台”：内部住户用内部门牌，寄出去的信统一换成对外的地址。</p>
+<blockquote>
+<p><strong>现场提醒</strong>：如果光猫 WAN 口拿到的是 <code>100.64.x.x</code>–<code>100.127.x.x</code>，这是运营商级 NAT（CGNAT）地址，不是真正的公网 IP。用户要做端口映射、远程监控、NAS 外网访问时，大概率做不通，需要找运营商申请公网地址或改用内网穿透。这个只作识别，不展开。</p>
+</blockquote>
+<p><strong>几个容易混的特殊地址</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>地址</th>
+<th>含义</th>
+<th>现场怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>192.168.1.1</code></td>
+<td>私网地址，<strong>通常是</strong>光猫/路由器的 LAN 口地址，也就是网关</td>
+<td>不要把它当成“本机地址”</td>
+</tr>
+<tr>
+<td><code>192.168.1.104</code></td>
+<td>某台手机/电脑拿到的私网地址</td>
+<td>这才是终端自己的地址</td>
+</tr>
+<tr>
+<td><code>169.254.x.x</code></td>
+<td>系统自动分配的“临时地址”，说明没拿到 DHCP</td>
+<td>看到它基本可判定“没地址”</td>
+</tr>
+<tr>
+<td><code>127.0.0.1</code></td>
+<td>本机回环地址，永远指向自己</td>
+<td>测试本机协议栈，不代表网络通</td>
+</tr>
+<tr>
+<td><code>0.0.0.0</code></td>
+<td>未分配/无效地址</td>
+<td>网卡没拿到地址时会看到</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场怎么看</strong></p>
+<ul>
+<li>手机：Wi-Fi 设置 → 当前网络 → 查看 IP 地址（不同品牌路径略有差异）。</li>
+<li>Windows：<code>ipconfig</code>，看“IPv4 地址”。</li>
+<li>光猫/路由器管理页：看 LAN 侧 DHCP 客户端列表，能看到每台设备的 IP 和 MAC。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>手机显示 IP <code>192.168.1.104</code>，网关 <code>192.168.1.1</code>。<code>192.168.1.1</code> 是谁的地址？</p>
+</blockquote>
+<p>参考答案：通常是光猫或路由器的 LAN 口地址，也就是手机的网关；不是手机自己的地址。</p>
+<hr />
+<h5 id="s01-1-2-子网掩码-判断-谁跟我是一个小区">1.2 子网掩码：判断“谁跟我是一个小区”</h5>
+<p><strong>是什么</strong></p>
+<p>子网掩码用来划分 IP 地址里的网络部分和主机部分。家庭宽带最常见的是：</p>
+<pre><code class="language-text">255.255.255.0
+</code></pre>
+<p>它表示：<strong>前三段相同，才算同一个网段</strong>。</p>
+<p>例如：</p>
+<pre><code class="language-text">手机：192.168.1.104
+掩码：255.255.255.0
+网关：192.168.1.1
+</code></pre>
+<p>前三段都是 <code>192.168.1</code>，所以手机和网关在同一个网段，手机可以把数据直接交给网关。</p>
+<p>再看一个反例：</p>
+<pre><code class="language-text">手机：192.168.1.104
+掩码：255.255.255.0
+网关：192.168.2.1
+</code></pre>
+<p>前三段是 <code>192.168.1</code> 对 <code>192.168.2</code>，不在同一个网段。手机会认为“网关不归我这个小区的门”，数据发不出去。</p>
+<p><strong>怎么快速判断，不做二进制计算</strong></p>
+<p>只看掩码里是 <code>255</code> 的那几段：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>掩码</th>
+<th>比较哪几段</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>255.255.255.0</code></td>
+<td>前 3 段</td>
+<td><code>192.168.1.x</code> 和 <code>192.168.1.y</code> 同段</td>
+</tr>
+<tr>
+<td><code>255.255.0.0</code></td>
+<td>前 2 段</td>
+<td><code>192.168.x.x</code> 和 <code>192.168.y.y</code> 同段</td>
+</tr>
+<tr>
+<td><code>255.0.0.0</code></td>
+<td>第 1 段</td>
+<td><code>10.x.x.x</code> 和 <code>10.y.y.y</code> 同段</td>
+</tr>
+</tbody>
+</table></div>
+<p>现场 90% 以上是 <code>255.255.255.0</code>。看到别的掩码，先按“255 的段必须相同”去比，不要现场算子网。</p>
+<p><strong>掩码错了会怎样</strong></p>
+<ul>
+<li>掩码写成 <code>255.255.255.0</code>，但网关实际在另一个网段 → 上不了网。</li>
+<li>掩码写成 <code>255.255.0.0</code>，把不该同段的地址当成同段 → 可能能 ping 通一些地址，但路由混乱。</li>
+<li>掩码和 IP 不匹配 → 时通时断，或者完全出不去。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>IP <code>192.168.1.10</code>，掩码 <code>255.255.255.0</code>，网关 <code>192.168.1.1</code>，三者正常吗？</p>
+</blockquote>
+<p>参考答案：正常。前三段相同，网关和本机同网段。</p>
+<hr />
+<h5 id="s01-1-3-网关-出小区的-大门">1.3 网关：出小区的“大门”</h5>
+<p><strong>是什么</strong></p>
+<p>网关（默认网关）是本网段通往其他网络的出口。设备要访问互联网，第一跳就是把数据交给网关。</p>
+<p>家庭里网关通常是谁：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组网方式</th>
+<th>网关通常是</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光猫路由模式，电脑/手机直连光猫</td>
+<td>光猫 LAN 口地址，如 <code>192.168.1.1</code></td>
+</tr>
+<tr>
+<td>光猫桥接，路由器拨号</td>
+<td>路由器 LAN 口地址，如 <code>192.168.1.1</code></td>
+</tr>
+<tr>
+<td>光猫路由 + 二级路由</td>
+<td>二级路由的 LAN 口地址（手机连二级路由时）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>网关的两个硬要求</strong></p>
+<ol>
+<li><strong>必须和本机 IP 在同一网段</strong>（按掩码判断）。</li>
+<li><strong>必须真实存在、能通</strong>。网关地址填错、网关设备断电、网线断了，都会“有 IP 但上不了网”。</li>
+</ol>
+<p><strong>网关不通的典型现象</strong></p>
+<pre><code class="language-text">手机有正常 IP（不是 169.254）
+ping 网关不通
+ping 外网也不通
+</code></pre>
+<p>这时不要先查 DNS。DNS 是“查号台”，门都出不去，查号台再对也没用。</p>
+<p>可能原因：</p>
+<ul>
+<li>网关地址填错；</li>
+<li>掩码填错，导致手机认为网关不在同网段；</li>
+<li>手机到路由器的 Wi-Fi/网线不通；</li>
+<li>路由器/光猫 LAN 口故障或设备死机；</li>
+<li>路由器做了错误的隔离/ACL（现场少见，但企业网络会有）。</li>
+</ul>
+<p><strong>网关和 DNS 的区别</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>网关</th>
+<th>DNS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>作用</td>
+<td>出门</td>
+<td>查电话号码</td>
+</tr>
+<tr>
+<td>必须和本机同网段吗</td>
+<td><strong>必须</strong></td>
+<td><strong>不要求</strong></td>
+</tr>
+<tr>
+<td>坏了会怎样</td>
+<td>什么都出不去</td>
+<td>能 ping 通 IP，但域名打不开</td>
+</tr>
+<tr>
+<td>典型地址</td>
+<td><code>192.168.1.1</code></td>
+<td><code>192.168.1.1</code>、<code>114.114.114.114</code>、运营商 DNS</td>
+</tr>
+</tbody>
+</table></div>
+<p>很多人把这两个混在一起。记住一句话：</p>
+<blockquote>
+<p><strong>网关是门，DNS 是查号台。门必须在你家小区里，查号台可以在外面。</strong></p>
+</blockquote>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>手机 IP <code>192.168.1.10/24</code>，网关 <code>192.168.2.1</code>。能上网吗？为什么？</p>
+</blockquote>
+<p>参考答案：不能。网关和本机不在同一网段，数据出不去；典型是网关填错。</p>
+<hr />
+<h5 id="s01-1-4-dns-把域名翻译成-ip-的-查号台">1.4 DNS：把域名翻译成 IP 的“查号台”</h5>
+<p><strong>是什么</strong></p>
+<p>人记域名，设备认 IP。DNS 负责把：</p>
+<pre><code class="language-text">www.example.com  →  93.184.216.34
+</code></pre>
+<p>这样的域名翻译成 IP 地址。没有 DNS，你直接输入 IP 可能能打开网站，但输入域名就打不开。</p>
+<p><strong>DNS 服务器地址</strong></p>
+<p>DNS 服务器地址不要求和本机同网段。常见的有：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>DNS</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光猫/路由器 LAN 地址</td>
+<td>家用最常见，由路由器代理转发</td>
+</tr>
+<tr>
+<td>运营商 DNS</td>
+<td>通常最快、最稳，具体地址以当地为准</td>
+</tr>
+<tr>
+<td><code>114.114.114.114</code></td>
+<td>国内公共 DNS，现场常用</td>
+</tr>
+<tr>
+<td><code>223.5.5.5</code></td>
+<td>阿里公共 DNS</td>
+</tr>
+<tr>
+<td><code>119.29.29.29</code></td>
+<td>腾讯公共 DNS</td>
+</tr>
+<tr>
+<td><code>8.8.8.8</code></td>
+<td>谷歌 DNS，国内可能被限制或绕路，不推荐首选</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>DNS 坏了的典型现象</strong></p>
+<pre><code class="language-text">有正常 IP
+ping 网关通
+ping 公网 IP（如 223.5.5.5）通
+ping 域名（如 www.baidu.com）不通，或提示“找不到主机”
+</code></pre>
+<p>这时基本可以定位到 DNS。</p>
+<p><strong>为什么“微信能上、网页打不开”通常是 DNS 问题</strong></p>
+<ul>
+<li>浏览器访问网页，必须先解析域名，DNS 坏了就打不开。</li>
+<li>微信可能缓存了服务器 IP，或者使用 HTTPDNS（绕过本地 DNS 直接查），所以还能收发消息。</li>
+<li>这不是“微信网络好”，而是它走了另一条路。</li>
+</ul>
+<p><strong>DNS 缓存</strong></p>
+<ul>
+<li>电脑/手机会缓存解析结果，DNS 刚坏时可能还能打开一些之前访问过的网站。</li>
+<li>Windows 可以 <code>ipconfig /flushdns</code> 清缓存，再试。</li>
+<li>浏览器也有自己的缓存，必要时用无痕窗口排除。</li>
+</ul>
+<p><strong>现场怎么验证 DNS</strong></p>
+<pre><code class="language-text">nslookup www.baidu.com
+nslookup www.baidu.com 114.114.114.114
+</code></pre>
+<ul>
+<li>第一条用本机配置的 DNS；第二条强制用 <code>114.114.114.114</code>。</li>
+<li>如果第一条失败、第二条成功 → 本机 DNS 配置有问题。</li>
+<li>如果两条都失败 → 可能是网络不通、DNS 被拦截，或域名本身有问题。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>能 ping 通 <code>223.5.5.5</code>，但 <code>ping www.baidu.com</code> 提示找不到主机。问题在哪？</p>
+</blockquote>
+<p>参考答案：DNS。网关和外网 IP 都通，说明链路正常；域名解析失败，查 DNS 配置或 DNS 服务器。</p>
+<hr />
+<h4 id="s01-内化点二-地址从哪来-数据从哪走">内化点二：地址从哪来，数据从哪走</h4>
+<h5 id="s01-2-1-dhcp-地址是谁自动发的">2.1 DHCP：地址是谁自动发的</h5>
+<p><strong>是什么</strong></p>
+<p>DHCP（动态主机配置协议）负责自动给设备发四件套：</p>
+<pre><code class="language-text">IP 地址、子网掩码、网关、DNS
+</code></pre>
+<p>家庭里通常由光猫或路由器充当 DHCP 服务器。设备连上 Wi-Fi 或插上网线，默认就是“自动获取 IP”。</p>
+<p><strong>DHCP 发地址的简化过程</strong></p>
+<p>不需要背 DORA 四步，现场只需要知道：</p>
+<ol>
+<li>设备喊“我要地址”；</li>
+<li>DHCP 服务器从地址池里挑一个没被占用的；</li>
+<li>连同掩码、网关、DNS 一起发给设备；</li>
+<li>设备拿到后有租期，到期会续租。</li>
+</ol>
+<p><strong>没拿到地址会怎样</strong></p>
+<ul>
+<li>Windows 会给自己配一个 <code>169.254.x.x</code> 的临时地址；</li>
+<li>手机可能显示“已连接，但无法访问互联网”；</li>
+<li>这时 ping 网关通常不通，因为设备根本不知道网关是谁。</li>
+</ul>
+<p><strong>常见原因</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>现象</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DHCP 服务没开</td>
+<td>所有设备都拿不到地址</td>
+<td>进管理页打开 DHCP</td>
+</tr>
+<tr>
+<td>地址池耗尽</td>
+<td>新设备拿不到，老设备正常</td>
+<td>扩大地址池、清租约</td>
+</tr>
+<tr>
+<td>两个 DHCP 服务器</td>
+<td>时通时断、地址乱跳</td>
+<td>只保留一个，另一个关掉</td>
+</tr>
+<tr>
+<td>网线/Wi-Fi 不通</td>
+<td>拿不到地址</td>
+<td>查链路</td>
+</tr>
+<tr>
+<td>设备静态 IP 配错</td>
+<td>有地址但网关不对</td>
+<td>改回自动或改对静态参数</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>静态 IP</strong></p>
+<p>也可以手动填四件套。家庭少见，常见于：</p>
+<ul>
+<li>专线、政企网络；</li>
+<li>监控、打印机、NAS 等需要固定地址的设备；</li>
+<li>部分房东/宿舍网络。</li>
+</ul>
+<p>静态 IP 配错，比 DHCP 更容易“有地址但上不了网”，因为四个参数都是人填的。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>手机 IP 显示 <code>169.254.10.20</code>，网关为空。最可能是什么问题？</p>
+</blockquote>
+<p>参考答案：没拿到 DHCP 地址。查 DHCP 服务、Wi-Fi/网线链路，或地址池是否耗尽。</p>
+<hr />
+<h5 id="s01-2-2-一次上网的完整路径">2.2 一次上网的完整路径</h5>
+<p>以“手机连家里 Wi-Fi，打开网页”为例：</p>
+<pre><code class="language-text">① 手机连上 Wi-Fi
+      │
+      ▼
+② 路由器/光猫的 DHCP 发给手机：
+   IP 192.168.1.104、掩码 255.255.255.0、
+   网关 192.168.1.1、DNS 192.168.1.1
+      │
+      ▼
+③ 手机要访问 www.example.com
+   → 先问 DNS：这个域名对应的 IP 是多少？
+      │
+      ▼
+④ DNS 返回 IP，比如 93.184.216.34
+      │
+      ▼
+⑤ 手机发现目的 IP 不在本网段
+   → 把数据交给网关 192.168.1.1
+      │
+      ▼
+⑥ 路由器/光猫做 NAT：
+   把源地址 192.168.1.104 换成公网地址
+      │
+      ▼
+⑦ 数据经过光猫、光路、运营商网络到达服务器
+      │
+      ▼
+⑧ 服务器返回数据，NAT 再换回 192.168.1.104
+      │
+      ▼
+⑨ 手机收到网页内容
+</code></pre>
+<p>这条链上任何一段断了，现象都不一样：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>断点</th>
+<th>现象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>② DHCP</td>
+<td>没地址，<code>169.254.x.x</code></td>
+</tr>
+<tr>
+<td>③ DNS</td>
+<td>有地址、网关通、IP 能 ping，域名打不开</td>
+</tr>
+<tr>
+<td>⑤ 网关</td>
+<td>有地址，ping 网关不通</td>
+</tr>
+<tr>
+<td>⑥ NAT/光猫</td>
+<td>网关通，但公网 IP 不通</td>
+</tr>
+<tr>
+<td>⑦ 光路/运营商</td>
+<td>光猫 LOS 红、PON 异常，或公网不通</td>
+</tr>
+<tr>
+<td>⑨ 应用/浏览器</td>
+<td>网络都通，网页仍打不开</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>谁发地址、谁做 NAT</strong></p>
+<p>这取决于谁在拨号，S02 会展开。先记住：</p>
+<ul>
+<li>谁做 DHCP 服务器，谁通常就是网关；</li>
+<li>谁拨号拿到公网 IP，谁通常做 NAT；</li>
+<li>光猫路由模式下是光猫；光猫桥接模式下是路由器。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>手机 IP <code>192.168.1.104</code>，网关 <code>192.168.1.1</code>。谁给手机发的地址？手机的数据第一跳交给谁？</p>
+</blockquote>
+<p>参考答案：光猫或路由器上的 DHCP 发的地址；第一跳交给网关 <code>192.168.1.1</code>。</p>
+<hr />
+<h5 id="s01-2-3-公网-私网和-nat-为什么家里能用这么多设备">2.3 公网、私网和 NAT：为什么家里能用这么多设备</h5>
+<p><strong>私网地址重复也没关系</strong></p>
+<p><code>192.168.1.104</code> 在你家是唯一，在邻居家可能也是 <code>192.168.1.104</code>。因为私网地址只在本小区内有效，出门前会被 NAT 换成公网地址。</p>
+<p><strong>NAT 做了什么</strong></p>
+<pre><code class="language-text">手机 192.168.1.104:50000
+  → NAT 换成 公网IP:60001
+  → 互联网
+  → 返回时再换回 192.168.1.104:50000
+</code></pre>
+<p>NAT 让多台设备共用一个公网 IP。家庭宽带、企业内网都在用。</p>
+<p><strong>NAT 带来的两个现场问题</strong></p>
+<ol>
+<li><strong>外网主动访问不进来</strong>：外网不知道 <code>192.168.1.104</code> 是谁，必须做端口映射。</li>
+<li><strong>两层 NAT 更麻烦</strong>：光猫一层、路由器一层，端口映射要做两次。S02 会讲双重 NAT。</li>
+</ol>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>为什么手机拿到的是 <code>192.168.1.104</code>，却能在互联网上访问网站？</p>
+</blockquote>
+<p>参考答案：私网地址经过光猫/路由器的 NAT 换成了公网地址，返回时再换回来。</p>
+<hr />
+<h4 id="s01-内化点三-三类典型故障怎么分">内化点三：三类典型故障怎么分</h4>
+<h5 id="s01-3-1-第一类-没地址">3.1 第一类：没地址</h5>
+<p><strong>现象</strong></p>
+<ul>
+<li>IP 是 <code>169.254.x.x</code> 或 <code>0.0.0.0</code>；</li>
+<li>网关、DNS 为空；</li>
+<li>手机提示“已连接，但无法访问互联网”；</li>
+<li><code>ipconfig</code> 显示“自动配置 IPv4 地址”。</li>
+</ul>
+<p><strong>先查什么</strong></p>
+<ol>
+<li>设备是不是真的连上了 Wi-Fi/网线（看信号、看网口灯）；</li>
+<li>光猫/路由器的 DHCP 是否开启；</li>
+<li>地址池是否耗尽；</li>
+<li>是否有两个 DHCP 服务器冲突；</li>
+<li>重启光猫/路由器后是否恢复。</li>
+</ol>
+<p><strong>结论</strong></p>
+<blockquote>
+<p>没地址 = DHCP 或链路问题，不是 DNS 问题。</p>
+</blockquote>
+<hr />
+<h5 id="s01-3-2-第二类-有地址-但网关不通">3.2 第二类：有地址，但网关不通</h5>
+<p><strong>现象</strong></p>
+<ul>
+<li>IP 正常（如 <code>192.168.1.104</code>）；</li>
+<li><code>ping 网关</code> 不通或大量丢包；</li>
+<li><code>ping 外网</code> 也不通。</li>
+</ul>
+<p><strong>先查什么</strong></p>
+<ol>
+<li>网关地址是否填错；</li>
+<li>掩码是否让网关和本机不在同一网段；</li>
+<li>手机到路由器的 Wi-Fi/网线是否正常；</li>
+<li>路由器/光猫是否死机、LAN 口是否坏；</li>
+<li>是否有 IP 冲突（两台设备同 IP）。</li>
+</ol>
+<p><strong>结论</strong></p>
+<blockquote>
+<p>网关不通 = 本地链路、网关地址或掩码问题；先别查 DNS。</p>
+</blockquote>
+<hr />
+<h5 id="s01-3-3-第三类-网关通-域名不通">3.3 第三类：网关通，域名不通</h5>
+<p><strong>现象</strong></p>
+<ul>
+<li>IP 正常；</li>
+<li><code>ping 网关</code> 通；</li>
+<li><code>ping 223.5.5.5</code> 通；</li>
+<li><code>ping www.baidu.com</code> 不通，或提示“找不到主机”；</li>
+<li>浏览器打不开网页，但微信可能能用。</li>
+</ul>
+<p><strong>先查什么</strong></p>
+<ol>
+<li>本机 DNS 地址是否填错/为空；</li>
+<li>换一个 DNS（如 <code>114.114.114.114</code>）试；</li>
+<li><code>nslookup</code> 看解析结果；</li>
+<li>清理 DNS 缓存（<code>ipconfig /flushdns</code>）；</li>
+<li>浏览器代理、插件、hosts 文件。</li>
+</ol>
+<p><strong>结论</strong></p>
+<blockquote>
+<p>网关通、IP 通、域名不通 = DNS 问题。</p>
+</blockquote>
+<hr />
+<h5 id="s01-3-4-三类都通-网页还打不开">3.4 三类都通，网页还打不开</h5>
+<p>这时网络层基本正常，问题可能在：</p>
+<ul>
+<li>浏览器缓存/代理/VPN；</li>
+<li>网站本身故障；</li>
+<li>防火墙/安全软件；</li>
+<li>应用需要登录/认证；</li>
+<li>时间不对导致 HTTPS 证书报错；</li>
+<li>MTU 问题（少见，表现为能 ping 通但大包不通）。</li>
+</ul>
+<p><strong>现场动作</strong></p>
+<ol>
+<li>换浏览器/无痕窗口；</li>
+<li>换手机/电脑试同一网站；</li>
+<li>关代理、VPN；</li>
+<li>直接 ping 网站 IP；</li>
+<li>必要时抓包/看浏览器报错，不要盲目换光猫。</li>
+</ol>
+<hr />
+<h5 id="s01-3-5-一张判断流程图">3.5 一张判断流程图</h5>
+<pre><code class="language-text">上不了网
+  │
+  ├─ IP 是 169.254/0.0.0.0？
+  │    是 → 查 DHCP、Wi-Fi/网线、地址池
+  │    否 ↓
+  ├─ ping 网关通吗？
+  │    不通 → 查网关地址、掩码、本地链路、设备死机
+  │    通 ↓
+  ├─ ping 公网 IP（223.5.5.5）通吗？
+  │    不通 → 查光猫/光路/拨号/NAT（进入 S02、S04）
+  │    通 ↓
+  ├─ ping 域名通吗？/ nslookup 正常吗？
+  │    不通 → 查 DNS 配置、DNS 服务器、缓存
+  │    通 ↓
+  └─ 查浏览器、代理、应用、网站本身
+</code></pre>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户说“Wi-Fi 连着但上不了网”。你按什么顺序查？</p>
+</blockquote>
+<p>参考答案：先看 IP 是否正常（排除 <code>169.254</code>）→ ping 网关 → ping 公网 IP → ping 域名/<code>nslookup</code> → 最后查浏览器/应用。</p>
+<hr />
+<h4 id="s01-本课陷阱-五个常见错解">本课陷阱：五个常见错解</h4>
+<h5 id="s01-陷阱-1-手机有-ip-就说明网络正常">陷阱 1：“手机有 IP 就说明网络正常。”</h5>
+<p>错。可能是 <code>169.254.x.x</code> 的自动地址，也可能是静态 IP 配错。要看 IP 是否在正常私网段、网关是否同网段、能不能 ping 通网关。</p>
+<h5 id="s01-陷阱-2-能-ping-通-114-114-114-114-网页打不开-一定是-dns">陷阱 2：“能 ping 通 <code>114.114.114.114</code>，网页打不开，一定是 DNS。”</h5>
+<p>大概率是 DNS，但不能直接下结论。还要排除：</p>
+<ul>
+<li>浏览器代理/VPN；</li>
+<li>网站本身故障；</li>
+<li>HTTPS 证书/系统时间；</li>
+<li>防火墙。</li>
+</ul>
+<p>正确动作：先 <code>nslookup</code>，再换浏览器/设备验证。</p>
+<h5 id="s01-陷阱-3-网关一定是-192-168-1-1">陷阱 3：“网关一定是 <code>192.168.1.1</code>。”</h5>
+<p>不一定。也可能是 <code>192.168.0.1</code>、<code>10.0.0.1</code>、<code>192.168.31.1</code>。以设备实际配置为准。</p>
+<h5 id="s01-陷阱-4-dns-填-8-8-8-8-一定更快">陷阱 4：“DNS 填 <code>8.8.8.8</code> 一定更快。”</h5>
+<p>不一定。国内访问 <code>8.8.8.8</code> 可能绕路、被限制或超时。优先运营商 DNS 或 <code>114.114.114.114</code>、<code>223.5.5.5</code>。</p>
+<h5 id="s01-陷阱-5-能上微信-就说明网络没问题">陷阱 5：“能上微信，就说明网络没问题。”</h5>
+<p>微信可能走缓存 IP 或 HTTPDNS。网页打不开、域名解析失败，仍然是网络问题，只是问题在 DNS 这一段。</p>
+<hr />
+<h4 id="s01-本课速查卡">本课速查卡</h4>
+<pre><code class="language-text">四件套：
+  IP   = 身份/门牌号
+  掩码 = 范围/小区边界
+  网关 = 出口/小区大门
+  DNS  = 查号台/域名转 IP
+
+私网段：
+  192.168.x.x
+  10.x.x.x
+  172.16.x.x – 172.31.x.x
+
+判断顺序：
+  1. 有没有地址？ 169.254/0.0.0.0 → DHCP/链路
+  2. ping 网关通不通？ 不通 → 网关/掩码/本地链路
+  3. ping 公网 IP 通不通？ 不通 → 光猫/光路/拨号
+  4. ping 域名/nslookup 通不通？ 不通 → DNS
+  5. 都通还打不开 → 浏览器/代理/应用
+
+一句话：
+  网关必须同网段；DNS 不要求。
+  先分段，再定因。
+</code></pre>
+<hr />
+<h4 id="s01-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</h4>
+<ol>
+<li>打开手机 Wi-Fi 设置，记下当前 IP、掩码、网关、DNS，判断是否正常，并说明理由。</li>
+<li>用户说“Wi-Fi 连着但上不了网”，写出你的 4 步检查顺序，每一步说明看什么现象。</li>
+<li>用自己的话解释：为什么“能上微信、打不开网页”通常是 DNS 问题？微信为什么可能还能用？</li>
+</ol>
+<hr />
+<h4 id="s01-验收标准">验收标准</h4>
+<ul>
+<li class="task"><span class="box"></span>不看资料说清 IP、掩码、网关、DNS 各管什么。</li>
+<li class="task"><span class="box"></span>给三组参数，能判断是否能上网，并说出原因。</li>
+<li class="task"><span class="box"></span>能区分“没地址”“网关不通”“DNS 坏”三类现象。</li>
+<li class="task"><span class="box"></span>能按“先分段、再定因”的顺序口述排查流程。</li>
+</ul>
+</div>
+</section>
+<section class="lesson-panel" id="lesson-s02" role="tabpanel" aria-labelledby="tab-s02" hidden>
+<div class="lesson-content">
+<details class="lesson-toc"><summary>本课目录</summary><div class="toc">
+<ul>
+<li><a href="#s02-0-先建立一张图">0. 先建立一张图</a></li>
+<li><a href="#s02-内化点一-三种上网方式-pppoe-dhcp-静态-ip">内化点一：三种上网方式——PPPoE、DHCP、静态 IP</a><ul>
+<li><a href="#s02-1-1-pppoe-家庭宽带最常见的-账号拨号">1.1 PPPoE：家庭宽带最常见的“账号拨号”</a></li>
+<li><a href="#s02-1-2-dhcp-自动获取地址-不等于-拨号">1.2 DHCP：自动获取地址，不等于“拨号”</a></li>
+<li><a href="#s02-1-3-静态-ip-参数都是固定的">1.3 静态 IP：参数都是固定的</a></li>
+<li><a href="#s02-1-4-三种方式对比-一张表分清">1.4 三种方式对比：一张表分清</a></li>
+</ul>
+</li>
+<li><a href="#s02-内化点二-谁在拨号-光猫路由-vs-桥接-双重-nat">内化点二：谁在拨号——光猫路由 vs 桥接，双重 NAT</a><ul>
+<li><a href="#s02-2-1-光猫路由模式-光猫自己拨号">2.1 光猫路由模式：光猫自己拨号</a></li>
+<li><a href="#s02-2-2-光猫桥接模式-光猫只做光电转换-路由器拨号">2.2 光猫桥接模式：光猫只做光电转换，路由器拨号</a></li>
+<li><a href="#s02-2-3-三种组网对照-谁拿公网-ip-谁做-nat">2.3 三种组网对照：谁拿公网 IP、谁做 NAT</a></li>
+<li><a href="#s02-2-4-现场判断-谁在拨号-的三招">2.4 现场判断“谁在拨号”的三招</a></li>
+<li><a href="#s02-2-5-双重-nat-为什么-平时没事-一用就出问题">2.5 双重 NAT：为什么“平时没事，一用就出问题”</a></li>
+</ul>
+</li>
+<li><a href="#s02-内化点三-691-和-678-的判据">内化点三：691 和 678 的判据</a><ul>
+<li><a href="#s02-3-1-691-认证失败-先查账号">3.1 691：认证失败，先查账号</a></li>
+<li><a href="#s02-3-2-678-远程计算机无响应-先查线路">3.2 678：远程计算机无响应，先查线路</a></li>
+<li><a href="#s02-3-3-691-和-678-对比-一张表分清">3.3 691 和 678 对比：一张表分清</a></li>
+</ul>
+</li>
+<li><a href="#s02-本课陷阱-六个常见错解">本课陷阱：六个常见错解</a><ul>
+<li><a href="#s02-陷阱-1-691-一定是密码错">陷阱 1：“691 一定是密码错。”</a></li>
+<li><a href="#s02-陷阱-2-678-一定是线路断">陷阱 2：“678 一定是线路断。”</a></li>
+<li><a href="#s02-陷阱-3-光猫桥接后-插上路由器就能上网">陷阱 3：“光猫桥接后，插上路由器就能上网。”</a></li>
+<li><a href="#s02-陷阱-4-光猫路由-路由器-wan-再拨号-网速更快">陷阱 4：“光猫路由 + 路由器 WAN 再拨号，网速更快。”</a></li>
+<li><a href="#s02-陷阱-5-路由器-lan-lan-接光猫-不用关-dhcp">陷阱 5：“路由器 LAN-LAN 接光猫，不用关 DHCP。”</a></li>
+<li><a href="#s02-陷阱-6-wan-拿到-ip-就一定是公网-ip">陷阱 6：“WAN 拿到 IP 就一定是公网 IP。”</a></li>
+</ul>
+</li>
+<li><a href="#s02-本课速查卡">本课速查卡</a></li>
+<li><a href="#s02-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</a></li>
+<li><a href="#s02-验收标准">验收标准</a></li>
+</ul>
+</div>
+</details><h3 id="s02-s02-谁在拨号-pppoe-桥接-路由-691-678-详解" class="lesson-title">S02 · 谁在拨号：PPPoE、桥接/路由、691/678（详解）</h3>
+<blockquote>
+<p>对应课程地图：S02｜3 个内化点｜建议 45–55 分钟
+用法：先懂“谁拿公网 IP、谁做 NAT”，再背错误码；错误码只是线索，不是结论。
+边界：不学 PPPoE 报文、LCP/PAP/CHAP、NAT 表项、VLAN 配置命令。</p>
+</blockquote>
+<hr />
+<h4 id="s02-0-先建立一张图">0. 先建立一张图</h4>
+<p>家庭宽带开通后，数据大概走这条链：</p>
+<pre><code class="language-text">手机/电脑
+  │
+  ▼
+路由器（可选）
+  │
+  ▼
+光猫 ONU
+  │  光电转换
+  ▼
+皮线光缆 → 分光器 → 分纤箱 → 光交 → OLT → BRAS → 互联网
+                                      │
+                                      └─ AAA：认证、计费、授权
+</code></pre>
+<p>“谁在拨号”问的是：</p>
+<blockquote>
+<p>这条链上，<strong>哪台设备负责用宽带账号建立 PPPoE 连接，拿到公网 IP，并做 NAT</strong>？</p>
+</blockquote>
+<p>答案只有两种常见情况：</p>
+<pre><code class="language-text">光猫路由模式：光猫拨号，光猫拿公网 IP，光猫做 NAT
+光猫桥接模式：路由器拨号，路由器拿公网 IP，路由器做 NAT
+</code></pre>
+<p>先把这句话记住，后面的判断都是围绕它展开。</p>
+<hr />
+<h4 id="s02-内化点一-三种上网方式-pppoe-dhcp-静态-ip">内化点一：三种上网方式——PPPoE、DHCP、静态 IP</h4>
+<h5 id="s02-1-1-pppoe-家庭宽带最常见的-账号拨号">1.1 PPPoE：家庭宽带最常见的“账号拨号”</h5>
+<p><strong>是什么</strong></p>
+<p>PPPoE 是把 PPP 协议跑在以太网上的一种拨号方式。现场理解成三件事就够了：</p>
+<ol>
+<li>需要<strong>宽带账号和密码</strong>；</li>
+<li>由光猫或路由器发起拨号；</li>
+<li>拨通后由运营商侧的 <strong>BRAS</strong> 分配一个地址，并建立会话。</li>
+</ol>
+<pre><code class="language-text">光猫/路由器  ──PPPoE 拨号──►  BRAS
+     │                         │
+     │  账号/密码              │ 认证
+     │                         ▼
+     │                        AAA（认证/计费/授权）
+     │                         │
+     ◄──── 分配 IP、建立会话 ──┘
+</code></pre>
+<p><strong>现场特征</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>要账号密码</td>
+<td>开通单/装机单上会有</td>
+</tr>
+<tr>
+<td>WAN 口设置里选 PPPoE</td>
+<td>光猫或路由器管理页能看到</td>
+</tr>
+<tr>
+<td>有“连接/断开”状态</td>
+<td>拨通后显示已连接、获取到 IP</td>
+</tr>
+<tr>
+<td>常见错误码</td>
+<td>691（认证失败）、678（无响应）</td>
+</tr>
+<tr>
+<td>家庭最常见</td>
+<td>电信/联通/移动家庭宽带多数是 PPPoE</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>PPPoE 的关键点</strong></p>
+<ul>
+<li>账号密码错、欠费、绑定不对 → 691；</li>
+<li>光路不通、VLAN 不对、BRAS 不可达 → 678；</li>
+<li>拨号成功不代表一定能上网，还要看 DNS、NAT、上游路由；</li>
+<li>同一账号可能不允许同时在多处拨号，第二次拨可能把第一次踢下线，或直接 691。</li>
+</ul>
+<p><strong>MTU 小知识（只查，不背）</strong></p>
+<p>PPPoE 有额外头部开销，常见 MTU 是 1492，而普通以太网是 1500。极少数情况下会出现“能 ping 通、网页打不开/大文件传不了”，才需要查 MTU/MSS。现场不要一上来就改 MTU。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫 WAN 设置里填了宽带账号密码，点“连接”后显示已连接。这是什么上网方式？</p>
+</blockquote>
+<p>参考答案：PPPoE 拨号。</p>
+<hr />
+<h5 id="s02-1-2-dhcp-自动获取地址-不等于-拨号">1.2 DHCP：自动获取地址，不等于“拨号”</h5>
+<p><strong>是什么</strong></p>
+<p>WAN 口设成 DHCP（动态 IP/自动获取），表示：</p>
+<blockquote>
+<p>我不主动拨号，上游是谁给我地址，我就用谁的。</p>
+</blockquote>
+<p>上游可能是：</p>
+<ul>
+<li>已经拨好号的光猫（光猫路由模式）；</li>
+<li>企业/园区的 DHCP 服务器；</li>
+<li>酒店、宿舍、出租房的上级路由；</li>
+<li>部分运营商的 IPoE 接入。</li>
+</ul>
+<p><strong>现场特征</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不要账号密码</td>
+<td>WAN 口选“动态 IP/自动获取”</td>
+</tr>
+<tr>
+<td>自动拿到 IP、掩码、网关、DNS</td>
+<td>管理页能看到</td>
+</tr>
+<tr>
+<td>常见于光猫已经路由</td>
+<td>路由器 WAN 接光猫 LAN，拿私网地址</td>
+</tr>
+<tr>
+<td>也可能是企业/酒店</td>
+<td>上游直接发地址</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最容易混淆的一点</strong></p>
+<blockquote>
+<p><strong>DHCP 不是拨号。</strong> 它只是“自动拿地址”。</p>
+</blockquote>
+<p>如果光猫已经 PPPoE 拨号并做 NAT，路由器 WAN 设 DHCP，路由器拿到的是光猫发的私网地址（如 <code>192.168.1.x</code>），这就是<strong>双重 NAT</strong>。</p>
+<p>如果光猫是桥接，路由器 WAN 设 DHCP，通常拿不到地址，因为上游没有 DHCP 服务器，只有 PPPoE 服务器。这时应该用 PPPoE 拨号。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫已经拨号，路由器 WAN 设成 DHCP，能上网吗？谁是第一层 NAT？</p>
+</blockquote>
+<p>参考答案：能上网。光猫做第一层 NAT，路由器做第二层 NAT，形成双重 NAT。</p>
+<hr />
+<h5 id="s02-1-3-静态-ip-参数都是固定的">1.3 静态 IP：参数都是固定的</h5>
+<p><strong>是什么</strong></p>
+<p>WAN 口手动填写：</p>
+<pre><code class="language-text">IP 地址
+子网掩码
+网关
+DNS
+</code></pre>
+<p><strong>现场特征</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>特征</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不需要账号密码</td>
+<td>但需要开通单上的固定参数</td>
+</tr>
+<tr>
+<td>家庭少见</td>
+<td>专线、政企、部分监控/行业应用</td>
+</tr>
+<tr>
+<td>参数不能猜</td>
+<td>IP/掩码/网关/DNS 必须和开通信息一致</td>
+</tr>
+<tr>
+<td>填错就上不了</td>
+<td>典型“有链路、无网络”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场动作</strong></p>
+<ol>
+<li>先看开通单/资源信息，确认是静态 IP；</li>
+<li>四项参数逐项核对，尤其是网关和掩码；</li>
+<li>不确定就联系后台/开通人员，不要拿 <code>192.168.1.1</code> 瞎试；</li>
+<li>配好后 ping 网关、ping 公网 IP、ping 域名，三段验证。</li>
+</ol>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户说“不用拨号，给了四个参数：IP、掩码、网关、DNS”。这是什么上网方式？先核对什么？</p>
+</blockquote>
+<p>参考答案：静态 IP。先核对开通单上的四项参数，尤其是 IP、掩码、网关是否匹配。</p>
+<hr />
+<h5 id="s02-1-4-三种方式对比-一张表分清">1.4 三种方式对比：一张表分清</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>PPPoE</th>
+<th>DHCP</th>
+<th>静态 IP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>要不要账号密码</td>
+<td>要</td>
+<td>不要</td>
+<td>不要</td>
+</tr>
+<tr>
+<td>谁发地址</td>
+<td>BRAS/运营商服务器</td>
+<td>上游 DHCP 服务器</td>
+<td>人工填写</td>
+</tr>
+<tr>
+<td>家庭常见度</td>
+<td>最高</td>
+<td>常见（光猫已路由时）</td>
+<td>少见</td>
+</tr>
+<tr>
+<td>WAN 口显示</td>
+<td>已连接/拨号成功</td>
+<td>已获取/动态 IP</td>
+<td>固定 IP</td>
+</tr>
+<tr>
+<td>典型错误</td>
+<td>691、678</td>
+<td>拿不到地址/169.254</td>
+<td>网关不通、参数错</td>
+</tr>
+<tr>
+<td>谁做 NAT</td>
+<td>拨号的那台设备</td>
+<td>上游做 NAT，本机可能是二级</td>
+<td>看组网，通常本机或上游</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场怎么快速判断</strong></p>
+<ol>
+<li>看 WAN 设置：选的是 PPPoE、DHCP 还是静态；</li>
+<li>看 WAN 状态：有没有账号、有没有拨号按钮、拿到什么 IP；</li>
+<li>问用户：装机时有没有给账号密码；</li>
+<li>看开通单：上面会写接入方式；</li>
+<li>电脑直连光猫：要拨号才能上网 → 光猫桥接；自动就能上 → 光猫路由。</li>
+</ol>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫 WAN 是桥接，路由器 WAN 应该选哪种方式？为什么？</p>
+</blockquote>
+<p>参考答案：PPPoE。桥接后光猫不拨号，上游只有 PPPoE 服务器，路由器必须用账号密码拨号。</p>
+<hr />
+<h4 id="s02-内化点二-谁在拨号-光猫路由-vs-桥接-双重-nat">内化点二：谁在拨号——光猫路由 vs 桥接，双重 NAT</h4>
+<h5 id="s02-2-1-光猫路由模式-光猫自己拨号">2.1 光猫路由模式：光猫自己拨号</h5>
+<p><strong>工作方式</strong></p>
+<pre><code class="language-text">手机/电脑
+  │  网关 = 光猫 LAN 口
+  ▼
+光猫：PPPoE 拨号 + NAT + DHCP + Wi-Fi
+  │  公网 IP 在光猫 WAN 口
+  ▼
+光路 → 运营商
+</code></pre>
+<p><strong>谁负责什么</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>谁负责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拨号</td>
+<td>光猫</td>
+</tr>
+<tr>
+<td>拿公网 IP</td>
+<td>光猫</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>光猫</td>
+</tr>
+<tr>
+<td>给手机发地址</td>
+<td>光猫的 DHCP</td>
+</tr>
+<tr>
+<td>手机网关</td>
+<td>光猫 LAN 口地址</td>
+</tr>
+<tr>
+<td>Wi-Fi</td>
+<td>光猫自带的 Wi-Fi，或外接路由器</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>适合场景</strong></p>
+<ul>
+<li>小户型、设备少；</li>
+<li>用户只需要能上网，不需要复杂功能；</li>
+<li>不想额外买路由器；</li>
+<li>IPTV/电话由光猫统一承载。</li>
+</ul>
+<p><strong>再接路由器时</strong></p>
+<p>如果光猫已经路由，再接一台路由器，正确做法通常是：</p>
+<blockquote>
+<p>路由器改 <strong>AP 模式</strong>（LAN-LAN，关 DHCP），只当无线接入点用。</p>
+</blockquote>
+<p>这样只有光猫一层 NAT，所有设备在同一网段，端口映射只做一次。</p>
+<hr />
+<h5 id="s02-2-2-光猫桥接模式-光猫只做光电转换-路由器拨号">2.2 光猫桥接模式：光猫只做光电转换，路由器拨号</h5>
+<p><strong>工作方式</strong></p>
+<pre><code class="language-text">手机/电脑
+  │  网关 = 路由器 LAN 口
+  ▼
+路由器：PPPoE 拨号 + NAT + DHCP + Wi-Fi
+  │  公网 IP 在路由器 WAN 口
+  ▼
+光猫：只做光电转换（桥接）
+  │
+  ▼
+光路 → 运营商
+</code></pre>
+<p><strong>谁负责什么</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>谁负责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拨号</td>
+<td>路由器</td>
+</tr>
+<tr>
+<td>拿公网 IP</td>
+<td>路由器</td>
+</tr>
+<tr>
+<td>NAT</td>
+<td>路由器</td>
+</tr>
+<tr>
+<td>给手机发地址</td>
+<td>路由器的 DHCP</td>
+</tr>
+<tr>
+<td>手机网关</td>
+<td>路由器 LAN 口地址</td>
+</tr>
+<tr>
+<td>光猫的角色</td>
+<td>光电转换，通常不再做 NAT</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>适合场景</strong></p>
+<ul>
+<li>需要路由器的端口映射、DDNS、VPN、家长控制等功能；</li>
+<li>需要更好的 Wi-Fi 覆盖；</li>
+<li>需要单层 NAT，方便远程访问/NAS/监控；</li>
+<li>用户明确要求改桥接。</li>
+</ul>
+<p><strong>注意</strong></p>
+<ul>
+<li>桥接改的是“上网 WAN”，IPTV、语音电话通常仍由光猫按 VLAN 处理，改之前确认开通单和当地规范；</li>
+<li>改桥接通常需要运营商后台/装维权限，不要让用户自己乱改；</li>
+<li>桥接后路由器必须拨号，插上路由器不会自动上网。</li>
+</ul>
+<hr />
+<h5 id="s02-2-3-三种组网对照-谁拿公网-ip-谁做-nat">2.3 三种组网对照：谁拿公网 IP、谁做 NAT</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>组网</th>
+<th>谁拨号</th>
+<th>谁拿公网 IP</th>
+<th>谁做 NAT</th>
+<th>手机网关</th>
+<th>路由器怎么接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光猫路由</td>
+<td>光猫</td>
+<td>光猫</td>
+<td>光猫</td>
+<td>光猫 LAN 口</td>
+<td>AP 模式（LAN-LAN，关 DHCP）</td>
+</tr>
+<tr>
+<td>光猫桥接</td>
+<td>路由器</td>
+<td>路由器</td>
+<td>路由器</td>
+<td>路由器 LAN 口</td>
+<td>WAN 口 PPPoE 拨号</td>
+</tr>
+<tr>
+<td>光猫路由 + 二级路由</td>
+<td>光猫</td>
+<td>光猫</td>
+<td>光猫 + 路由器两层</td>
+<td>路由器 LAN 口</td>
+<td>WAN 口接光猫 LAN，双重 NAT</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话判断</strong></p>
+<blockquote>
+<p>看<strong>公网 IP 落在谁身上</strong>：落在光猫，光猫拨号；落在路由器，路由器拨号。</p>
+</blockquote>
+<hr />
+<h5 id="s02-2-4-现场判断-谁在拨号-的三招">2.4 现场判断“谁在拨号”的三招</h5>
+<h6 id="s02-第一招-看光猫管理页的-wan-状态">第一招：看光猫管理页的 WAN 状态</h6>
+<ul>
+<li>WAN 里有 PPPoE 连接、显示已连接、拿到公网 IP → 光猫在拨；</li>
+<li>WAN 显示桥接/无连接 → 可能光猫桥接，路由器在拨；</li>
+<li>看到的是 <code>192.168.x.x</code> 或 <code>100.64.x.x</code> → 不是真公网 IP，可能上游还有 NAT。</li>
+</ul>
+<h6 id="s02-第二招-看路由器-wan-状态">第二招：看路由器 WAN 状态</h6>
+<ul>
+<li>路由器 WAN 显示 PPPoE 已连接，WAN 口拿到公网 IP → 路由器在拨；</li>
+<li>路由器 WAN 显示动态 IP，拿到的是 <code>192.168.x.x</code> → 光猫在拨，路由器是二级；</li>
+<li>路由器 WAN 显示未连接 → 拨号没成功，先查账号/线路。</li>
+</ul>
+<h6 id="s02-第三招-电脑直连光猫-lan-口">第三招：电脑直连光猫 LAN 口</h6>
+<ul>
+<li>电脑自动获取地址就能上网 → 光猫路由；</li>
+<li>电脑必须自己 PPPoE 拨号才能上网 → 光猫桥接；</li>
+<li>只能拿到管理地址、不能上网 → 可能桥接，或光猫 WAN 没配好。</li>
+</ul>
+<blockquote>
+<p><strong>注意</strong>：能打开光猫管理页，不等于能上网；管理地址和上网通道是两回事。</p>
+</blockquote>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫管理页 WAN 显示 PPPoE 已连接；路由器 WAN 是动态 IP；手机网关是路由器 LAN 口。谁在拨号？有几层 NAT？</p>
+</blockquote>
+<p>参考答案：光猫在拨号；光猫和路由器两层 NAT。</p>
+<hr />
+<h5 id="s02-2-5-双重-nat-为什么-平时没事-一用就出问题">2.5 双重 NAT：为什么“平时没事，一用就出问题”</h5>
+<p><strong>什么是双重 NAT</strong></p>
+<pre><code class="language-text">手机 192.168.1.10
+  │
+  ▼
+路由器 NAT（第一层私网 → 第二层私网）
+  │  路由器 WAN 192.168.1.2
+  ▼
+光猫 NAT（第二层私网 → 公网）
+  │  光猫 WAN 公网 IP
+  ▼
+互联网
+</code></pre>
+<p>两层 NAT 都能上网，所以普通用户“平时没事”。但以下场景容易出问题：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>现象</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>端口映射</td>
+<td>外网访问不进来</td>
+<td>只做了一层，另一层没做</td>
+</tr>
+<tr>
+<td>远程监控</td>
+<td>手机看不到摄像头</td>
+<td>两层地址转换，映射不完整</td>
+</tr>
+<tr>
+<td>NAS/远程桌面</td>
+<td>连接失败或时通时断</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>游戏联机</td>
+<td>NAT 类型差、联机受限</td>
+<td>多层 NAT 影响打洞</td>
+</tr>
+<tr>
+<td>UPnP</td>
+<td>自动映射失效</td>
+<td>只在其中一层生效</td>
+</tr>
+<tr>
+<td>IPv6</td>
+<td>地址/前缀分配异常</td>
+<td>多层设备可能不转发前缀</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么判断是不是双重 NAT</strong></p>
+<ol>
+<li>光猫 WAN 有公网 IP，说明光猫拨号；</li>
+<li>路由器 WAN 拿到的是 <code>192.168.x.x</code> 或 <code>10.x.x.x</code>，说明它在光猫下面；</li>
+<li>手机网关是路由器 LAN 口；</li>
+<li>登录路由器看 WAN IP，再对比“我的公网 IP”，两者不一致 → 有 NAT。</li>
+</ol>
+<p><strong>怎么改回一层</strong></p>
+<p>方案 A：光猫保持路由，路由器改 AP 模式</p>
+<pre><code class="language-text">光猫（拨号 + NAT + DHCP）
+  │ LAN 口
+  ▼
+路由器 LAN 口（AP 模式，关 DHCP）
+  │
+  ▼
+手机/电脑
+</code></pre>
+<p>步骤：</p>
+<ol>
+<li>登录路由器，找到“AP 模式/接入点模式”；</li>
+<li>如果没有 AP 模式，手动设置：
+   - 路由器 LAN IP 改成和光猫同网段、但不冲突的地址（如光猫 <code>192.168.1.1</code>，路由器 <code>192.168.1.2</code>）；
+   - 关闭路由器 DHCP；
+   - 光猫 LAN 口接路由器 <strong>LAN 口</strong>，不要接 WAN 口；</li>
+<li>重启后，手机连路由器 Wi-Fi，网关应变成光猫地址。</li>
+</ol>
+<p>方案 B：光猫改桥接，路由器 PPPoE 拨号</p>
+<pre><code class="language-text">光猫（桥接，只做光电转换）
+  │ LAN 口
+  ▼
+路由器 WAN 口（PPPoE 拨号 + NAT + DHCP）
+  │
+  ▼
+手机/电脑
+</code></pre>
+<p>步骤：</p>
+<ol>
+<li>确认开通单/当地规范允许改桥接；</li>
+<li>光猫改桥接（后台或装维权限）；</li>
+<li>路由器 WAN 选 PPPoE，填宽带账号密码；</li>
+<li>确认路由器拿到公网 IP；</li>
+<li>IPTV/电话按原方式接光猫对应端口，不要动业务 VLAN。</li>
+</ol>
+<blockquote>
+<p><strong>二选一，不要两边都拨。</strong> 光猫拨了、路由器又拨，容易互相踢下线或形成多重 NAT。</p>
+</blockquote>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫路由 + 路由器 WAN 再接光猫 LAN，用户要装远程监控。为什么要做两层端口映射？怎么改成一层？</p>
+</blockquote>
+<p>参考答案：因为光猫和路由器各做一层 NAT，外网要进来必须两层都放行；可以把路由器改成 AP 模式（LAN-LAN、关 DHCP），或光猫改桥接、路由器 PPPoE 拨号。</p>
+<hr />
+<h4 id="s02-内化点三-691-和-678-的判据">内化点三：691 和 678 的判据</h4>
+<h5 id="s02-3-1-691-认证失败-先查账号">3.1 691：认证失败，先查账号</h5>
+<p><strong>含义</strong></p>
+<p>691 是 PPPoE 认证失败。通俗说：</p>
+<blockquote>
+<p>账号密码没通过运营商的认证服务器。</p>
+</blockquote>
+<p><strong>常见原因</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>账号/密码错</td>
+<td>多输入空格、大小写、后缀漏了</td>
+</tr>
+<tr>
+<td>欠费/停机</td>
+<td>账号状态异常，认证被拒</td>
+</tr>
+<tr>
+<td>账号过期/未开通</td>
+<td>装机单未生效、资源未绑定</td>
+</tr>
+<tr>
+<td>端口/MAC 绑定</td>
+<td>换了光猫/路由器，绑定信息没更新</td>
+</tr>
+<tr>
+<td>账号已在别处登录</td>
+<td>同账号多拨，被踢或拒绝</td>
+</tr>
+<tr>
+<td>认证域/服务类型错</td>
+<td>账号后缀、业务类型不对</td>
+</tr>
+<tr>
+<td>VLAN 错</td>
+<td>少数情况下认证报文到不了正确的 BRAS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>检查顺序</strong></p>
+<pre><code class="language-text">1. 账号状态：是否欠费、停机、未开通
+2. 账号密码：逐字核对，注意空格/后缀
+3. 绑定信息：光猫 SN/MAC、端口是否变更
+4. 在线状态：是否已在别处拨号
+5. 业务类型/VLAN：是否和开通单一致
+6. 最后才怀疑光猫硬件
+</code></pre>
+<p><strong>关键判据</strong></p>
+<blockquote>
+<p>691 + PON 正常 → 光路大概率没问题，先查账号，不要先换光猫。</p>
+</blockquote>
+<p><strong>现场话术</strong></p>
+<blockquote>
+<p>“691 是认证没通过，不是线路断了。我先核对账号状态和密码，再看是不是绑定或在线冲突。”</p>
+</blockquote>
+<hr />
+<h5 id="s02-3-2-678-远程计算机无响应-先查线路">3.2 678：远程计算机无响应，先查线路</h5>
+<p><strong>含义</strong></p>
+<p>678 是 PPPoE 拨号时收不到上游响应。通俗说：</p>
+<blockquote>
+<p>拨号请求发出去了，但 BRAS 那边没回。</p>
+</blockquote>
+<p><strong>常见原因</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>原因</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光路断/光衰大</td>
+<td>LOS 红、收光过低</td>
+</tr>
+<tr>
+<td>光猫异常</td>
+<td>死机、注册失败、WAN 未配置</td>
+</tr>
+<tr>
+<td>VLAN 错</td>
+<td>拨号报文进不了正确的业务通道</td>
+</tr>
+<tr>
+<td>网线/WAN 口</td>
+<td>路由器 WAN 口没插好、网线坏</td>
+</tr>
+<tr>
+<td>上游 BRAS 故障</td>
+<td>同一区域多用户同时故障</td>
+</tr>
+<tr>
+<td>PPPoE 客户端问题</td>
+<td>路由器拨号配置错、固件异常</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>检查顺序</strong></p>
+<pre><code class="language-text">1. 看光猫指示灯：LOS 红？PON 闪/灭？
+2. 测收光功率：是否在合格范围（S05 展开）
+3. 看光猫 WAN/VLAN 配置：是否和开通单一致
+4. 看路由器 WAN 口/网线：是否插对、是否亮灯
+5. 电脑直连光猫拨号：排除路由器问题
+6. 问同分光器/同区域用户：是否集体故障
+7. 仍不通 → 联系后台查 OLT/BRAS/AAA
+</code></pre>
+<p><strong>关键判据</strong></p>
+<blockquote>
+<p>678 + PON 正常 → 光路可能通，但拨号通道/上游可能有问题；先查光功率、VLAN、WAN 配置，不要只重装系统。</p>
+</blockquote>
+<hr />
+<h5 id="s02-3-3-691-和-678-对比-一张表分清">3.3 691 和 678 对比：一张表分清</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>691</th>
+<th>678</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>含义</td>
+<td>认证失败</td>
+<td>远程计算机无响应</td>
+</tr>
+<tr>
+<td>问题段</td>
+<td>账号/认证/业务状态</td>
+<td>线路/光猫/上游/拨号通道</td>
+</tr>
+<tr>
+<td>先查</td>
+<td>账号、密码、欠费、绑定、在线</td>
+<td>光路、光功率、VLAN、WAN、BRAS</td>
+</tr>
+<tr>
+<td>PON 正常时</td>
+<td>大概率账号问题</td>
+<td>光路可能正常，但上游/配置可能有问题</td>
+</tr>
+<tr>
+<td>常见误判</td>
+<td>“一定是密码错”</td>
+<td>“一定是线路断”</td>
+</tr>
+<tr>
+<td>现场动作</td>
+<td>查 BSS/账号状态，核对密码</td>
+<td>看指示灯、测光、查 VLAN/上游</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>其他错误码（只查，不背）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>代码</th>
+<th>含义</th>
+<th>大概方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>769</td>
+<td>无法连接到指定目标</td>
+<td>本机网卡被禁用</td>
+</tr>
+<tr>
+<td>651</td>
+<td>调制解调器报告错误</td>
+<td>光猫/网卡/驱动/线路</td>
+</tr>
+<tr>
+<td>619</td>
+<td>无法连接到远程计算机</td>
+<td>端口/线路/账号在线</td>
+</tr>
+<tr>
+<td>676</td>
+<td>电话占线</td>
+<td>语音线路占用/配置</td>
+</tr>
+<tr>
+<td>815</td>
+<td>宽带连接失败</td>
+<td>线路/账号/网卡</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>错误码只是线索。最终要靠三样证据：<strong>光功率、WAN 状态、账号状态</strong>。</p>
+</blockquote>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>拨号报 691，PON 灯正常。先查账号还是先查线路？列出 2–3 个检查点。</p>
+</blockquote>
+<p>参考答案：先查账号。检查账号/密码、是否欠费/停机、是否绑定旧设备/MAC、是否已在别处登录。PON 正常说明光路大概率没问题。</p>
+<hr />
+<h4 id="s02-本课陷阱-六个常见错解">本课陷阱：六个常见错解</h4>
+<h5 id="s02-陷阱-1-691-一定是密码错">陷阱 1：“691 一定是密码错。”</h5>
+<p>错。欠费、停机、过期、绑定、账号在线、业务类型错都可能 691。密码只是最常见的一种。</p>
+<h5 id="s02-陷阱-2-678-一定是线路断">陷阱 2：“678 一定是线路断。”</h5>
+<p>错。光猫、VLAN、WAN 口、路由器拨号配置、上游 BRAS 都可能。PON 正常时更要查配置和上游。</p>
+<h5 id="s02-陷阱-3-光猫桥接后-插上路由器就能上网">陷阱 3：“光猫桥接后，插上路由器就能上网。”</h5>
+<p>错。桥接后光猫不拨号，路由器必须自己 PPPoE 拨号。</p>
+<h5 id="s02-陷阱-4-光猫路由-路由器-wan-再拨号-网速更快">陷阱 4：“光猫路由 + 路由器 WAN 再拨号，网速更快。”</h5>
+<p>错。这样容易形成双重 NAT 或多拨冲突，不会更快，端口映射更麻烦。</p>
+<h5 id="s02-陷阱-5-路由器-lan-lan-接光猫-不用关-dhcp">陷阱 5：“路由器 LAN-LAN 接光猫，不用关 DHCP。”</h5>
+<p>错。两个 DHCP 服务器会冲突，设备可能拿到错误的网关，表现为时通时断。</p>
+<h5 id="s02-陷阱-6-wan-拿到-ip-就一定是公网-ip">陷阱 6：“WAN 拿到 IP 就一定是公网 IP。”</h5>
+<p>不一定。可能是 <code>192.168.x.x</code>、<code>10.x.x.x</code>，甚至 <code>100.64.x.x</code> 的运营商级 NAT 地址。要做外网访问，必须确认是真公网 IP。</p>
+<hr />
+<h4 id="s02-本课速查卡">本课速查卡</h4>
+<pre><code class="language-text">三种方式：
+  PPPoE  = 账号密码拨号，家庭最常见
+  DHCP   = 自动拿地址，不是拨号
+  静态IP = 手动填四项，专线/政企多见
+
+谁拨号：
+  光猫路由   → 光猫拨号、光猫 NAT
+  光猫桥接   → 路由器拨号、路由器 NAT
+  光猫路由+二级路由 → 两层 NAT
+
+判断三招：
+  1. 看光猫 WAN 状态
+  2. 看路由器 WAN 状态/拿到的 IP
+  3. 电脑直连光猫，看要不要拨号
+
+691 → 先查账号/欠费/绑定/在线
+678 → 先查光路/光功率/VLAN/WAN/上游
+
+一层 NAT 最省事；
+两层 NAT 端口映射麻烦；
+二选一，不要两边都拨。
+</code></pre>
+<hr />
+<h4 id="s02-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</h4>
+<ol>
+<li>家里/宿舍的光猫是路由还是桥接？谁在拨号？你是怎么判断的？看不到管理页就写出两种可能和判断方法。</li>
+<li>用户报 678，PON 灯正常，写出 3 步排查顺序，并说明每一步看什么证据。</li>
+<li>光猫路由 + 路由器二级路由，用户要装远程监控，说明为什么要做两层端口映射，或者怎么改成一层 NAT。</li>
+</ol>
+<hr />
+<h4 id="s02-验收标准">验收标准</h4>
+<ul>
+<li class="task"><span class="box"></span>能说清 PPPoE、DHCP、静态 IP 的区别和现场特征。</li>
+<li class="task"><span class="box"></span>看光猫/路由器 WAN 状态，能判断谁在拨号、谁拿公网 IP、谁做 NAT。</li>
+<li class="task"><span class="box"></span>能说出双重 NAT 的两个坑，并给出改回一层的方法。</li>
+<li class="task"><span class="box"></span>691/678 能说出先查什么，不把错误码当结论。</li>
+</ul>
+</div>
+</section>
+<section class="lesson-panel" id="lesson-s03" role="tabpanel" aria-labelledby="tab-s03" hidden>
+<div class="lesson-content">
+<details class="lesson-toc"><summary>本课目录</summary><div class="toc">
+<ul>
+<li><a href="#s03-0-先建立一张图">0. 先建立一张图</a></li>
+<li><a href="#s03-内化点一-ping-三段-网关-公网-ip-域名">内化点一：ping 三段——网关、公网 IP、域名</a><ul>
+<li><a href="#s03-1-1-ping-到底在做什么">1.1 ping 到底在做什么</a></li>
+<li><a href="#s03-1-2-第一段-ping-网关">1.2 第一段：ping 网关</a></li>
+<li><a href="#s03-1-3-第二段-ping-公网-ip">1.3 第二段：ping 公网 IP</a></li>
+<li><a href="#s03-1-4-第三段-ping-域名">1.4 第三段：ping 域名</a></li>
+<li><a href="#s03-1-5-三段-ping-的结果对照表">1.5 三段 ping 的结果对照表</a></li>
+</ul>
+</li>
+<li><a href="#s03-内化点二-tracert-看路径在哪一跳断">内化点二：tracert——看路径在哪一跳断</a><ul>
+<li><a href="#s03-2-1-tracert-在做什么">2.1 tracert 在做什么</a></li>
+<li><a href="#s03-2-2-什么时候用-tracert">2.2 什么时候用 tracert</a></li>
+</ul>
+</li>
+<li><a href="#s03-内化点三-ipconfig-nslookup-看本机参数和-dns">内化点三：ipconfig / nslookup——看本机参数和 DNS</a><ul>
+<li><a href="#s03-3-1-ipconfig-先确认本机四件套">3.1 ipconfig：先确认本机四件套</a></li>
+<li><a href="#s03-3-2-nslookup-专门验证-dns">3.2 nslookup：专门验证 DNS</a></li>
+<li><a href="#s03-3-3-三条命令的组合流程">3.3 三条命令的组合流程</a></li>
+</ul>
+</li>
+<li><a href="#s03-本课陷阱-五个常见错解">本课陷阱：五个常见错解</a><ul>
+<li><a href="#s03-陷阱-1-ping-不通就是断网">陷阱 1：“ping 不通就是断网。”</a></li>
+<li><a href="#s03-陷阱-2-ping-通就说明网络没问题">陷阱 2：“ping 通就说明网络没问题。”</a></li>
+<li><a href="#s03-陷阱-3-tracert-有-就是断点">陷阱 3：“tracert 有 * 就是断点。”</a></li>
+<li><a href="#s03-陷阱-4-ping-域名不通就是-dns">陷阱 4：“ping 域名不通就是 DNS。”</a></li>
+<li><a href="#s03-陷阱-5-命令越多越专业">陷阱 5：“命令越多越专业。”</a></li>
+</ul>
+</li>
+<li><a href="#s03-本课速查卡">本课速查卡</a></li>
+<li><a href="#s03-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</a></li>
+<li><a href="#s03-验收标准">验收标准</a></li>
+</ul>
+</div>
+</details><h3 id="s03-s03-三条命令分段-ping-tracert-ipconfig-nslookup-详解" class="lesson-title">S03 · 三条命令分段：ping、tracert、ipconfig/nslookup（详解）</h3>
+<blockquote>
+<p>对应课程地图：S03｜3 个内化点｜建议 40–50 分钟
+用法：命令不是用来“炫技”，而是用证据把故障切到某一段。
+边界：不背命令参数全表；不学 TCP 握手、ICMP 报文格式、路由协议。</p>
+</blockquote>
+<hr />
+<h4 id="s03-0-先建立一张图">0. 先建立一张图</h4>
+<p>排障最怕两件事：</p>
+<ol>
+<li>一上来就换设备；</li>
+<li>用户说“上不了网”，你跟着一起猜。</li>
+</ol>
+<p>三条命令的作用，就是把“上不了网”切成四段：</p>
+<pre><code class="language-text">本机地址对不对？        → ipconfig
+到网关通不通？          → ping 网关
+到运营商/公网通不通？    → ping 公网 IP
+域名解析通不通？        → ping 域名 / nslookup
+路径在哪一跳断？        → tracert
+</code></pre>
+<p>对应的分段：</p>
+<pre><code class="language-text">[本机] ── [局域网/网关] ── [光猫/光路/运营商] ── [DNS] ── [网站/应用]
+   ipconfig      ping 网关        ping 公网 IP        nslookup     浏览器
+</code></pre>
+<p><strong>本课的核心习惯</strong>：</p>
+<blockquote>
+<p>每一条命令都要先问：它通，能证明什么？它不通，能排除什么？</p>
+</blockquote>
+<hr />
+<h4 id="s03-内化点一-ping-三段-网关-公网-ip-域名">内化点一：ping 三段——网关、公网 IP、域名</h4>
+<h5 id="s03-1-1-ping-到底在做什么">1.1 ping 到底在做什么</h5>
+<p>ping 发的是 <strong>ICMP Echo Request</strong>（回声请求），对方回 <strong>ICMP Echo Reply</strong>（回声应答）。</p>
+<p>它验证的是：</p>
+<ul>
+<li>目标 IP 是否可达；</li>
+<li>往返时间大概多少（RTT）；</li>
+<li>有没有丢包。</li>
+</ul>
+<p>它<strong>不验证</strong>：</p>
+<ul>
+<li>网站服务是否正常（对方可能禁 ping，但网页能开）；</li>
+<li>端口是否开放；</li>
+<li>DNS 是否正常（除非你 ping 的是域名）；</li>
+<li>应用层是否登录/鉴权。</li>
+</ul>
+<p>所以：</p>
+<blockquote>
+<p>ping 通 ≠ 一定能上网；ping 不通 ≠ 一定是断网。</p>
+</blockquote>
+<p>但在装维现场，ping 仍然是最快、最直观的分段工具。</p>
+<p><strong>基本用法（Windows）</strong></p>
+<pre><code class="language-text">ping 192.168.1.1          ping 网关
+ping 223.5.5.5            ping 公网 IP
+ping www.baidu.com        ping 域名
+</code></pre>
+<p>常用参数（只查，不背）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+<th>现场用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-t</code></td>
+<td>一直 ping，直到手动停止</td>
+<td>观察是否间歇丢包</td>
+</tr>
+<tr>
+<td><code>-n 10</code></td>
+<td>ping 10 次</td>
+<td>统计丢包率</td>
+</tr>
+<tr>
+<td><code>-l 1472</code></td>
+<td>指定包大小</td>
+<td>测 MTU（进阶，不要求）</td>
+</tr>
+<tr>
+<td><code>-w 1000</code></td>
+<td>超时 1000 毫秒</td>
+<td>慢链路</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎么看输出</strong></p>
+<pre><code class="language-text">正在 Ping 192.168.1.1 具有 32 字节的数据:
+来自 192.168.1.1 的回复: 字节=32 时间=1ms TTL=64
+来自 192.168.1.1 的回复: 字节=32 时间=1ms TTL=64
+
+192.168.1.1 的 Ping 统计信息:
+    数据包: 已发送 = 4，已接收 = 4，丢失 = 0 (0% 丢失)
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>现场怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>时间=1ms</code></td>
+<td>往返延迟</td>
+<td>局域网一般 &lt;5ms；外网看距离</td>
+</tr>
+<tr>
+<td><code>TTL=64</code></td>
+<td>剩余生存时间</td>
+<td>可粗略判断经过了多少路由，不要求精算</td>
+</tr>
+<tr>
+<td><code>丢失 = 0%</code></td>
+<td>丢包率</td>
+<td>有丢包说明链路不稳</td>
+</tr>
+<tr>
+<td><code>请求超时</code></td>
+<td>没收到回应</td>
+<td>可能不通，也可能对方禁 ping</td>
+</tr>
+<tr>
+<td><code>无法访问目标主机</code></td>
+<td>本机/网关直接报错</td>
+<td>通常本地链路或路由问题</td>
+</tr>
+<tr>
+<td><code>找不到主机</code></td>
+<td>域名解析失败</td>
+<td>DNS 问题</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h5 id="s03-1-2-第一段-ping-网关">1.2 第一段：ping 网关</h5>
+<p><strong>目的</strong></p>
+<p>确认“本机到家里出口”这一段通不通。</p>
+<pre><code class="language-text">ping 192.168.1.1
+</code></pre>
+<p>（网关地址以 <code>ipconfig</code> 实际显示为准，不一定是 <code>192.168.1.1</code>。）</p>
+<p><strong>结果怎么读</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>说明</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通，延迟 1–3ms，0% 丢包</td>
+<td>本机到网关正常</td>
+<td>进入第二段</td>
+</tr>
+<tr>
+<td>不通/超时</td>
+<td>本机到网关这一段有问题</td>
+<td>查 IP/掩码/网关、Wi-Fi/网线、路由器</td>
+</tr>
+<tr>
+<td>时通时断、丢包</td>
+<td>链路不稳/Wi-Fi 干扰/IP 冲突</td>
+<td>查无线信号、网线、ARP</td>
+</tr>
+<tr>
+<td><code>无法访问目标主机</code></td>
+<td>本机路由/网关配置错</td>
+<td>查网关是否同网段</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>网关不通的常见原因</strong></p>
+<ul>
+<li>网关地址填错；</li>
+<li>掩码错，网关不在同网段；</li>
+<li>手机/电脑连错了 Wi-Fi（连到邻居家/旧路由）；</li>
+<li>路由器/光猫死机；</li>
+<li>网线坏、网口坏；</li>
+<li>IP 冲突。</li>
+</ul>
+<p><strong>注意</strong></p>
+<p>少数网关/防火墙会禁 ICMP，导致 ping 不通但实际能上网。现场判断时要结合：</p>
+<ul>
+<li>能不能打开网关管理页；</li>
+<li>能不能 ping 通公网；</li>
+<li>设备是否正常拿到地址。</li>
+</ul>
+<p>不要只凭“ping 网关不通”就断定网关坏。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p><code>ipconfig</code> 显示 IP <code>192.168.1.10</code>、网关 <code>192.168.1.1</code>，ping 网关超时。先查什么？</p>
+</blockquote>
+<p>参考答案：先查本机到网关的链路和配置：Wi-Fi/网线、网关地址、掩码、IP 冲突、路由器是否死机。不要先查 DNS。</p>
+<hr />
+<h5 id="s03-1-3-第二段-ping-公网-ip">1.3 第二段：ping 公网 IP</h5>
+<p><strong>目的</strong></p>
+<p>跳过 DNS，确认“从家里出口到互联网”通不通。</p>
+<pre><code class="language-text">ping 223.5.5.5
+ping 114.114.114.114
+</code></pre>
+<p>选公网 IP 的原则：</p>
+<ul>
+<li>选稳定的公共地址；</li>
+<li>最好多试两个，避免单个地址禁 ping；</li>
+<li>不要用 <code>8.8.8.8</code> 作为唯一判断，国内可能被限制。</li>
+</ul>
+<p><strong>结果怎么读</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>说明</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通</td>
+<td>本机 → 网关 → 公网这段基本通</td>
+<td>进入第三段，查 DNS</td>
+</tr>
+<tr>
+<td>不通，网关通</td>
+<td>问题在光猫/光路/拨号/上游/NAT</td>
+<td>查光猫指示灯、WAN 状态、拨号、光功率</td>
+</tr>
+<tr>
+<td>不通，网关也不通</td>
+<td>先解决本地链路</td>
+<td>回到第一段</td>
+</tr>
+<tr>
+<td>时通时断</td>
+<td>线路质量/光衰/无线干扰/上游拥塞</td>
+<td>结合 ping 网关和光功率判断</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>网关通、公网不通，说明什么</strong></p>
+<p>说明数据已经能到家里出口，但出不了运营商网络。常见：</p>
+<ul>
+<li>光猫没有拨号/拨号失败；</li>
+<li>光猫桥接但路由器没拨号；</li>
+<li>光路断/光衰大；</li>
+<li>VLAN 错；</li>
+<li>上游 BRAS/区域故障；</li>
+<li>路由器 WAN 口没插好；</li>
+<li>NAT/防火墙配置错。</li>
+</ul>
+<p>这一段已经进入 S02 和 S04 的范围。S03 只负责把它“切出来”。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>ping 网关通，ping <code>223.5.5.5</code> 不通。问题大概在哪一段？</p>
+</blockquote>
+<p>参考答案：本机到网关正常；问题在光猫/光路/拨号/上游这一段，不是 DNS。</p>
+<hr />
+<h5 id="s03-1-4-第三段-ping-域名">1.4 第三段：ping 域名</h5>
+<p><strong>目的</strong></p>
+<p>在“公网 IP 已通”的前提下，验证 DNS 解析是否正常。</p>
+<pre><code class="language-text">ping www.baidu.com
+</code></pre>
+<p><strong>结果怎么读</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>说明</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>先显示解析出的 IP，再正常回复</td>
+<td>DNS 和连通性都正常</td>
+<td>查应用层</td>
+</tr>
+<tr>
+<td><code>找不到主机</code> / <code>Ping 请求找不到主机</code></td>
+<td>域名没解析出来</td>
+<td>查 DNS 配置、DNS 服务器</td>
+</tr>
+<tr>
+<td>解析出 IP，但请求超时</td>
+<td>DNS 正常，目标不通/禁 ping</td>
+<td>结合公网 IP 和其他网站判断</td>
+</tr>
+<tr>
+<td>解析到奇怪的 IP</td>
+<td>DNS 被劫持/污染/ hosts 异常</td>
+<td>换 DNS、查 hosts</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键区别</strong></p>
+<pre><code class="language-text">“找不到主机”  → 解析失败，DNS 段
+“请求超时”    → 解析成功，但目标没回，连通性段
+</code></pre>
+<p>这两个提示不能混。很多人看到“ping 百度不通”就说 DNS 坏，其实要看提示语。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>ping <code>223.5.5.5</code> 通，ping <code>www.baidu.com</code> 提示“找不到主机”。问题在哪？</p>
+</blockquote>
+<p>参考答案：DNS。公网 IP 通说明链路正常，域名解析失败说明 DNS 配置/服务器有问题。</p>
+<hr />
+<h5 id="s03-1-5-三段-ping-的结果对照表">1.5 三段 ping 的结果对照表</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>网关</th>
+<th>公网 IP</th>
+<th>域名</th>
+<th>判断</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不通</td>
+<td>不通</td>
+<td>不通</td>
+<td>本地链路/网关/地址问题</td>
+<td>查 IP、掩码、网关、Wi-Fi/网线</td>
+</tr>
+<tr>
+<td>通</td>
+<td>不通</td>
+<td>不通</td>
+<td>光猫/光路/拨号/上游问题</td>
+<td>查指示灯、WAN、光功率、账号</td>
+</tr>
+<tr>
+<td>通</td>
+<td>通</td>
+<td>不通</td>
+<td>DNS 问题</td>
+<td>查 DNS、nslookup、缓存</td>
+</tr>
+<tr>
+<td>通</td>
+<td>通</td>
+<td>通</td>
+<td>网络层基本正常</td>
+<td>查浏览器/代理/应用/网站</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话</strong></p>
+<blockquote>
+<p>网关看“家里”，公网看“出口”，域名看“查号台”。</p>
+</blockquote>
+<hr />
+<h4 id="s03-内化点二-tracert-看路径在哪一跳断">内化点二：tracert——看路径在哪一跳断</h4>
+<h5 id="s03-2-1-tracert-在做什么">2.1 tracert 在做什么</h5>
+<p>tracert（Windows）利用 TTL（生存时间）逐跳探测：</p>
+<ul>
+<li>先发 TTL=1 的包，第一跳路由器回“超时”，于是知道第一跳是谁；</li>
+<li>再发 TTL=2，第二跳回“超时”；</li>
+<li>一直增加到目标或最大跳数。</li>
+</ul>
+<p>结果就是一条路径：</p>
+<pre><code class="language-text">tracert www.baidu.com
+
+1     1 ms     1 ms     1 ms  192.168.1.1
+2     5 ms     6 ms     5 ms  10.10.0.1
+3    12 ms    11 ms    12 ms  202.96.1.1
+4     *        *        *     请求超时。
+5    18 ms    18 ms    19 ms   ...
+</code></pre>
+<p><strong>怎么读</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>通常是谁</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 跳</td>
+<td>家里的网关</td>
+<td>和 ping 网关一致</td>
+</tr>
+<tr>
+<td>第 2–3 跳</td>
+<td>运营商接入/城域网</td>
+<td>光猫后面、BRAS 附近</td>
+</tr>
+<tr>
+<td>中间跳</td>
+<td>骨干网/互联</td>
+<td>跨网、跨地区</td>
+</tr>
+<tr>
+<td>最后几跳</td>
+<td>目标服务器所在网络</td>
+<td>接近目标</td>
+</tr>
+<tr>
+<td><code>* * *</code></td>
+<td>该跳没回 ICMP</td>
+<td>不一定断，可能只是禁 ping</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>最重要的判断</strong></p>
+<blockquote>
+<p>看“从哪一跳开始一直不通”，而不是看单个 <code>*</code>。</p>
+</blockquote>
+<ul>
+<li>前几跳通，某一跳之后全是 <code>*</code>，且 ping 目标也不通 → 可能在该段之后断；</li>
+<li>只有某一跳是 <code>*</code>，后面又通了 → 该跳只是不回 ICMP，路径本身没断；</li>
+<li>第 1 跳就不通 → 本地链路/网关问题；</li>
+<li>第 1 跳通，第 2 跳开始不通 → 光猫/运营商接入段。</li>
+</ul>
+<p><strong>注意</strong></p>
+<ul>
+<li>路径可能不对称：去程和回程走不同路由；</li>
+<li>负载均衡会导致每次 tracert 路径略有不同；</li>
+<li>运营商可能对 ICMP 限速，<code>*</code> 不代表真故障；</li>
+<li>tracert 慢，不要频繁刷；现场用 <code>-d</code> 跳过域名解析更快。</li>
+</ul>
+<p><strong>常用参数（只查）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-d</code></td>
+<td>不解析域名，速度快</td>
+</tr>
+<tr>
+<td><code>-h 15</code></td>
+<td>最多 15 跳</td>
+</tr>
+<tr>
+<td><code>-w 1000</code></td>
+<td>每跳超时 1 秒</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>tracert 第 1 跳通，第 2 跳开始连续 <code>*</code>，ping 公网也不通。问题大概在哪？</p>
+</blockquote>
+<p>参考答案：家里的网关正常，问题在光猫/运营商接入/上游这一段；需要结合光猫指示灯、WAN 状态、光功率继续查。</p>
+<hr />
+<h5 id="s03-2-2-什么时候用-tracert">2.2 什么时候用 tracert</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>用不用</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ping 网关不通</td>
+<td>先不用</td>
+<td>先解决本地链路</td>
+</tr>
+<tr>
+<td>ping 网关通、公网不通</td>
+<td>用</td>
+<td>看断在第几跳</td>
+</tr>
+<tr>
+<td>能上网但某个网站慢/打不开</td>
+<td>用</td>
+<td>看路径是否绕、是否在某一跳丢包</td>
+</tr>
+<tr>
+<td>DNS 解析失败</td>
+<td>先 nslookup</td>
+<td>tracert 域名也要先解析</td>
+</tr>
+<tr>
+<td>怀疑跨网互联问题</td>
+<td>用</td>
+<td>看是否在互联节点异常</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>tracert 的局限</strong></p>
+<ul>
+<li>只能看 ICMP 路径，不代表 TCP/UDP 业务走同一条路；</li>
+<li>目标/中间设备可能禁 ICMP；</li>
+<li>不能直接告诉你“哪个设备坏了”，只能给方向；</li>
+<li>不能替代光功率、WAN 状态、账号状态这些证据。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户说“某个网站很慢，其他网站正常”。你先用什么命令？看什么？</p>
+</blockquote>
+<p>参考答案：先 ping 该网站域名，再 tracert 该域名；看是否解析正常、哪一跳开始延迟明显升高或丢包。注意单个 <code>*</code> 不一定代表故障。</p>
+<hr />
+<h4 id="s03-内化点三-ipconfig-nslookup-看本机参数和-dns">内化点三：ipconfig / nslookup——看本机参数和 DNS</h4>
+<h5 id="s03-3-1-ipconfig-先确认本机四件套">3.1 ipconfig：先确认本机四件套</h5>
+<p><strong>基本用法</strong></p>
+<pre><code class="language-text">ipconfig
+ipconfig /all
+</code></pre>
+<p><code>ipconfig</code> 只显示简要信息；<code>ipconfig /all</code> 显示完整信息，排障优先用 <code>/all</code>。</p>
+<p><strong>重点看什么</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>正常/异常</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IPv4 地址</td>
+<td>本机 IP</td>
+<td><code>169.254.x.x</code> 异常；正常私网地址</td>
+</tr>
+<tr>
+<td>子网掩码</td>
+<td>网段范围</td>
+<td>常见 <code>255.255.255.0</code></td>
+</tr>
+<tr>
+<td>默认网关</td>
+<td>出口</td>
+<td>必须和 IP 同网段</td>
+</tr>
+<tr>
+<td>DNS 服务器</td>
+<td>查号台</td>
+<td>不能为空；可以是网关/公共 DNS</td>
+</tr>
+<tr>
+<td>DHCP 已启用</td>
+<td>是否自动获取</td>
+<td>是/否，和现场配置一致</td>
+</tr>
+<tr>
+<td>物理地址</td>
+<td>MAC</td>
+<td>用于查绑定/冲突</td>
+</tr>
+<tr>
+<td>租约获取/过期</td>
+<td>DHCP 租期</td>
+<td>过期未续可能断网</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>常见异常</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>说明</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>169.254.x.x</code></td>
+<td>没拿到 DHCP</td>
+<td>查 DHCP、链路、地址池</td>
+</tr>
+<tr>
+<td><code>0.0.0.0</code></td>
+<td>未分配</td>
+<td>查网卡/ DHCP</td>
+</tr>
+<tr>
+<td>网关为空</td>
+<td>没拿到网关</td>
+<td>查 DHCP 或静态配置</td>
+</tr>
+<tr>
+<td>DNS 为空</td>
+<td>没拿到 DNS</td>
+<td>手动配置或查 DHCP</td>
+</tr>
+<tr>
+<td>网关和 IP 不同段</td>
+<td>配置错</td>
+<td>改网关/掩码</td>
+</tr>
+<tr>
+<td>多个默认网关</td>
+<td>路由冲突</td>
+<td>只保留一个</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>常用修复命令（只查）</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ipconfig /release</code></td>
+<td>释放当前地址</td>
+<td>重新获取前</td>
+</tr>
+<tr>
+<td><code>ipconfig /renew</code></td>
+<td>重新获取地址</td>
+<td>怀疑 DHCP 异常</td>
+</tr>
+<tr>
+<td><code>ipconfig /flushdns</code></td>
+<td>清 DNS 缓存</td>
+<td>DNS 改过/解析异常</td>
+</tr>
+<tr>
+<td><code>ipconfig /displaydns</code></td>
+<td>查看 DNS 缓存</td>
+<td>怀疑缓存污染</td>
+</tr>
+<tr>
+<td><code>ipconfig /registerdns</code></td>
+<td>重新注册 DNS</td>
+<td>企业域环境，家用少</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意</strong></p>
+<ul>
+<li><code>/release</code> 和 <code>/renew</code> 会短暂断网，远程操作要谨慎；</li>
+<li>现场先记录当前参数，再动手；</li>
+<li>不要为了“清一下”随便重置网络，可能把用户配置弄丢。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p><code>ipconfig /all</code> 显示 IP <code>169.254.10.20</code>、网关为空。说明什么？</p>
+</blockquote>
+<p>参考答案：没拿到 DHCP 地址。查 DHCP 服务、Wi-Fi/网线链路、地址池。</p>
+<hr />
+<h5 id="s03-3-2-nslookup-专门验证-dns">3.2 nslookup：专门验证 DNS</h5>
+<p><strong>基本用法</strong></p>
+<pre><code class="language-text">nslookup www.baidu.com
+nslookup www.baidu.com 114.114.114.114
+</code></pre>
+<ul>
+<li>第一条：用本机配置的 DNS 查；</li>
+<li>第二条：强制用 <code>114.114.114.114</code> 查，排除本机 DNS 配置问题。</li>
+</ul>
+<p><strong>输出怎么看</strong></p>
+<pre><code class="language-text">服务器:  UnKnown
+Address:  192.168.1.1
+
+非权威应答:
+名称:    www.baidu.com
+Addresses:  110.242.68.3
+            110.242.68.4
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>部分</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>服务器/Address</td>
+<td>实际使用的 DNS 服务器</td>
+</tr>
+<tr>
+<td>非权威应答</td>
+<td>来自缓存/递归结果，不是权威服务器直答，正常</td>
+</tr>
+<tr>
+<td>名称/Addresses</td>
+<td>解析出的 IP</td>
+</tr>
+<tr>
+<td><code>Non-existent domain</code></td>
+<td>域名不存在/解析失败</td>
+</tr>
+<tr>
+<td><code>Request to ... timed out</code></td>
+<td>DNS 服务器没响应</td>
+</tr>
+<tr>
+<td><code>Server: UnKnown</code></td>
+<td>反解不到 DNS 服务器名字，不影响结果</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>两种失败要分清</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>提示</th>
+<th>含义</th>
+<th>方向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Non-existent domain</code> / <code>找不到主机</code></td>
+<td>DNS 明确说没有这个域名</td>
+<td>域名拼错、DNS 配置错、域名未注册</td>
+</tr>
+<tr>
+<td><code>Request timed out</code></td>
+<td>DNS 服务器没回</td>
+<td>DNS 地址不可达、网络不通、DNS 被拦</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>进阶用法（只查）</strong></p>
+<pre><code class="language-text">nslookup
+&gt; server 114.114.114.114
+&gt; www.baidu.com
+&gt; exit
+</code></pre>
+<p>进入交互模式后可以切换 DNS 服务器，连续查多个域名。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>本机 DNS 查 <code>www.baidu.com</code> 超时，换成 <code>114.114.114.114</code> 能解析。问题在哪？</p>
+</blockquote>
+<p>参考答案：本机配置的 DNS 服务器不可用或不可达；网络本身可能是通的，改 DNS 或查原 DNS 地址。</p>
+<hr />
+<h5 id="s03-3-3-三条命令的组合流程">3.3 三条命令的组合流程</h5>
+<pre><code class="language-text">第 1 步：ipconfig /all
+  → 看 IP、掩码、网关、DNS 是否正常
+  → 169.254/0.0.0.0：先解决 DHCP/链路，后面不用急着 ping
+
+第 2 步：ping 网关
+  → 不通：本地链路/网关/掩码
+  → 通：继续
+
+第 3 步：ping 公网 IP（223.5.5.5）
+  → 不通：光猫/光路/拨号/上游
+  → 通：继续
+
+第 4 步：ping 域名（www.baidu.com）
+  → 提示“找不到主机”：DNS
+  → 通：继续
+
+第 5 步：nslookup
+  → 确认 DNS 服务器和解析结果
+  → 换公共 DNS 对比
+
+第 6 步：tracert
+  → 看路径在哪一跳异常
+  → 只在需要定位路径时用
+</code></pre>
+<p><strong>案例：Wi-Fi 已连接，网页打不开</strong></p>
+<pre><code class="language-text">ipconfig /all
+  IP 192.168.1.104，网关 192.168.1.1，DNS 192.168.1.1   → 地址正常
+
+ping 192.168.1.1        → 通
+ping 223.5.5.5          → 通
+ping www.baidu.com      → 找不到主机
+
+nslookup www.baidu.com  → 超时
+nslookup www.baidu.com 114.114.114.114 → 正常
+</code></pre>
+<p>结论：本机 DNS <code>192.168.1.1</code> 没有正常转发解析；改 DNS 或查路由器 DNS 设置。</p>
+<p><strong>案例：能上微信，网页打不开</strong></p>
+<pre><code class="language-text">ipconfig /all          → 地址正常
+ping 网关               → 通
+ping 223.5.5.5         → 通
+ping www.baidu.com     → 找不到主机
+nslookup               → 解析失败
+</code></pre>
+<p>结论：DNS 段故障。微信可能用缓存 IP/HTTPDNS，所以还能用。</p>
+<p><strong>案例：网关通，公网不通</strong></p>
+<pre><code class="language-text">ipconfig /all          → 地址正常
+ping 网关               → 通
+ping 223.5.5.5         → 超时
+tracert 223.5.5.5      → 第 1 跳通，第 2 跳起全 *
+</code></pre>
+<p>结论：本地正常，问题在光猫/光路/拨号/上游；转 S02/S04 查指示灯、WAN 状态、光功率。</p>
+<hr />
+<h4 id="s03-本课陷阱-五个常见错解">本课陷阱：五个常见错解</h4>
+<h5 id="s03-陷阱-1-ping-不通就是断网">陷阱 1：“ping 不通就是断网。”</h5>
+<p>不一定。对方可能禁 ICMP，或防火墙拦截。要结合端口、网页、其他目标判断。</p>
+<h5 id="s03-陷阱-2-ping-通就说明网络没问题">陷阱 2：“ping 通就说明网络没问题。”</h5>
+<p>不一定。ping 只证明 IP 可达，不证明 DNS、端口、应用正常。</p>
+<h5 id="s03-陷阱-3-tracert-有-就是断点">陷阱 3：“tracert 有 <code>*</code> 就是断点。”</h5>
+<p>不一定。中间设备可能不回 ICMP。要看后续跳是否恢复、目标是否可达。</p>
+<h5 id="s03-陷阱-4-ping-域名不通就是-dns">陷阱 4：“ping 域名不通就是 DNS。”</h5>
+<p>要看提示：<code>找不到主机</code> 才是解析失败；<code>请求超时</code> 可能是目标不通/禁 ping。</p>
+<h5 id="s03-陷阱-5-命令越多越专业">陷阱 5：“命令越多越专业。”</h5>
+<p>排障不是刷命令。每条命令都要有目的，能回答“这一段通不通”。</p>
+<hr />
+<h4 id="s03-本课速查卡">本课速查卡</h4>
+<pre><code class="language-text">ipconfig /all
+  → IP、掩码、网关、DNS、DHCP、MAC
+
+ping 网关
+  → 本机到家里出口
+
+ping 223.5.5.5
+  → 家里到公网
+
+ping www.baidu.com
+  → DNS + 目标可达性
+
+nslookup 域名
+  → 专门查 DNS
+  → 换 114.114.114.114 对比
+
+tracert 域名/IP
+  → 看路径在哪一跳异常
+  → 单个 * 不等于断
+
+结果对照：
+  网关不通             → 本地链路/地址
+  网关通、公网不通     → 光猫/光路/拨号/上游
+  公网通、域名不通     → DNS
+  全通、网页打不开     → 浏览器/代理/应用
+
+一句话：
+  先分段，再定因；命令是证据，不是结论。
+</code></pre>
+<hr />
+<h4 id="s03-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</h4>
+<ol>
+<li>在自己的电脑/手机上执行 <code>ipconfig /all</code>（或查看 Wi-Fi 详情），记录 IP、掩码、网关、DNS，并判断是否正常。</li>
+<li>用户说“网页打不开”，你依次 ping 网关、<code>223.5.5.5</code>、<code>www.baidu.com</code>，结果分别是通、通、找不到主机。写出你的结论和下一步。</li>
+<li>tracert 输出第 1 跳通、第 2 跳开始连续 <code>*</code>，但第 5 跳又通了，最后目标也通。这个 <code>*</code> 说明什么？要不要报故障？</li>
+</ol>
+<hr />
+<h4 id="s03-验收标准">验收标准</h4>
+<ul>
+<li class="task"><span class="box"></span>能说清三段 ping 各验证哪一段。</li>
+<li class="task"><span class="box"></span>能根据三段 ping 的结果，判断问题在本地、光路/上游还是 DNS。</li>
+<li class="task"><span class="box"></span>能看懂 tracert 的基本输出，知道单个 <code>*</code> 不代表断。</li>
+<li class="task"><span class="box"></span>会用 <code>ipconfig /all</code> 看四件套，会用 <code>nslookup</code> 对比 DNS。</li>
+</ul>
+</div>
+</section>
+<section class="lesson-panel" id="lesson-s04" role="tabpanel" aria-labelledby="tab-s04" hidden>
+<div class="lesson-content">
+<details class="lesson-toc"><summary>本课目录</summary><div class="toc">
+<ul>
+<li><a href="#s04-0-先建立一张图">0. 先建立一张图</a></li>
+<li><a href="#s04-内化点一-脱稿画出-ftth-链路">内化点一：脱稿画出 FTTH 链路</a><ul>
+<li><a href="#s04-1-1-每个设备是干什么的">1.1 每个设备是干什么的</a></li>
+<li><a href="#s04-1-2-光路里的-段-和-点">1.2 光路里的“段”和“点”</a></li>
+</ul>
+</li>
+<li><a href="#s04-内化点二-光猫接口与指示灯">内化点二：光猫接口与指示灯</a><ul>
+<li><a href="#s04-2-1-光猫的常见接口">2.1 光猫的常见接口</a></li>
+<li><a href="#s04-2-2-指示灯-先看哪几个">2.2 指示灯：先看哪几个</a></li>
+<li><a href="#s04-2-3-常见灯组合怎么判断">2.3 常见灯组合怎么判断</a></li>
+</ul>
+</li>
+<li><a href="#s04-内化点三-故障分段-局端-线路-用户侧">内化点三：故障分段——局端、线路、用户侧</a><ul>
+<li><a href="#s04-3-1-三个段怎么分">3.1 三个段怎么分</a></li>
+<li><a href="#s04-3-2-现场排查顺序">3.2 现场排查顺序</a></li>
+<li><a href="#s04-3-3-三个典型案例">3.3 三个典型案例</a></li>
+<li><a href="#s04-3-4-现场安全与工艺">3.4 现场安全与工艺</a></li>
+</ul>
+</li>
+<li><a href="#s04-本课陷阱-五个常见错解">本课陷阱：五个常见错解</a><ul>
+<li><a href="#s04-陷阱-1-los-红就是光猫坏">陷阱 1：“LOS 红就是光猫坏。”</a></li>
+<li><a href="#s04-陷阱-2-pon-闪就是没光">陷阱 2：“PON 闪就是没光。”</a></li>
+<li><a href="#s04-陷阱-3-光猫灯全亮就说明网络正常">陷阱 3：“光猫灯全亮就说明网络正常。”</a></li>
+<li><a href="#s04-陷阱-4-用户家上不了网-先换光猫">陷阱 4：“用户家上不了网，先换光猫。”</a></li>
+<li><a href="#s04-陷阱-5-分光器越大越好-随便插一个口就行">陷阱 5：“分光器越大越好/随便插一个口就行。”</a></li>
+</ul>
+</li>
+<li><a href="#s04-本课速查卡">本课速查卡</a></li>
+<li><a href="#s04-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</a></li>
+<li><a href="#s04-验收标准">验收标准</a></li>
+</ul>
+</div>
+</details><h3 id="s04-s04-ftth-链路与设备-从-olt-到光猫-详解" class="lesson-title">S04 · FTTH 链路与设备：从 OLT 到光猫（详解）</h3>
+<blockquote>
+<p>对应课程地图：S04｜3 个内化点｜建议 50–60 分钟
+用法：先能脱稿画链路，再认接口和指示灯，最后用“局端/线路/用户侧”分段。
+边界：不学 PON 帧结构、测距、DBA、分光比计算；品牌差异只作识别。</p>
+</blockquote>
+<hr />
+<h4 id="s04-0-先建立一张图">0. 先建立一张图</h4>
+<p>FTTH（Fiber To The Home，光纤到户）的完整链路：</p>
+<pre><code class="language-text">机房                          室外/楼道                     用户家
+┌─────────┐   ┌──────┐   ┌──────────┐   ┌────────┐   ┌────────┐   ┌────────┐
+│  OLT    │──▶│ ODF  │──▶│ 光交箱   │──▶│ 分纤箱 │──▶│ 分光器 │──▶│ 皮线光缆│
+│ 局端设备 │   │配线架│   │ 光缆交接 │   │ 分线盒 │   │ 1:N    │   │ 入户    │
+└─────────┘   └──────┘   └──────────┘   └────────┘   └────────┘   └───┬────┘
+                                                                       │
+                                                                       ▼
+                                                                  ┌────────┐
+                                                                  │ 光猫   │
+                                                                  │ ONU    │
+                                                                  └───┬────┘
+                                                                      │ 网线/Wi-Fi
+                                                                      ▼
+                                                                  ┌────────┐
+                                                                  │ 路由器 │
+                                                                  └────────┘
+</code></pre>
+<p><strong>先记主干，不记细节</strong>：</p>
+<blockquote>
+<p>OLT → 光交 → 分纤箱 → 分光器 → 皮线 → 光猫 → 路由器。</p>
+</blockquote>
+<p>这条链上，<strong>光猫以前是运营商的责任边界，光猫以后是用户侧</strong>。现场排障先问：问题在光猫之前，还是光猫之后？</p>
+<hr />
+<h4 id="s04-内化点一-脱稿画出-ftth-链路">内化点一：脱稿画出 FTTH 链路</h4>
+<h5 id="s04-1-1-每个设备是干什么的">1.1 每个设备是干什么的</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>设备</th>
+<th>位置</th>
+<th>作用</th>
+<th>现场怎么认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OLT</td>
+<td>运营商机房</td>
+<td>局端光线路终端，PON 的“总头”，管理多个 ONU</td>
+<td>装维一般看不到，只知道在机房</td>
+</tr>
+<tr>
+<td>ODF</td>
+<td>机房</td>
+<td>光纤配线架，把光缆成端、跳接</td>
+<td>机房内，成排的适配器</td>
+</tr>
+<tr>
+<td>光交箱</td>
+<td>路边/小区</td>
+<td>光缆交接箱，主干光缆和配线光缆在这里跳接</td>
+<td>路边大铁箱，里面是法兰盘</td>
+</tr>
+<tr>
+<td>分纤箱</td>
+<td>楼道/弱电井</td>
+<td>光缆分纤箱/分线盒，把配线光缆分给多户</td>
+<td>楼道里的小箱子，常放分光器</td>
+</tr>
+<tr>
+<td>分光器</td>
+<td>光交/分纤箱内</td>
+<td>把 1 路光分成 N 路（1:2、1:4、1:8、1:16、1:32、1:64）</td>
+<td>小方块/插片，带输入和多个输出口</td>
+</tr>
+<tr>
+<td>皮线光缆</td>
+<td>楼道到用户家</td>
+<td>入户光缆，通常 2 芯，黄色/白色</td>
+<td>从门口/弱电箱进户的细光缆</td>
+</tr>
+<tr>
+<td>光猫 ONU</td>
+<td>用户家</td>
+<td>光信号转电信号，注册到 OLT；路由模式下还负责拨号/NAT/Wi-Fi</td>
+<td>用户家桌上/弱电箱里</td>
+</tr>
+<tr>
+<td>路由器</td>
+<td>用户家</td>
+<td>扩展 Wi-Fi、拨号、NAT、端口映射</td>
+<td>光猫后面，可能没有</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话理解 PON</strong></p>
+<p>PON（无源光网络）里，OLT 是“总头”，分光器是“分叉器”，光猫是“末端”。中间的分光器不需要供电，所以叫“无源”。</p>
+<pre><code class="language-text">OLT 的一个 PON 口
+   │
+   ▼
+分光器 1:8
+   ├── 光猫 A
+   ├── 光猫 B
+   ├── 光猫 C
+   └── ... 最多 8 户（或按设计）
+</code></pre>
+<p><strong>分光器的影响</strong></p>
+<ul>
+<li>分光比越大，每户分到的光越少，光衰越大；</li>
+<li>1:2 约 3.5 dB，1:4 约 7.2 dB，1:8 约 10.5 dB，1:16 约 13.8 dB，1:32 约 17.1 dB，1:64 约 20.5 dB（典型值，以铭牌为准）；</li>
+<li>所以分光器不是越多越好，要算光功率预算。</li>
+</ul>
+<p><strong>现场走一遍链路</strong></p>
+<ol>
+<li>用户家：看光猫、皮线、弱电箱；</li>
+<li>楼道：找分纤箱，看分光器、端口标签；</li>
+<li>小区：找光交箱，看主干/配线；</li>
+<li>机房：OLT/ODF 由后台/线路人员确认。</li>
+</ol>
+<p>装维上门通常只处理到“分纤箱—皮线—光猫”这一段；再往上要联系线路/机房。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>不看资料，按顺序说出 FTTH 链路的 7 个环节。</p>
+</blockquote>
+<p>参考答案：OLT → 光交 → 分纤箱 → 分光器 → 皮线光缆 → 光猫 → 路由器。（ODF 可放在 OLT 之后。）</p>
+<hr />
+<h5 id="s04-1-2-光路里的-段-和-点">1.2 光路里的“段”和“点”</h5>
+<p>排障时不能只说“光路坏了”，要能说清是哪一个“段”：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>段</th>
+<th>范围</th>
+<th>典型问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主干段</td>
+<td>OLT—光交</td>
+<td>主干光缆断、OLT 端口故障、跳纤错</td>
+</tr>
+<tr>
+<td>配线段</td>
+<td>光交—分纤箱</td>
+<td>配线光缆断、跳接错、法兰脏</td>
+</tr>
+<tr>
+<td>入户段</td>
+<td>分纤箱—光猫</td>
+<td>皮线断、弯折、接头脏、分光器端口错</td>
+</tr>
+<tr>
+<td>用户段</td>
+<td>光猫—路由器—终端</td>
+<td>网线、Wi-Fi、路由器、终端</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>“点”主要是连接点</strong>：</p>
+<ul>
+<li>法兰（适配器）；</li>
+<li>熔接点；</li>
+<li>冷接子；</li>
+<li>分光器端口；</li>
+<li>光猫 PON 口。</li>
+</ul>
+<p>现场经验：<strong>光路故障里，连接点脏污/松动/弯折占比很高</strong>，不一定都是光缆断。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户家光猫 LOS 红，楼道分纤箱里同一分光器其他用户正常。问题更可能在哪一段？</p>
+</blockquote>
+<p>参考答案：更可能在“分纤箱—光猫”的入户段（皮线、接头、光猫 PON 口），而不是主干段或 OLT。</p>
+<hr />
+<h4 id="s04-内化点二-光猫接口与指示灯">内化点二：光猫接口与指示灯</h4>
+<h5 id="s04-2-1-光猫的常见接口">2.1 光猫的常见接口</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>接口</th>
+<th>标识</th>
+<th>作用</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PON 口</td>
+<td><code>PON</code> / <code>OPTICAL</code></td>
+<td>接皮线光缆，SC/APC 或 SC/UPC</td>
+<td>不要用手摸端面；不要折</td>
+</tr>
+<tr>
+<td>LAN 口</td>
+<td><code>LAN1</code>–<code>LAN4</code></td>
+<td>接电脑、路由器、IPTV 机顶盒</td>
+<td>哪个口走 IPTV 看开通配置</td>
+</tr>
+<tr>
+<td>IPTV 口</td>
+<td><code>IPTV</code> / <code>LAN2</code> 等</td>
+<td>专用 IPTV 业务口</td>
+<td>机顶盒插错口会黑屏/认证失败</td>
+</tr>
+<tr>
+<td>电话口</td>
+<td><code>POTS</code> / <code>PHONE</code></td>
+<td>接固定电话</td>
+<td>不是所有光猫都有</td>
+</tr>
+<tr>
+<td>电源口</td>
+<td><code>POWER</code></td>
+<td>12V 电源</td>
+<td>电压/极性要对</td>
+</tr>
+<tr>
+<td>复位孔</td>
+<td><code>RESET</code></td>
+<td>恢复出厂</td>
+<td>会清配置，不要乱按</td>
+</tr>
+<tr>
+<td>WPS 键</td>
+<td><code>WPS</code></td>
+<td>快速配对 Wi-Fi</td>
+<td>现场少用</td>
+</tr>
+<tr>
+<td>USB 口</td>
+<td><code>USB</code></td>
+<td>部分光猫支持存储/共享</td>
+<td>不影响上网</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>SC/APC 和 SC/UPC</strong></p>
+<ul>
+<li>绿色接头通常是 APC（斜面研磨），蓝色通常是 UPC（平面研磨）；</li>
+<li>两者端面结构不同，混接会有额外损耗/反射；</li>
+<li>现场按原接头颜色和型号配套，不要硬插。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫的 PON 口是干什么的？能不能用手摸端面？</p>
+</blockquote>
+<p>参考答案：接皮线光缆，负责光信号输入；不能用手摸端面，油脂/灰尘会造成损耗。</p>
+<hr />
+<h5 id="s04-2-2-指示灯-先看哪几个">2.2 指示灯：先看哪几个</h5>
+<p>不同品牌光猫的灯不完全一样，但核心就几个：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指示灯</th>
+<th>正常状态</th>
+<th>异常状态</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>POWER</code></td>
+<td>常亮绿灯</td>
+<td>不亮</td>
+<td>没通电/电源坏</td>
+</tr>
+<tr>
+<td><code>PON</code></td>
+<td>常亮绿灯</td>
+<td>闪烁/熄灭</td>
+<td>常亮=已注册；闪烁=正在注册；灭=无光/未注册</td>
+</tr>
+<tr>
+<td><code>LOS</code></td>
+<td>熄灭</td>
+<td>红灯/红闪</td>
+<td>无光/收光过低</td>
+</tr>
+<tr>
+<td><code>LAN1</code>–<code>LAN4</code></td>
+<td>亮/闪</td>
+<td>不亮</td>
+<td>对应口有连接/有数据</td>
+</tr>
+<tr>
+<td><code>WLAN</code> / <code>Wi-Fi</code></td>
+<td>亮/闪</td>
+<td>不亮</td>
+<td>Wi-Fi 开/有数据</td>
+</tr>
+<tr>
+<td><code>INTERNET</code> / <code>WAN</code></td>
+<td>常亮/闪</td>
+<td>不亮/红</td>
+<td>WAN 已连接/有数据；不亮=没拨通</td>
+</tr>
+<tr>
+<td><code>PHONE</code></td>
+<td>亮/闪</td>
+<td>不亮</td>
+<td>电话业务</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>正常启动顺序（大致）</strong></p>
+<pre><code class="language-text">通电 → POWER 亮 → 光猫自检 → PON 开始闪 → 注册成功 PON 常亮 → LOS 灭
+→ WAN 拨号 → INTERNET 亮 → LAN/WLAN 有数据时闪
+</code></pre>
+<p><strong>注意</strong>：品牌差异很大，有的灯是蓝色/绿色，有的把 PON 和 LOS 合并，有的用图标。<strong>以设备面板/说明书为准，不要死背颜色。</strong></p>
+<hr />
+<h5 id="s04-2-3-常见灯组合怎么判断">2.3 常见灯组合怎么判断</h5>
+<h6 id="s04-组合-a-los-红灯-pon-灭-闪">组合 A：LOS 红灯，PON 灭/闪</h6>
+<p><strong>含义</strong>：光猫收不到光，或收光太低。</p>
+<p><strong>先查</strong>：</p>
+<ol>
+<li>皮线是否插紧、接头是否脏/断；</li>
+<li>皮线是否被门夹、弯折、老鼠咬；</li>
+<li>分纤箱里分光器端口是否插对/松动；</li>
+<li>同一分光器其他用户是否也断；</li>
+<li>测收光功率；</li>
+<li>以上都正常 → 联系线路/机房查主干。</li>
+</ol>
+<p><strong>结论</strong>：光路问题，优先“线路段”，不是账号问题。</p>
+<h6 id="s04-组合-b-pon-闪烁-los-灭">组合 B：PON 闪烁，LOS 灭</h6>
+<p><strong>含义</strong>：有光，但光猫没注册上/正在注册。</p>
+<p><strong>先查</strong>：</p>
+<ol>
+<li>光猫是否新换/恢复出厂，LOID/SN/密码是否配置；</li>
+<li>是否注册到了错误的 OLT/PON 口；</li>
+<li>后台是否绑定了旧光猫的 SN/MAC；</li>
+<li>光功率是否过低，导致注册不稳定；</li>
+<li>重启光猫再试。</li>
+</ol>
+<p><strong>结论</strong>：光路可能通，问题在“注册/认证/配置”，不一定是线路断。</p>
+<h6 id="s04-组合-c-pon-常亮-los-灭-internet-不亮">组合 C：PON 常亮，LOS 灭，INTERNET 不亮</h6>
+<p><strong>含义</strong>：光猫已注册，但 WAN 没拨通。</p>
+<p><strong>先查</strong>：</p>
+<ol>
+<li>光猫 WAN 是否配置了 PPPoE/账号；</li>
+<li>是否 691/678；</li>
+<li>路由器是否在拨号（桥接模式）；</li>
+<li>VLAN/业务配置是否正确；</li>
+<li>账号是否欠费/绑定。</li>
+</ol>
+<p><strong>结论</strong>：光路正常，问题在“拨号/业务配置/账号”。</p>
+<h6 id="s04-组合-d-pon-常亮-internet-亮-但设备上不了网">组合 D：PON 常亮，INTERNET 亮，但设备上不了网</h6>
+<p><strong>含义</strong>：光猫到运营商这一段基本正常，问题可能在路由器/终端/DNS/Wi-Fi。</p>
+<p><strong>先查</strong>：</p>
+<ol>
+<li>手机/电脑 IP、网关、DNS；</li>
+<li>ping 网关、公网 IP、域名；</li>
+<li>路由器 WAN 状态；</li>
+<li>Wi-Fi 连接/信号；</li>
+<li>终端本身。</li>
+</ol>
+<p><strong>结论</strong>：进入 S01/S03 的地址和命令分段。</p>
+<h6 id="s04-组合-e-lan-灯不亮">组合 E：LAN 灯不亮</h6>
+<p><strong>含义</strong>：对应网口没有 link。</p>
+<p><strong>先查</strong>：</p>
+<ol>
+<li>网线是否插紧；</li>
+<li>网线是否坏/水晶头是否氧化；</li>
+<li>对端设备是否开机；</li>
+<li>是否插错口（WAN/LAN、IPTV）；</li>
+<li>网口是否坏。</li>
+</ol>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫 PON 常亮、LOS 灭、INTERNET 不亮。问题在光路还是拨号？</p>
+</blockquote>
+<p>参考答案：光路已注册，问题更可能在 WAN 拨号/业务配置/账号，不是光路断。</p>
+<hr />
+<h4 id="s04-内化点三-故障分段-局端-线路-用户侧">内化点三：故障分段——局端、线路、用户侧</h4>
+<h5 id="s04-3-1-三个段怎么分">3.1 三个段怎么分</h5>
+<pre><code class="language-text">[局端] ───────── [线路] ───────── [用户侧]
+OLT/BRAS/AAA     光交/分纤箱/分光器/皮线     光猫/路由器/终端
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>段</th>
+<th>包含</th>
+<th>典型现象</th>
+<th>判断证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>局端</td>
+<td>OLT、BRAS、AAA、DHCP、上层网络</td>
+<td>同一 PON/同一区域多户同时故障；PON 正常但全部拨不上</td>
+<td>邻居/同分光器用户、后台告警、OLT 状态</td>
+</tr>
+<tr>
+<td>线路</td>
+<td>主干/配线/皮线、分光器、法兰、熔接点</td>
+<td>单户或部分用户 LOS 红/光功率低；时通时断</td>
+<td>指示灯、收光功率、同分光器对比、OTDR</td>
+</tr>
+<tr>
+<td>用户侧</td>
+<td>光猫、路由器、网线、终端、Wi-Fi</td>
+<td>只有自己家有问题；PON 正常；换设备能好</td>
+<td>换口/换线/换猫/直连测试</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第一句话先问“范围”</strong></p>
+<blockquote>
+<p>是只有你一家，还是邻居/整栋楼都不行？</p>
+</blockquote>
+<ul>
+<li>多户同时 → 优先局端/主干；</li>
+<li>单户 → 优先入户段/用户侧；</li>
+<li>同一分光器部分用户 → 分光器端口/配线段；</li>
+<li>同一户所有设备 → 光猫/路由器；</li>
+<li>同一户只有一台设备 → 终端/Wi-Fi。</li>
+</ul>
+<hr />
+<h5 id="s04-3-2-现场排查顺序">3.2 现场排查顺序</h5>
+<pre><code class="language-text">1. 问范围：一户/多户/整栋？
+2. 看电源：光猫通电吗？POWER 亮吗？
+3. 看指示灯：LOS/PON/INTERNET 组合
+4. 测收光：光功率是否合格（S05）
+5. 看 WAN：PPPoE 是否连接、有没有 691/678
+6. 直连测试：电脑直连光猫 LAN，排除路由器
+7. 换线/换口/换猫：定位用户侧
+8. 仍不通：联系后台查 OLT/BRAS/AAA/线路
+</code></pre>
+<p><strong>每一步都要有“证据”</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>证据</th>
+<th>能排除什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>看 POWER</td>
+<td>灯亮/灭</td>
+<td>电源/通电</td>
+</tr>
+<tr>
+<td>看 LOS</td>
+<td>红/灭</td>
+<td>有没有光</td>
+</tr>
+<tr>
+<td>看 PON</td>
+<td>常亮/闪/灭</td>
+<td>注册状态</td>
+</tr>
+<tr>
+<td>测收光</td>
+<td>dBm 数值</td>
+<td>光路质量</td>
+</tr>
+<tr>
+<td>看 WAN</td>
+<td>已连接/错误码</td>
+<td>拨号/账号</td>
+</tr>
+<tr>
+<td>直连光猫</td>
+<td>能否上网</td>
+<td>路由器问题</td>
+</tr>
+<tr>
+<td>换线/换口</td>
+<td>现象是否变化</td>
+<td>网线/端口</td>
+</tr>
+<tr>
+<td>问邻居</td>
+<td>是否集体故障</td>
+<td>局端/主干</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h5 id="s04-3-3-三个典型案例">3.3 三个典型案例</h5>
+<h6 id="s04-案例-1-los-红灯-邻居正常">案例 1：LOS 红灯，邻居正常</h6>
+<p><strong>现象</strong></p>
+<ul>
+<li>用户家光猫 LOS 红，PON 灭；</li>
+<li>同楼层其他用户正常；</li>
+<li>手机连 Wi-Fi 有信号但上不了网。</li>
+</ul>
+<p><strong>判断</strong></p>
+<p>单户光路问题，优先入户段。</p>
+<p><strong>动作</strong></p>
+<ol>
+<li>检查皮线是否插紧、端面是否脏；</li>
+<li>检查皮线是否被门夹/弯折；</li>
+<li>到分纤箱看分光器端口是否松动/插错；</li>
+<li>清洁/更换皮线或法兰；</li>
+<li>测收光，正常后看 PON 是否常亮；</li>
+<li>仍不通 → 联系线路查配线/主干。</li>
+</ol>
+<h6 id="s04-案例-2-pon-闪烁-los-灭">案例 2：PON 闪烁，LOS 灭</h6>
+<p><strong>现象</strong></p>
+<ul>
+<li>光猫有光，PON 一直闪；</li>
+<li>换过光猫/恢复过出厂；</li>
+<li>上不了网。</li>
+</ul>
+<p><strong>判断</strong></p>
+<p>有光但注册不上，优先注册/配置/绑定。</p>
+<p><strong>动作</strong></p>
+<ol>
+<li>查光猫的 LOID/SN/密码是否填写；</li>
+<li>查后台是否绑定了旧光猫 SN/MAC；</li>
+<li>确认 PON 口/分光器端口是否和开通单一致；</li>
+<li>测收光，排除光功率过低导致注册不稳；</li>
+<li>重启/重新注册；</li>
+<li>仍不行 → 联系后台查 OLT 侧注册状态。</li>
+</ol>
+<h6 id="s04-案例-3-pon-常亮-internet-不亮">案例 3：PON 常亮，INTERNET 不亮</h6>
+<p><strong>现象</strong></p>
+<ul>
+<li>光猫已注册，LOS 灭；</li>
+<li>INTERNET 灯不亮；</li>
+<li>路由器 WAN 显示未连接/691/678。</li>
+</ul>
+<p><strong>判断</strong></p>
+<p>光路正常，问题在拨号/账号/业务配置。</p>
+<p><strong>动作</strong></p>
+<ol>
+<li>看光猫 WAN 是否配置 PPPoE；</li>
+<li>看错误码：691 查账号，678 查 VLAN/上游；</li>
+<li>桥接模式看路由器是否拨号；</li>
+<li>核对账号/密码/欠费/绑定；</li>
+<li>直连光猫拨号测试；</li>
+<li>仍不行 → 后台查 BRAS/AAA/VLAN。</li>
+</ol>
+<hr />
+<h5 id="s04-3-4-现场安全与工艺">3.4 现场安全与工艺</h5>
+<ul>
+<li><strong>不要直视光纤端面/光口</strong>，激光不可见，可能伤眼；</li>
+<li>不要用手摸光纤端面，油脂/灰尘会造成损耗；</li>
+<li>皮线弯曲半径不要太小，避免死折；</li>
+<li>法兰/接头要清洁，必要时用专用清洁工具；</li>
+<li>不要带电插拔电源/频繁重启；</li>
+<li>光猫复位会清配置，确认后再按；</li>
+<li>高空/楼道作业注意安全，不影响其他用户。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户家上不了网，PON 常亮、LOS 灭、INTERNET 不亮，邻居正常。你先查哪一段？</p>
+</blockquote>
+<p>参考答案：光路已注册，优先查用户侧/拨号段：WAN 配置、账号、691/678、路由器拨号；不是先查主干光路。</p>
+<hr />
+<h4 id="s04-本课陷阱-五个常见错解">本课陷阱：五个常见错解</h4>
+<h5 id="s04-陷阱-1-los-红就是光猫坏">陷阱 1：“LOS 红就是光猫坏。”</h5>
+<p>不一定。LOS 红只说明收不到光/收光太低，可能是皮线断、接头脏、分光器端口松、主干断，也可能是光猫 PON 口坏。先查线路，再换猫。</p>
+<h5 id="s04-陷阱-2-pon-闪就是没光">陷阱 2：“PON 闪就是没光。”</h5>
+<p>不一定。PON 闪通常表示“有光但正在注册/注册不上”；完全没光时 PON 可能灭、LOS 红。要结合 LOS 和收光功率。</p>
+<h5 id="s04-陷阱-3-光猫灯全亮就说明网络正常">陷阱 3：“光猫灯全亮就说明网络正常。”</h5>
+<p>不一定。灯只反映设备状态，不反映账号、VLAN、上游、DNS。PON 常亮、INTERNET 亮，仍可能 DNS 坏或网站故障。</p>
+<h5 id="s04-陷阱-4-用户家上不了网-先换光猫">陷阱 4：“用户家上不了网，先换光猫。”</h5>
+<p>错。先看范围、指示灯、收光、WAN 状态。没有证据换猫，可能把好猫换走，问题还在。</p>
+<h5 id="s04-陷阱-5-分光器越大越好-随便插一个口就行">陷阱 5：“分光器越大越好/随便插一个口就行。”</h5>
+<p>错。分光比影响光功率预算，端口要和开通单/标签对应。插错端口可能收光过低或业务不通。</p>
+<hr />
+<h4 id="s04-本课速查卡">本课速查卡</h4>
+<pre><code class="language-text">链路：
+  OLT → 光交 → 分纤箱 → 分光器 → 皮线 → 光猫 → 路由器
+
+接口：
+  PON：皮线光口
+  LAN：网线/路由器/IPTV
+  POTS：电话
+  RESET：恢复出厂，慎按
+
+指示灯：
+  POWER 常亮 = 通电
+  PON 常亮 = 已注册；闪 = 注册中/注册不上；灭 = 无光/未注册
+  LOS 红 = 无光/收光低
+  LAN 闪 = 有数据
+  INTERNET 不亮 = WAN 没拨通
+
+分段：
+  局端：多户同时故障，PON 正常但拨不上
+  线路：单户/部分用户 LOS 红、收光低
+  用户侧：只有自己家，PON 正常，换线/换猫能好
+
+顺序：
+  问范围 → 看电源 → 看灯 → 测收光 → 看 WAN → 直连 → 换线/换口 → 后台
+
+一句话：
+  先看光，再看注册，再看拨号，最后看终端。
+</code></pre>
+<hr />
+<h4 id="s04-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</h4>
+<ol>
+<li>不看资料，画出 FTTH 链路（OLT 到路由器），并标出光猫的位置。</li>
+<li>光猫 LOS 红灯、PON 灭，邻居正常。写出你的 4 步排查顺序。</li>
+<li>光猫 PON 常亮、LOS 灭、INTERNET 不亮。说明问题更可能在哪一段，并列出 3 个检查点。</li>
+</ol>
+<hr />
+<h4 id="s04-验收标准">验收标准</h4>
+<ul>
+<li class="task"><span class="box"></span>能脱稿画出 OLT → 光交 → 分纤箱 → 分光器 → 皮线 → 光猫 → 路由器。</li>
+<li class="task"><span class="box"></span>能说出 PON、LOS、LAN、INTERNET 灯的基本含义。</li>
+<li class="task"><span class="box"></span>看到一组指示灯，能判断问题在光路、注册、拨号还是用户侧。</li>
+<li class="task"><span class="box"></span>能按“局端/线路/用户侧”说出排查顺序和证据。</li>
+</ul>
+</div>
+</section>
+<section class="lesson-panel" id="lesson-s05" role="tabpanel" aria-labelledby="tab-s05" hidden>
+<div class="lesson-content">
+<details class="lesson-toc"><summary>本课目录</summary><div class="toc">
+<ul>
+<li><a href="#s05-0-先建立一张图">0. 先建立一张图</a></li>
+<li><a href="#s05-内化点一-dbm-读法与-onu-收光范围">内化点一：dBm 读法与 ONU 收光范围</a><ul>
+<li><a href="#s05-1-1-dbm-是什么">1.1 dBm 是什么</a></li>
+<li><a href="#s05-1-2-onu-收光范围-记住-合格区间">1.2 ONU 收光范围：记住“合格区间”</a></li>
+<li><a href="#s05-1-3-怎么测收光">1.3 怎么测收光</a></li>
+<li><a href="#s05-1-4-收光异常的两种方向">1.4 收光异常的两种方向</a></li>
+</ul>
+</li>
+<li><a href="#s05-内化点二-光衰从哪来-按什么顺序查">内化点二：光衰从哪来，按什么顺序查</a><ul>
+<li><a href="#s05-2-1-光衰的主要来源">2.1 光衰的主要来源</a></li>
+<li><a href="#s05-2-2-光衰排查顺序">2.2 光衰排查顺序</a></li>
+<li><a href="#s05-2-3-光功率与指示灯的关系">2.3 光功率与指示灯的关系</a></li>
+</ul>
+</li>
+<li><a href="#s05-内化点三-家庭组网方案与坑">内化点三：家庭组网方案与坑</a><ul>
+<li><a href="#s05-3-1-四种常见方案">3.1 四种常见方案</a></li>
+<li><a href="#s05-3-2-四种方案对比">3.2 四种方案对比</a></li>
+<li><a href="#s05-3-3-按户型选方案">3.3 按户型选方案</a></li>
+<li><a href="#s05-3-4-家庭组网的六个坑">3.4 家庭组网的六个坑</a></li>
+</ul>
+</li>
+<li><a href="#s05-本课陷阱-五个常见错解">本课陷阱：五个常见错解</a><ul>
+<li><a href="#s05-陷阱-1-收光-26-dbm-还能上网-就不用管">陷阱 1：“收光 -26 dBm 还能上网，就不用管。”</a></li>
+<li><a href="#s05-陷阱-2-光衰大就换光猫">陷阱 2：“光衰大就换光猫。”</a></li>
+<li><a href="#s05-陷阱-3-分光器随便插一个口就行">陷阱 3：“分光器随便插一个口就行。”</a></li>
+<li><a href="#s05-陷阱-4-路由器-wan-接光猫-lan-最标准">陷阱 4：“路由器 WAN 接光猫 LAN 最标准。”</a></li>
+<li><a href="#s05-陷阱-5-mesh-节点越多越好">陷阱 5：“Mesh 节点越多越好。”</a></li>
+</ul>
+</li>
+<li><a href="#s05-本课速查卡">本课速查卡</a></li>
+<li><a href="#s05-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</a></li>
+<li><a href="#s05-验收标准">验收标准</a></li>
+</ul>
+</div>
+</details><h3 id="s05-s05-光功率与家庭组网-详解" class="lesson-title">S05 · 光功率与家庭组网（详解）</h3>
+<blockquote>
+<p>对应课程地图：S05｜3 个内化点｜建议 55–65 分钟
+用法：先会读 dBm 和判断收光，再知道光衰从哪来，最后会给户型选组网方案。
+边界：不学光功率预算公式、分光器插损表全表、Wi-Fi 协议细节；参数以当地设备铭牌为准。</p>
+</blockquote>
+<hr />
+<h4 id="s05-0-先建立一张图">0. 先建立一张图</h4>
+<p>光功率和组网，其实是两个问题：</p>
+<pre><code class="language-text">光功率：光猫能不能“听清”局端发来的光？
+        太强 → 收光过载
+        太弱 → 收光不足、掉线/注册不上
+
+组网：光猫后面怎么接，才能全屋有 Wi-Fi、少踩 NAT 的坑？
+</code></pre>
+<p>现场顺序通常是：</p>
+<pre><code class="language-text">先保证光路合格（收光正常）
+  → 再保证拨号/上网正常（S02）
+  → 再优化家庭组网（Wi-Fi 覆盖、NAT 层数）
+</code></pre>
+<p>光功率不合格，后面怎么调路由器都白搭。</p>
+<hr />
+<h4 id="s05-内化点一-dbm-读法与-onu-收光范围">内化点一：dBm 读法与 ONU 收光范围</h4>
+<h5 id="s05-1-1-dbm-是什么">1.1 dBm 是什么</h5>
+<p>dBm 是功率的相对单位，不是线性值。记住几个锚点就够：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>dBm</th>
+<th>功率</th>
+<th>直观理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 dBm</code></td>
+<td>1 mW</td>
+<td>基准点</td>
+</tr>
+<tr>
+<td><code>-3 dBm</code></td>
+<td>约 0.5 mW</td>
+<td>少一半</td>
+</tr>
+<tr>
+<td><code>-10 dBm</code></td>
+<td>0.1 mW</td>
+<td>少到 1/10</td>
+</tr>
+<tr>
+<td><code>-20 dBm</code></td>
+<td>0.01 mW</td>
+<td>少到 1/100</td>
+</tr>
+<tr>
+<td><code>-30 dBm</code></td>
+<td>0.001 mW</td>
+<td>少到 1/1000</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个关键规律：</p>
+<ul>
+<li><strong>每 -3 dB，功率减半</strong>；</li>
+<li><strong>每 -10 dB，功率变成 1/10</strong>。</li>
+</ul>
+<p>所以光功率是负数很正常。数值越接近 0，光越强；越负，光越弱。</p>
+<pre><code class="language-text">-8 dBm   强
+-15 dBm  正常偏好
+-20 dBm  正常
+-25 dBm  偏低但可用
+-27 dBm  临界
+-30 dBm  基本不可用
+</code></pre>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p><code>-20 dBm</code> 和 <code>-10 dBm</code>，哪个光更强？强多少？</p>
+</blockquote>
+<p>参考答案：<code>-10 dBm</code> 更强；相差 10 dB，功率是 10 倍。</p>
+<hr />
+<h5 id="s05-1-2-onu-收光范围-记住-合格区间">1.2 ONU 收光范围：记住“合格区间”</h5>
+<p>家庭 GPON/EPON 光猫的收光，现场常用这条线：</p>
+<pre><code class="language-text">合格范围：约 -8 dBm ～ -27 dBm
+工程目标：优于 -25 dBm（即 -8 ～ -25 之间更稳）
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>收光值</th>
+<th>判断</th>
+<th>现场动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高于 <code>-8 dBm</code></td>
+<td>偏强，可能过载</td>
+<td>查是否短距/分光比过小/光猫问题</td>
+</tr>
+<tr>
+<td><code>-8</code> ～ <code>-20 dBm</code></td>
+<td>很好</td>
+<td>正常使用</td>
+</tr>
+<tr>
+<td><code>-20</code> ～ <code>-25 dBm</code></td>
+<td>正常/可接受</td>
+<td>观察稳定性</td>
+</tr>
+<tr>
+<td><code>-25</code> ～ <code>-27 dBm</code></td>
+<td>偏低，临界</td>
+<td>查接头、弯折、分光器；建议改善</td>
+</tr>
+<tr>
+<td>低于 <code>-27 dBm</code></td>
+<td>不合格</td>
+<td>大概率注册不上/掉线，必须查光路</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意</strong></p>
+<ul>
+<li>不同设备等级（Class B+、Class C+ 等）范围不同，以上是现场常用值；</li>
+<li>以光猫铭牌/当地验收标准为准；</li>
+<li>“能上网”不等于“收光合格”，收光临界时会时通时断、夏天更明显。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫收光 <code>-26 dBm</code>，能上网。算合格吗？要不要处理？</p>
+</blockquote>
+<p>参考答案：属于偏低/临界，虽然能上网但稳定性差；建议查接头、弯折、分光器，把收光改善到 -25 dBm 以上。</p>
+<hr />
+<h5 id="s05-1-3-怎么测收光">1.3 怎么测收光</h5>
+<p><strong>工具</strong></p>
+<ul>
+<li>光功率计（支持 1310/1490/1550 nm）；</li>
+<li>清洁工具（无水酒精/专用清洁笔，按规范）；</li>
+<li>跳线/法兰（备用）。</li>
+</ul>
+<p><strong>步骤</strong></p>
+<pre><code class="language-text">1. 找到光猫 PON 口，拔下皮线（注意不要硬拽）
+2. 清洁端面
+3. 把皮线接到光功率计
+4. 选择波长：测 ONU 收光选 1490 nm
+5. 读取稳定数值，记录
+6. 测完插回光猫，确认 PON 灯恢复
+</code></pre>
+<p><strong>为什么选 1490 nm</strong></p>
+<ul>
+<li>GPON 下行用 1490 nm，上行用 1310 nm；</li>
+<li>在用户家测“光猫收到多少光”，测的是下行，选 1490 nm；</li>
+<li>不同制式/设备可能不同，以当地为准。</li>
+</ul>
+<p><strong>注意事项</strong></p>
+<ul>
+<li>不要直视光口/光纤端面；</li>
+<li>不要用手摸端面；</li>
+<li>拔插时捏住接头外壳，不要拽光纤；</li>
+<li>测完必须插回，避免用户断网；</li>
+<li>记录数值，便于对比和回访。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>在用户家测光猫收光，光功率计应该选哪个波长？为什么？</p>
+</blockquote>
+<p>参考答案：一般选 1490 nm，测的是 GPON 下行收光；上行是 1310 nm，不在用户家这个点测。</p>
+<hr />
+<h5 id="s05-1-4-收光异常的两种方向">1.4 收光异常的两种方向</h5>
+<h6 id="s05-收光太低-更常见">收光太低（更常见）</h6>
+<p><strong>现象</strong></p>
+<ul>
+<li>LOS 红/闪；</li>
+<li>PON 注册不上/反复掉线；</li>
+<li>收光 <code>-27 dBm</code> 以下；</li>
+<li>雨天/高温更明显。</li>
+</ul>
+<p><strong>原因</strong></p>
+<ul>
+<li>皮线断/弯折；</li>
+<li>接头脏/松/法兰坏；</li>
+<li>分光器端口错/分光比过大；</li>
+<li>熔接点损耗大；</li>
+<li>主干/配线光缆受损；</li>
+<li>光猫 PON 口坏。</li>
+</ul>
+<h6 id="s05-收光太强-少见">收光太强（少见）</h6>
+<p><strong>现象</strong></p>
+<ul>
+<li>收光高于 <code>-8 dBm</code>；</li>
+<li>可能过载、误码、掉线；</li>
+<li>短距离/分光比过小/直连场景。</li>
+</ul>
+<p><strong>处理</strong></p>
+<ul>
+<li>确认分光器/链路设计；</li>
+<li>加衰减器（按规范）；</li>
+<li>不要随便换光猫。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>收光 <code>-30 dBm</code>，光猫 LOS 红。先查什么？</p>
+</blockquote>
+<p>参考答案：先查入户段：皮线是否断/弯折、接头是否脏/松、分光器端口是否对；再测收光，必要时查配线/主干。</p>
+<hr />
+<h4 id="s05-内化点二-光衰从哪来-按什么顺序查">内化点二：光衰从哪来，按什么顺序查</h4>
+<h5 id="s05-2-1-光衰的主要来源">2.1 光衰的主要来源</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源</th>
+<th>典型损耗</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分光器</td>
+<td>1:2 约 3.5 dB；1:4 约 7.2；1:8 约 10.5；1:16 约 13.8；1:32 约 17.1；1:64 约 20.5</td>
+<td>分光比越大，损耗越大</td>
+</tr>
+<tr>
+<td>熔接点</td>
+<td>约 0.05–0.1 dB/点</td>
+<td>熔接质量差会更大</td>
+</tr>
+<tr>
+<td>冷接子</td>
+<td>约 0.2–0.5 dB/点</td>
+<td>现场冷接常见，易受污染</td>
+</tr>
+<tr>
+<td>法兰/适配器</td>
+<td>约 0.3–0.5 dB/个</td>
+<td>脏污/松动会显著增加</td>
+</tr>
+<tr>
+<td>光纤本身</td>
+<td>1310 nm 约 0.35 dB/km；1490 nm 约 0.25 dB/km</td>
+<td>距离越长损耗越大</td>
+</tr>
+<tr>
+<td>弯折</td>
+<td>几 dB 到很大</td>
+<td>死折、门夹、扎带过紧</td>
+</tr>
+<tr>
+<td>端面脏污</td>
+<td>几 dB 到不可用</td>
+<td>手指摸、灰尘、油污</td>
+</tr>
+<tr>
+<td>APC/UPC 混接</td>
+<td>额外损耗/反射</td>
+<td>绿色/蓝色接头不匹配</td>
+</tr>
+<tr>
+<td>老化/进水</td>
+<td>不可预估</td>
+<td>接头氧化、光缆进水</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场最值得先看的三个</strong></p>
+<ol>
+<li><strong>接头脏/松</strong>：占比高，处理快；</li>
+<li><strong>皮线弯折/被夹</strong>：入户段常见；</li>
+<li><strong>分光器端口错/分光比大</strong>：影响整户，查标签。</li>
+</ol>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>同一分光器下，其他用户收光 <code>-19 dBm</code>，这户 <code>-29 dBm</code>。问题更可能在哪？</p>
+</blockquote>
+<p>参考答案：更可能在这户的入户段（皮线、接头、法兰、光猫 PON 口），因为同一分光器其他用户正常，主干/分光器整体大概率没问题。</p>
+<hr />
+<h5 id="s05-2-2-光衰排查顺序">2.2 光衰排查顺序</h5>
+<pre><code class="language-text">1. 测收光，确认数值
+2. 清洁光猫 PON 口和皮线端面
+3. 检查皮线是否弯折/被夹/断
+4. 更换/互换皮线、法兰，复测
+5. 到分纤箱检查分光器端口、标签、接头
+6. 对比同分光器其他用户收光
+7. 仍低 → 联系线路查配线/主干/熔接
+8. 收光正常但仍掉线 → 查光猫/OLT/上游
+</code></pre>
+<p><strong>为什么先清洁/换线，而不是先换光猫</strong></p>
+<ul>
+<li>清洁/换线成本低、见效快；</li>
+<li>光猫 PON 口坏的概率相对低；</li>
+<li>没有证据换猫，可能把好猫换走，问题还在。</li>
+</ul>
+<p><strong>现场动作清单</strong></p>
+<ul>
+<li>端面：看有没有灰尘/划痕/油污；</li>
+<li>接头：是否插到底、卡扣是否到位；</li>
+<li>皮线：是否死折、被门夹、扎带过紧；</li>
+<li>法兰：是否松动/生锈/型号不对；</li>
+<li>分光器：端口是否对应开通单，是否插错；</li>
+<li>尾纤/跳线：是否过度弯曲。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>收光 <code>-28 dBm</code>，你按什么顺序处理？说出前 3 步。</p>
+</blockquote>
+<p>参考答案：先测收光确认；清洁光猫 PON 口和皮线端面；检查皮线弯折/被夹，换线或法兰复测；再到分纤箱查分光器端口，对比同分光器用户。</p>
+<hr />
+<h5 id="s05-2-3-光功率与指示灯的关系">2.3 光功率与指示灯的关系</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>收光</th>
+<th>PON</th>
+<th>LOS</th>
+<th>可能现象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正常</td>
+<td>常亮</td>
+<td>灭</td>
+<td>正常注册</td>
+</tr>
+<tr>
+<td>偏低但可注册</td>
+<td>常亮/偶尔闪</td>
+<td>灭/偶尔红</td>
+<td>时通时断、速率不稳</td>
+</tr>
+<tr>
+<td>过低</td>
+<td>闪/灭</td>
+<td>红</td>
+<td>注册不上、完全断</td>
+</tr>
+<tr>
+<td>过强</td>
+<td>可能常亮</td>
+<td>灭</td>
+<td>可能过载/误码，较少见</td>
+</tr>
+<tr>
+<td>无光</td>
+<td>灭</td>
+<td>红</td>
+<td>无光，查线路</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意</strong>：指示灯只是粗略判断，最终以光功率计读数为准。</p>
+<hr />
+<h4 id="s05-内化点三-家庭组网方案与坑">内化点三：家庭组网方案与坑</h4>
+<h5 id="s05-3-1-四种常见方案">3.1 四种常见方案</h5>
+<h6 id="s05-方案-a-光猫路由-二级路由-wan-接光猫-lan">方案 A：光猫路由 + 二级路由（WAN 接光猫 LAN）</h6>
+<pre><code class="language-text">光猫（拨号 + NAT + DHCP）
+  │ LAN 口
+  ▼
+路由器 WAN 口（动态 IP）
+  │
+  ▼
+手机/电脑
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁拨号</td>
+<td>光猫</td>
+</tr>
+<tr>
+<td>NAT 层数</td>
+<td>两层（光猫 + 路由器）</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>接线简单，路由器即插即用</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>双重 NAT；端口映射要做两层；游戏 NAT 类型差；NAS/监控外网访问麻烦</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>临时扩展、用户无端口映射需求</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>这是最常见的“能用但不够好”的方案。普通上网没事，一涉及外网访问就出问题。</p>
+</blockquote>
+<h6 id="s05-方案-b-光猫路由-路由器-ap-模式-lan-lan">方案 B：光猫路由 + 路由器 AP 模式（LAN-LAN）</h6>
+<pre><code class="language-text">光猫（拨号 + NAT + DHCP）
+  │ LAN 口
+  ▼
+路由器 LAN 口（AP 模式，关 DHCP）
+  │
+  ▼
+手机/电脑
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁拨号</td>
+<td>光猫</td>
+</tr>
+<tr>
+<td>NAT 层数</td>
+<td>一层</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>同一网段、端口映射只做一次、设置简单</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>路由器只当无线接入点，部分路由功能用不了；漫游不一定无缝</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>光猫已拨号，只想扩展 Wi-Fi</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>设置要点</strong></p>
+<ol>
+<li>路由器 LAN IP 改成和光猫同网段但不冲突（如光猫 <code>192.168.1.1</code>，路由器 <code>192.168.1.2</code>）；</li>
+<li>关闭路由器 DHCP；</li>
+<li>光猫 LAN 接路由器 <strong>LAN 口</strong>，不接 WAN 口；</li>
+<li>Wi-Fi 名称/密码按需设置，可和光猫分开或相同。</li>
+</ol>
+<h6 id="s05-方案-c-光猫桥接-路由器-pppoe-拨号">方案 C：光猫桥接 + 路由器 PPPoE 拨号</h6>
+<pre><code class="language-text">光猫（桥接，只做光电转换）
+  │ LAN 口
+  ▼
+路由器 WAN 口（PPPoE 拨号 + NAT + DHCP）
+  │
+  ▼
+手机/电脑
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁拨号</td>
+<td>路由器</td>
+</tr>
+<tr>
+<td>NAT 层数</td>
+<td>一层</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>单层 NAT；路由器功能完整；端口映射/DDNS/VPN 好用</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>需要改桥接；IPTV/电话要确认；路由器故障会影响全家</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>需要端口映射、NAS、监控、较强路由功能</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意</strong></p>
+<ul>
+<li>改桥接前确认开通单/当地规范；</li>
+<li>IPTV/语音通常仍由光猫按 VLAN 处理，不要动业务端口；</li>
+<li>桥接后路由器必须拨号，插上不会自动上网。</li>
+</ul>
+<h6 id="s05-方案-d-mesh-fttr">方案 D：Mesh / FTTR</h6>
+<pre><code class="language-text">光猫（路由/桥接）
+  │
+  ▼
+主 Mesh 节点 ──有线回程── 子节点 1
+      │
+      └──无线回程── 子节点 2（不推荐作为首选）
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>谁拨号</td>
+<td>看光猫模式；Mesh 主节点可拨号或 AP 模式</td>
+</tr>
+<tr>
+<td>NAT 层数</td>
+<td>通常一层（主节点拨号或光猫拨号 + AP）</td>
+</tr>
+<tr>
+<td>优点</td>
+<td>全屋覆盖、漫游体验好；有线回程性能稳</td>
+</tr>
+<tr>
+<td>缺点</td>
+<td>成本高；无线回程会掉速；FTTR 需要布光纤</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>大户型、多层、复式、长走廊</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mesh 的关键</strong></p>
+<ul>
+<li><strong>有线回程 &gt; 无线回程</strong>：无线回程会占用一半左右空口，节点越远越差；</li>
+<li>节点位置比数量重要：放在信号“中等”的位置，不要放在已经没信号的地方；</li>
+<li>主节点尽量接光猫有线；</li>
+<li>能布网线就布网线，不能布再考虑无线/电力猫。</li>
+</ul>
+<p><strong>FTTR</strong></p>
+<ul>
+<li>光纤到房间，主光猫 + 从光猫/子光猫；</li>
+<li>适合大户型/新装修；</li>
+<li>需要专业施工，成本高；</li>
+<li>现场按运营商方案执行，不要自己混搭。</li>
+</ul>
+<hr />
+<h5 id="s05-3-2-四种方案对比">3.2 四种方案对比</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>谁拨号</th>
+<th>NAT 层数</th>
+<th>优点</th>
+<th>坑</th>
+<th>适用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光猫路由 + 二级路由 WAN</td>
+<td>光猫</td>
+<td>2</td>
+<td>接线简单</td>
+<td>双重 NAT、端口映射麻烦</td>
+<td>临时/无外网访问</td>
+</tr>
+<tr>
+<td>光猫路由 + AP</td>
+<td>光猫</td>
+<td>1</td>
+<td>同网段、简单</td>
+<td>路由器功能受限</td>
+<td>扩展 Wi-Fi</td>
+</tr>
+<tr>
+<td>桥接 + 路由器拨号</td>
+<td>路由器</td>
+<td>1</td>
+<td>功能完整、单层 NAT</td>
+<td>要改桥接、IPTV 确认</td>
+<td>需要高级功能</td>
+</tr>
+<tr>
+<td>Mesh/FTTR</td>
+<td>视方案</td>
+<td>1</td>
+<td>覆盖好、漫游好</td>
+<td>成本/回程/施工</td>
+<td>大户型/多层</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话选择</strong></p>
+<blockquote>
+<p>只要扩展 Wi-Fi → AP 模式；要路由器功能/单层 NAT → 桥接拨号；大户型 → Mesh（优先有线回程）或 FTTR。</p>
+</blockquote>
+<hr />
+<h5 id="s05-3-3-按户型选方案">3.3 按户型选方案</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>户型/需求</th>
+<th>推荐</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>小户型（&lt;60㎡），光猫 Wi-Fi 够用</td>
+<td>光猫路由，不加设备</td>
+<td>少一层设备，少一个故障点</td>
+</tr>
+<tr>
+<td>60–100㎡，有死角</td>
+<td>光猫路由 + 路由器 AP</td>
+<td>单层 NAT，扩展覆盖</td>
+</tr>
+<tr>
+<td>100㎡以上/多层</td>
+<td>Mesh（有线回程优先）或 FTTR</td>
+<td>覆盖和漫游</td>
+</tr>
+<tr>
+<td>需要 NAS/监控/端口映射</td>
+<td>桥接 + 路由器拨号，或光猫路由 + AP</td>
+<td>单层 NAT</td>
+</tr>
+<tr>
+<td>有 IPTV/固定电话</td>
+<td>保持光猫路由，按业务口接</td>
+<td>避免动 VLAN/业务配置</td>
+</tr>
+<tr>
+<td>租房/不能布线</td>
+<td>无线 Mesh/电力猫/信号放大器</td>
+<td>次选，性能有折扣</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场先问三个问题</strong></p>
+<ol>
+<li>房子多大、几层、主要死角在哪？</li>
+<li>有没有 IPTV/固定电话/监控/NAS？</li>
+<li>能不能布网线/光纤？</li>
+</ol>
+<p>答案决定方案，不要一上来就卖 Mesh。</p>
+<hr />
+<h5 id="s05-3-4-家庭组网的六个坑">3.4 家庭组网的六个坑</h5>
+<h6 id="s05-坑-1-lan-lan-接法不关-dhcp">坑 1：LAN-LAN 接法不关 DHCP</h6>
+<p>两个 DHCP 服务器同时发地址，设备可能拿到错误网关，表现为时通时断。</p>
+<p><strong>解决</strong>：AP 模式必须关 DHCP。</p>
+<h6 id="s05-坑-2-wan-lan-接成双重-nat">坑 2：WAN-LAN 接成双重 NAT</h6>
+<p>光猫已拨号，路由器 WAN 再拿一个私网地址，形成两层 NAT。</p>
+<p><strong>解决</strong>：改 AP 模式，或光猫桥接 + 路由器拨号。</p>
+<h6 id="s05-坑-3-路由器和光猫同-ip">坑 3：路由器和光猫同 IP</h6>
+<p>光猫 <code>192.168.1.1</code>，路由器 LAN 也是 <code>192.168.1.1</code>，地址冲突。</p>
+<p><strong>解决</strong>：改路由器 LAN IP 为 <code>192.168.1.2</code> 等不冲突地址。</p>
+<h6 id="s05-坑-4-网线接错口">坑 4：网线接错口</h6>
+<p>光猫 LAN 接路由器 WAN → 双重 NAT；光猫 LAN 接路由器 LAN 但没关 DHCP → 冲突。</p>
+<p><strong>解决</strong>：先确定方案，再按方案接线。</p>
+<h6 id="s05-坑-5-iptv-机顶盒插错口">坑 5：IPTV 机顶盒插错口</h6>
+<p>IPTV 通常绑定特定 LAN 口/VLAN，插到普通上网口会黑屏/认证失败。</p>
+<p><strong>解决</strong>：按开通单/光猫标识接 IPTV 口。</p>
+<h6 id="s05-坑-6-wi-fi-位置不对">坑 6：Wi-Fi 位置不对</h6>
+<p>把路由器放在弱电箱/角落/地上，信号被墙/金属/冰箱挡住。</p>
+<p><strong>解决</strong>：放在房屋中心、离地、少遮挡；能有线回程就优先有线。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>光猫已拨号，用户想加一台路由器扩展 Wi-Fi，同时要装 NAS 做外网访问。推荐哪种接法？为什么？</p>
+</blockquote>
+<p>参考答案：路由器改 AP 模式（LAN-LAN、关 DHCP），保持一层 NAT；这样 NAS 在同一网段，端口映射只做光猫一层。若需要路由器高级功能，也可光猫桥接 + 路由器拨号。</p>
+<hr />
+<h4 id="s05-本课陷阱-五个常见错解">本课陷阱：五个常见错解</h4>
+<h5 id="s05-陷阱-1-收光-26-dbm-还能上网-就不用管">陷阱 1：“收光 -26 dBm 还能上网，就不用管。”</h5>
+<p>错。临界收光会时通时断，尤其高温/雨天。工程目标优于 -25 dBm。</p>
+<h5 id="s05-陷阱-2-光衰大就换光猫">陷阱 2：“光衰大就换光猫。”</h5>
+<p>错。先查接头、皮线、弯折、分光器端口。光猫 PON 口坏的概率相对低。</p>
+<h5 id="s05-陷阱-3-分光器随便插一个口就行">陷阱 3：“分光器随便插一个口就行。”</h5>
+<p>错。端口要和开通单/标签对应；插错可能导致收光过低或业务不通。</p>
+<h5 id="s05-陷阱-4-路由器-wan-接光猫-lan-最标准">陷阱 4：“路由器 WAN 接光猫 LAN 最标准。”</h5>
+<p>不一定。光猫已拨号时，这样是双重 NAT；扩展 Wi-Fi 更推荐 AP 模式。</p>
+<h5 id="s05-陷阱-5-mesh-节点越多越好">陷阱 5：“Mesh 节点越多越好。”</h5>
+<p>错。节点太多会增加干扰/切换问题；位置和回程方式更重要。</p>
+<hr />
+<h4 id="s05-本课速查卡">本课速查卡</h4>
+<pre><code class="language-text">dBm：
+  0 dBm = 1 mW
+  -3 dB = 一半
+  -10 dB = 1/10
+  越负越弱
+
+收光：
+  合格约 -8 ～ -27 dBm
+  工程目标优于 -25 dBm
+  高于 -8 → 可能过载
+  低于 -27 → 不合格
+
+测收光：
+  光功率计选 1490 nm
+  测光猫 PON 口收光
+  先清洁，再读数
+
+光衰来源：
+  分光器 &gt; 接头/法兰 &gt; 弯折 &gt; 距离 &gt; 脏污
+  先清洁/换线，再查分光器，最后查主干
+
+组网：
+  光猫路由 + 二级路由 WAN = 双重 NAT（不推荐）
+  光猫路由 + AP = 一层 NAT（扩展 Wi-Fi 首选）
+  光猫桥接 + 路由器拨号 = 一层 NAT（功能完整）
+  Mesh/FTTR = 大户型（有线回程优先）
+
+一句话：
+  先看光，再谈网；能一层 NAT，不要两层。
+</code></pre>
+<hr />
+<h4 id="s05-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</h4>
+<ol>
+<li>光猫收光 <code>-28 dBm</code>，用户说“有时候能上、有时候掉线”。写出你的排查顺序（至少 4 步）。</li>
+<li>光猫已拨号，用户加一台路由器扩展 Wi-Fi。画出 AP 模式的接线图，标出 LAN/WAN 和 DHCP 状态。</li>
+<li>120㎡ 三居、墙体多、有 IPTV，用户想要全屋 Wi-Fi。给出你的组网建议和理由。</li>
+</ol>
+<hr />
+<h4 id="s05-验收标准">验收标准</h4>
+<ul>
+<li class="task"><span class="box"></span>能读出 dBm 强弱，知道 -3 dB、-10 dB 的含义。</li>
+<li class="task"><span class="box"></span>能说出 ONU 收光合格范围和工程目标。</li>
+<li class="task"><span class="box"></span>能按“清洁→皮线→法兰→分光器→主干”的顺序查光衰。</li>
+<li class="task"><span class="box"></span>能说出四种组网方案的 NAT 层数、优缺点和适用场景。</li>
+<li class="task"><span class="box"></span>能根据户型/需求选方案，并避开双重 NAT、DHCP 冲突、IPTV 插错口。</li>
+</ul>
+</div>
+</section>
+<section class="lesson-panel" id="lesson-s06" role="tabpanel" aria-labelledby="tab-s06" hidden>
+<div class="lesson-content">
+<details class="lesson-toc"><summary>本课目录</summary><div class="toc">
+<ul>
+<li><a href="#s06-0-先建立一张图">0. 先建立一张图</a></li>
+<li><a href="#s06-内化点一-业务分离与-iptv-黑屏">内化点一：业务分离与 IPTV 黑屏</a><ul>
+<li><a href="#s06-1-1-三种业务为什么要分开">1.1 三种业务为什么要分开</a></li>
+<li><a href="#s06-1-2-iptv-的两种流量-直播和点播">1.2 IPTV 的两种流量：直播和点播</a></li>
+<li><a href="#s06-1-3-iptv-黑屏的排查顺序">1.3 IPTV 黑屏的排查顺序</a></li>
+<li><a href="#s06-1-4-电话业务-了解即可">1.4 电话业务（了解即可）</a></li>
+</ul>
+</li>
+<li><a href="#s06-内化点二-2-4g-5g-信道与信号">内化点二：2.4G / 5G、信道与信号</a><ul>
+<li><a href="#s06-2-1-2-4g-和-5g-的区别">2.1 2.4G 和 5G 的区别</a></li>
+<li><a href="#s06-2-2-信道-为什么-2-4g-容易堵">2.2 信道：为什么 2.4G 容易堵</a></li>
+<li><a href="#s06-2-3-信号强度-多少算好">2.3 信号强度：多少算好</a></li>
+<li><a href="#s06-2-4-wi-fi-覆盖与干扰">2.4 Wi-Fi 覆盖与干扰</a></li>
+</ul>
+</li>
+<li><a href="#s06-内化点三-测速单位与五个影响因素">内化点三：测速单位与五个影响因素</a><ul>
+<li><a href="#s06-3-1-单位-mbps-和-mb-s-不是一回事">3.1 单位：Mbps 和 MB/s 不是一回事</a></li>
+<li><a href="#s06-3-2-五个影响因素">3.2 五个影响因素</a></li>
+<li><a href="#s06-3-3-标准测速流程">3.3 标准测速流程</a></li>
+<li><a href="#s06-3-4-三类常见投诉的排查顺序">3.4 三类常见投诉的排查顺序</a></li>
+</ul>
+</li>
+<li><a href="#s06-本课陷阱-五个常见错解">本课陷阱：五个常见错解</a><ul>
+<li><a href="#s06-陷阱-1-iptv-黑屏就是网速不够">陷阱 1：“IPTV 黑屏就是网速不够。”</a></li>
+<li><a href="#s06-陷阱-2-5g-一定比-2-4g-好">陷阱 2：“5G 一定比 2.4G 好。”</a></li>
+<li><a href="#s06-陷阱-3-wi-fi-满格就说明网速快">陷阱 3：“Wi-Fi 满格就说明网速快。”</a></li>
+<li><a href="#s06-陷阱-4-1000m-宽带-手机测不到-1000m-就是假宽带">陷阱 4：“1000M 宽带，手机测不到 1000M 就是假宽带。”</a></li>
+<li><a href="#s06-陷阱-5-测速不达标就换光猫">陷阱 5：“测速不达标就换光猫。”</a></li>
+</ul>
+</li>
+<li><a href="#s06-本课速查卡">本课速查卡</a></li>
+<li><a href="#s06-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</a></li>
+<li><a href="#s06-验收标准">验收标准</a></li>
+</ul>
+</div>
+</details><h3 id="s06-s06-业务-无线与测速-详解" class="lesson-title">S06 · 业务、无线与测速（详解）</h3>
+<blockquote>
+<p>对应课程地图：S06｜3 个内化点｜建议 45–55 分钟
+用法：先分清上网/IPTV/电话三张网，再理解 2.4G/5G，最后用“五个因素”解释测速。
+边界：不学 VLAN 帧格式、IGMP 协议细节、802.11 帧/调制/MIMO；信道表、机顶盒接法只作查阅。</p>
+</blockquote>
+<hr />
+<h4 id="s06-0-先建立一张图">0. 先建立一张图</h4>
+<p>一根光纤进户，可能同时承载三种业务：</p>
+<pre><code class="language-text">光纤 → 光猫
+        ├── 上网（Internet）  → 路由器/手机/电脑
+        ├── IPTV             → 机顶盒 → 电视
+        └── 电话（VoIP）      → 固定电话
+</code></pre>
+<p>三种业务在光猫内部走不同的“通道”（VLAN），到用户侧可能对应不同的 LAN 口：</p>
+<pre><code class="language-text">光猫 LAN1 ── 上网
+光猫 LAN2 ── IPTV（示例，以开通配置为准）
+光猫 POTS ── 电话
+</code></pre>
+<p><strong>本课的核心</strong>：</p>
+<blockquote>
+<p>上网、IPTV、电话不是一回事。IPTV 黑屏，不要先怀疑“网速”；测速不达标，也不要先怀疑“光猫坏”。</p>
+</blockquote>
+<hr />
+<h4 id="s06-内化点一-业务分离与-iptv-黑屏">内化点一：业务分离与 IPTV 黑屏</h4>
+<h5 id="s06-1-1-三种业务为什么要分开">1.1 三种业务为什么要分开</h5>
+<p><strong>上网</strong></p>
+<ul>
+<li>走互联网，需要 IP、网关、DNS、NAT；</li>
+<li>对时延/带宽有要求，但可以共享；</li>
+<li>常见故障：没地址、拨号失败、DNS、Wi-Fi。</li>
+</ul>
+<p><strong>IPTV</strong></p>
+<ul>
+<li>走运营商的 IPTV 平台，通常是专用 VLAN；</li>
+<li>直播可能用组播，点播用单播；</li>
+<li>机顶盒通常要接光猫指定的 IPTV 口；</li>
+<li>常见故障：黑屏、卡顿、认证失败、只能看直播不能点播。</li>
+</ul>
+<p><strong>电话（VoIP）</strong></p>
+<ul>
+<li>走语音 VLAN，接光猫 POTS 口；</li>
+<li>常见故障：无拨号音、无法呼出/呼入；</li>
+<li>现场主要确认接线、光猫语音灯、账号配置。</li>
+</ul>
+<p><strong>为什么要分 VLAN</strong></p>
+<ul>
+<li>业务隔离，互不影响；</li>
+<li>IPTV 组播流量大，不隔离会挤占上网；</li>
+<li>语音要求稳定，优先级高；</li>
+<li>运营商按 VLAN 做业务识别和计费。</li>
+</ul>
+<blockquote>
+<p>本课只需要知道“业务分开、IPTV 可能单独 VLAN/端口”，不需要配 VLAN。</p>
+</blockquote>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>为什么 IPTV 机顶盒不能随便插光猫的任意 LAN 口？</p>
+</blockquote>
+<p>参考答案：IPTV 通常绑定专用 VLAN/端口，插错口可能拿不到 IPTV 地址或认证失败，表现为黑屏/无法播放。</p>
+<hr />
+<h5 id="s06-1-2-iptv-的两种流量-直播和点播">1.2 IPTV 的两种流量：直播和点播</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>流量方式</th>
+<th>特点</th>
+<th>故障表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直播</td>
+<td>组播（multicast）</td>
+<td>一份流量发给多个用户，节省带宽</td>
+<td>直播黑屏/卡顿，点播正常</td>
+</tr>
+<tr>
+<td>点播</td>
+<td>单播（unicast）</td>
+<td>每个用户单独流</td>
+<td>点播失败，直播正常</td>
+</tr>
+<tr>
+<td>认证/EPG</td>
+<td>单播/HTTP</td>
+<td>机顶盒启动、鉴权、菜单</td>
+<td>卡在启动/认证失败</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场判断</strong></p>
+<ul>
+<li>直播不行、点播行 → 组播/VLAN/上游组播配置；</li>
+<li>点播不行、直播行 → 点播服务器/单播路由；</li>
+<li>都行但菜单卡 → EPG/平台/机顶盒性能；</li>
+<li>完全黑屏 → 先看电视输入/HDMI/机顶盒电源。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户说“IPTV 直播黑屏，但点播能看”。问题更可能在组播还是单播？</p>
+</blockquote>
+<p>参考答案：更可能在组播/直播通道（VLAN、组播配置、上游），点播单播正常说明基础网络可能是通的。</p>
+<hr />
+<h5 id="s06-1-3-iptv-黑屏的排查顺序">1.3 IPTV 黑屏的排查顺序</h5>
+<p><strong>先分清“黑屏”是哪一种</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>先查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电视无信号/黑屏，机顶盒灯不亮</td>
+<td>电源/HDMI/电视输入</td>
+<td>电源、HDMI 线、电视信号源</td>
+</tr>
+<tr>
+<td>机顶盒启动卡住/认证失败</td>
+<td>网络/账号/平台</td>
+<td>网线、IPTV 口、账号状态</td>
+</tr>
+<tr>
+<td>直播黑屏，点播正常</td>
+<td>组播/VLAN</td>
+<td>IPTV 口、VLAN、上游组播</td>
+</tr>
+<tr>
+<td>画面卡顿/花屏</td>
+<td>带宽/线路/机顶盒</td>
+<td>网线、光功率、机顶盒</td>
+</tr>
+<tr>
+<td>只有部分频道黑</td>
+<td>频道源/平台</td>
+<td>平台/频道本身</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>排查步骤</strong></p>
+<pre><code class="language-text">1. 电视信号源切对了吗？HDMI/AV 选对了吗？
+2. 机顶盒通电了吗？指示灯亮吗？
+3. HDMI/AV 线插紧了吗？换线/换口试
+4. 机顶盒网线插的是光猫 IPTV 口吗？
+5. 光猫 IPTV 灯亮吗？对应 LAN 口灯亮吗？
+6. 机顶盒能进菜单吗？卡在认证还是播放？
+7. 重启机顶盒/光猫，等待认证
+8. 核对 IPTV 账号/业务是否开通/欠费
+9. 换机顶盒/换端口测试
+10. 仍不行 → 联系后台查 IPTV 平台/VLAN/组播
+</code></pre>
+<p><strong>关键判据</strong></p>
+<ul>
+<li>机顶盒完全没反应 → 先查电源/电视/线，不是网络；</li>
+<li>能进菜单但直播黑 → 查 IPTV 通道/组播；</li>
+<li>认证失败 → 查账号/业务状态/VLAN；</li>
+<li>上网正常但 IPTV 黑 → 别用“网速”解释，查 IPTV 专口/VLAN。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>IPTV 黑屏，但手机上网正常。你先查什么？</p>
+</blockquote>
+<p>参考答案：先确认电视输入/机顶盒电源/HDMI，再确认机顶盒插的是光猫 IPTV 口、IPTV 灯是否正常；上网正常不代表 IPTV 通道正常。</p>
+<hr />
+<h5 id="s06-1-4-电话业务-了解即可">1.4 电话业务（了解即可）</h5>
+<ul>
+<li>光猫 <code>POTS</code>/<code>PHONE</code> 口接固定电话；</li>
+<li>语音走单独 VLAN，和上网/IPTV 分开；</li>
+<li>无拨号音：先查电话机/接线/光猫语音灯；</li>
+<li>能拨不能接/能接不能拨：查账号/配置/平台；</li>
+<li>现场不要随意改语音 VLAN/账号。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>固定电话无拨号音，但上网正常。先查什么？</p>
+</blockquote>
+<p>参考答案：先查电话机、电话线、光猫 POTS 口和语音指示灯；上网正常不代表语音业务正常。</p>
+<hr />
+<h4 id="s06-内化点二-2-4g-5g-信道与信号">内化点二：2.4G / 5G、信道与信号</h4>
+<h5 id="s06-2-1-2-4g-和-5g-的区别">2.1 2.4G 和 5G 的区别</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>2.4G</th>
+<th>5G</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>频率</td>
+<td>约 2.4–2.4835 GHz</td>
+<td>约 5.15–5.85 GHz</td>
+</tr>
+<tr>
+<td>穿墙/覆盖</td>
+<td>好</td>
+<td>差</td>
+</tr>
+<tr>
+<td>速度</td>
+<td>较低</td>
+<td>较高</td>
+</tr>
+<tr>
+<td>干扰</td>
+<td>多（微波炉、蓝牙、邻居）</td>
+<td>少</td>
+</tr>
+<tr>
+<td>信道</td>
+<td>少，易重叠</td>
+<td>多，选择多</td>
+</tr>
+<tr>
+<td>适用</td>
+<td>远距离、隔墙、IoT 设备</td>
+<td>近距离、高速、游戏/视频</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一句话</strong></p>
+<blockquote>
+<p>近处用 5G，远处/隔墙用 2.4G；不是 5G 一定比 2.4G“好”，是各有取舍。</p>
+</blockquote>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户在卧室（隔两堵墙）看视频卡，连 5G 信号只有一格。建议连 2.4G 还是继续 5G？</p>
+</blockquote>
+<p>参考答案：优先 2.4G（覆盖更好）；如果 2.4G 干扰严重，考虑加 AP/Mesh，而不是硬连弱 5G。</p>
+<hr />
+<h5 id="s06-2-2-信道-为什么-2-4g-容易堵">2.2 信道：为什么 2.4G 容易堵</h5>
+<p><strong>2.4G 信道</strong></p>
+<ul>
+<li>常用 1–13 信道；</li>
+<li>每个信道带宽 20 MHz，但信道间隔只有 5 MHz，所以会重叠；</li>
+<li>真正互不重叠的常用组合：<strong>1、6、11</strong>；</li>
+<li>选 1/6/11 中占用最少的；不要选 3、4、8 这种“夹在中间”的。</li>
+</ul>
+<pre><code class="language-text">信道： 1  2  3  4  5  6  7  8  9  10 11 12 13
+      [1 ................]
+            [6 ................]
+                  [11 ...............]
+</code></pre>
+<p><strong>5G 信道</strong></p>
+<ul>
+<li>常用 36–64、149–165；</li>
+<li>信道多、间隔大，重叠少；</li>
+<li>部分信道是 DFS（雷达避让），可能受限/切换；</li>
+<li>一般选非 DFS 的高信道或自动。</li>
+</ul>
+<p><strong>信道宽度</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>频段</th>
+<th>建议</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.4G</td>
+<td>20 MHz</td>
+<td>40 MHz 更容易重叠/干扰</td>
+</tr>
+<tr>
+<td>5G</td>
+<td>80 MHz</td>
+<td>速度和稳定性平衡；160 MHz 可能不稳/DFS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场怎么看信道</strong></p>
+<ul>
+<li>路由器管理页 → 无线设置 → 信道；</li>
+<li>手机 Wi-Fi 分析仪类 App 看周围 AP 占用；</li>
+<li>不要只看“自动”，自动也可能选到拥挤信道；</li>
+<li>改完信道让用户观察一天。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>2.4G 应该优先选哪几个信道？为什么？</p>
+</blockquote>
+<p>参考答案：1、6、11；它们互不重叠，能减少相邻信道干扰。</p>
+<hr />
+<h5 id="s06-2-3-信号强度-多少算好">2.3 信号强度：多少算好</h5>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>信号强度（约）</th>
+<th>判断</th>
+<th>体验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-50 dBm</code> 以上</td>
+<td>很强</td>
+<td>近距离，高速</td>
+</tr>
+<tr>
+<td><code>-60 dBm</code> 左右</td>
+<td>好</td>
+<td>正常上网/视频</td>
+</tr>
+<tr>
+<td><code>-67 dBm</code> 左右</td>
+<td>一般</td>
+<td>视频可能卡，游戏延迟高</td>
+</tr>
+<tr>
+<td><code>-70 dBm</code> 以下</td>
+<td>弱</td>
+<td>容易掉线/卡顿</td>
+</tr>
+<tr>
+<td><code>-75 dBm</code> 以下</td>
+<td>很差</td>
+<td>基本不可用</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注意</strong></p>
+<ul>
+<li>手机显示的“格数”是厂商换算的，不同手机不一样；</li>
+<li>看 dBm 更准；</li>
+<li>信号强不等于速度快：还要看干扰、信道宽度、路由器性能、上游带宽。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>手机显示 Wi-Fi 满格，但测速只有 20 Mbps。可能是什么问题？</p>
+</blockquote>
+<p>参考答案：信号强不代表质量好；可能是 2.4G 干扰、信道拥挤、路由器百兆口、网线/光功率、测速服务器/时段等。要逐项排查。</p>
+<hr />
+<h5 id="s06-2-4-wi-fi-覆盖与干扰">2.4 Wi-Fi 覆盖与干扰</h5>
+<p><strong>覆盖</strong></p>
+<ul>
+<li>路由器放在房屋中心、离地、少遮挡；</li>
+<li>避开弱电箱、金属柜、冰箱、鱼缸、混凝土墙；</li>
+<li>天线竖直，不要全指向一个方向；</li>
+<li>大户型用 AP/Mesh，不要只靠一个路由器穿三堵墙。</li>
+</ul>
+<p><strong>干扰</strong></p>
+<ul>
+<li>2.4G：微波炉、蓝牙、无线鼠标、婴儿监视器、邻居 AP；</li>
+<li>5G：雷达/DFS、部分无线设备、厚墙；</li>
+<li>信道拥挤：改 1/6/11 或 5G；</li>
+<li>设备老旧：只支持 2.4G 的 IoT 设备会拖慢网络。</li>
+</ul>
+<p><strong>SSID 策略</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.4G/5G 同名</td>
+<td>设备自动选，漫游方便</td>
+<td>设备可能粘在 2.4G</td>
+</tr>
+<tr>
+<td>分开命名</td>
+<td>可控，便于排查</td>
+<td>用户要手动切</td>
+</tr>
+<tr>
+<td>关闭 2.4G</td>
+<td>减少干扰</td>
+<td>IoT/老设备连不上</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场建议</strong></p>
+<ul>
+<li>普通家庭：同名 + band steering（若路由器支持）；</li>
+<li>智能家居多：保留 2.4G，单独 SSID 给 IoT；</li>
+<li>游戏/办公：优先 5G，靠近路由器。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户家 2.4G 很卡，5G 正常。给出两个可能原因和两个处理办法。</p>
+</blockquote>
+<p>参考答案：原因可能是 2.4G 信道拥挤/微波炉等干扰、设备只支持 2.4G；处理：改 1/6/11 中空闲信道、让高速设备连 5G、调整路由器位置、减少干扰源。</p>
+<hr />
+<h4 id="s06-内化点三-测速单位与五个影响因素">内化点三：测速单位与五个影响因素</h4>
+<h5 id="s06-3-1-单位-mbps-和-mb-s-不是一回事">3.1 单位：Mbps 和 MB/s 不是一回事</h5>
+<ul>
+<li><strong>Mbps</strong> = 兆比特每秒（megabits per second），运营商带宽单位；</li>
+<li><strong>MB/s</strong> = 兆字节每秒（megabytes per second），下载软件常用单位；</li>
+<li><strong>1 字节 = 8 比特</strong>，所以：</li>
+</ul>
+<pre><code class="language-text">1000 Mbps ÷ 8 = 125 MB/s（理论值）
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>带宽</th>
+<th>理论下载速度</th>
+<th>实际大致</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100M</td>
+<td>12.5 MB/s</td>
+<td>约 11–12 MB/s</td>
+</tr>
+<tr>
+<td>500M</td>
+<td>62.5 MB/s</td>
+<td>约 55–60 MB/s</td>
+</tr>
+<tr>
+<td>1000M</td>
+<td>125 MB/s</td>
+<td>约 110–118 MB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>实际会受协议开销、网口、网线、Wi-Fi、服务器、并发影响，达不到理论值很正常。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>1000M 宽带，理论下载速度是多少 MB/s？为什么实际可能只有 110 MB/s 左右？</p>
+</blockquote>
+<p>参考答案：125 MB/s；实际有协议开销、网口/网线/Wi-Fi/服务器/并发等损耗。</p>
+<hr />
+<h5 id="s06-3-2-五个影响因素">3.2 五个影响因素</h5>
+<h6 id="s06-因素-1-有线还是无线">因素 1：有线还是无线</h6>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>特点</th>
+<th>常见速度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有线千兆</td>
+<td>最稳，优先用于测速</td>
+<td>900+ Mbps</td>
+</tr>
+<tr>
+<td>Wi-Fi 5G</td>
+<td>受距离/干扰/终端影响</td>
+<td>300–800 Mbps</td>
+</tr>
+<tr>
+<td>Wi-Fi 2.4G</td>
+<td>干扰大、速率低</td>
+<td>50–150 Mbps</td>
+</tr>
+<tr>
+<td>电力猫/无线中继</td>
+<td>受线路/回程影响</td>
+<td>波动大，常掉速</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：测速先用有线，且直连路由器/光猫；Wi-Fi 测速只能代表当前无线环境，不代表宽带上限。</p>
+<h6 id="s06-因素-2-网口协商速率">因素 2：网口协商速率</h6>
+<ul>
+<li>光猫/路由器/电脑网口可能是百兆或千兆；</li>
+<li>百兆口理论上限约 100 Mbps，实际 90–95 Mbps；</li>
+<li>千兆口需要两端都支持千兆，网线也要支持；</li>
+<li>看网口灯/管理页的“连接速率”：100 Mbps 还是 1 Gbps。</li>
+</ul>
+<p><strong>典型</strong></p>
+<blockquote>
+<p>1000M 宽带，测速只有 90 多 Mbps → 先看是不是某个网口是百兆，或网线只通了 4 芯。</p>
+</blockquote>
+<h6 id="s06-因素-3-网线">因素 3：网线</h6>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>网线</th>
+<th>支持</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>超五类 Cat5e</td>
+<td>千兆（短距离）</td>
+<td>8 芯全通</td>
+</tr>
+<tr>
+<td>六类 Cat6</td>
+<td>千兆/更稳</td>
+<td>8 芯全通</td>
+</tr>
+<tr>
+<td>劣质/细线/扁线</td>
+<td>可能只跑百兆</td>
+<td>看实测</td>
+</tr>
+<tr>
+<td>4 芯接法</td>
+<td>上限百兆</td>
+<td>水晶头只压了 4 根</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>现场动作</strong></p>
+<ul>
+<li>看水晶头是否 8 芯；</li>
+<li>换一根已知好的千兆网线对比；</li>
+<li>网线不要过长、不要死折、不要和电源线捆一起。</li>
+</ul>
+<h6 id="s06-因素-4-测速服务器">因素 4：测速服务器</h6>
+<ul>
+<li>选同运营商、近距离的测速节点；</li>
+<li>单线程/多线程结果不同；</li>
+<li>服务器忙/跨网/跨省会掉速；</li>
+<li>不同测速工具结果可能有差异；</li>
+<li>高峰期/国际出口另算。</li>
+</ul>
+<p><strong>现场动作</strong></p>
+<ul>
+<li>换 2–3 个节点测；</li>
+<li>用运营商官方测速工具对比；</li>
+<li>记录时间、节点、结果。</li>
+</ul>
+<h6 id="s06-因素-5-并发和设备性能">因素 5：并发和设备性能</h6>
+<ul>
+<li>后台下载/更新/网盘同步会占带宽；</li>
+<li>多设备同时看视频/游戏；</li>
+<li>路由器 NAT/无线性能不足；</li>
+<li>手机/电脑网卡老旧；</li>
+<li>运营商 QoS/限速/套餐。</li>
+</ul>
+<p><strong>现场动作</strong></p>
+<ul>
+<li>测速前关掉下载/视频/其他设备；</li>
+<li>单设备有线测；</li>
+<li>换一台设备对比；</li>
+<li>看路由器 CPU/连接数（进阶）。</li>
+</ul>
+<hr />
+<h5 id="s06-3-3-标准测速流程">3.3 标准测速流程</h5>
+<pre><code class="language-text">1. 问套餐：100M/500M/1000M？
+2. 有线直连：电脑接路由器 LAN（最好千兆口）
+3. 确认网口：电脑/路由器/光猫协商 1 Gbps
+4. 确认网线：Cat5e 以上、8 芯
+5. 关闭占用：下载/视频/其他设备
+6. 选节点：同运营商、近距离
+7. 多测几次：不同时段/不同节点
+8. 对比：有线结果 vs Wi-Fi 结果
+9. 仍不达标：查光功率、WAN 速率、路由器性能、上游
+</code></pre>
+<p><strong>注意</strong></p>
+<ul>
+<li>不要用手机 Wi-Fi 测速来判断 1000M 宽带是否达标；</li>
+<li>不要在晚高峰只测一次就下结论；</li>
+<li>不要只看“最高值”，看稳定值；</li>
+<li>测速结果要记录，便于对比。</li>
+</ul>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>1000M 宽带，有线测速只有 95 Mbps。最先查什么？</p>
+</blockquote>
+<p>参考答案：先查网口协商速率和网线：是否百兆口、网线是否只通 4 芯/劣质线；再查测速节点/设备。</p>
+<hr />
+<h5 id="s06-3-4-三类常见投诉的排查顺序">3.4 三类常见投诉的排查顺序</h5>
+<h6 id="s06-投诉-1-测速不达标">投诉 1：测速不达标</h6>
+<pre><code class="language-text">套餐/测速方式 → 有线直连 → 网口/网线 → 测速节点 → 设备/并发 → 光功率/上游
+</code></pre>
+<p>先排除“测速方法不对”，再查物理链路。</p>
+<h6 id="s06-投诉-2-wi-fi-卡">投诉 2：Wi-Fi 卡</h6>
+<pre><code class="language-text">信号强度 → 2.4G/5G → 信道干扰 → 路由器位置 → 终端数量/老旧设备 → 宽带/光功率
+</code></pre>
+<p>不要一上来就换路由器；先看信号和信道。</p>
+<h6 id="s06-投诉-3-iptv-黑屏">投诉 3：IPTV 黑屏</h6>
+<pre><code class="language-text">电视输入/电源 → HDMI/网线 → IPTV 口 → 光猫 IPTV 灯 → 账号/平台 → 组播/VLAN
+</code></pre>
+<p>上网正常不代表 IPTV 正常，业务是分开的。</p>
+<p><strong>30 秒自检</strong></p>
+<blockquote>
+<p>用户说“1000M 宽带，手机测速只有 50M”。你先怎么判断？</p>
+</blockquote>
+<p>参考答案：先确认是 2.4G 还是 5G、信号强度、测速节点；再用有线直连测。手机 2.4G 测到 50M 可能正常，不代表宽带不达标。</p>
+<hr />
+<h4 id="s06-本课陷阱-五个常见错解">本课陷阱：五个常见错解</h4>
+<h5 id="s06-陷阱-1-iptv-黑屏就是网速不够">陷阱 1：“IPTV 黑屏就是网速不够。”</h5>
+<p>错。先看电视输入/电源/HDMI，再看 IPTV 专口/VLAN/账号。上网正常也可能 IPTV 不通。</p>
+<h5 id="s06-陷阱-2-5g-一定比-2-4g-好">陷阱 2：“5G 一定比 2.4G 好。”</h5>
+<p>错。5G 速度快但穿墙差；远距离/隔墙 2.4G 更稳。</p>
+<h5 id="s06-陷阱-3-wi-fi-满格就说明网速快">陷阱 3：“Wi-Fi 满格就说明网速快。”</h5>
+<p>错。信号强不代表质量好；干扰、信道、网口、服务器都会影响。</p>
+<h5 id="s06-陷阱-4-1000m-宽带-手机测不到-1000m-就是假宽带">陷阱 4：“1000M 宽带，手机测不到 1000M 就是假宽带。”</h5>
+<p>错。手机 Wi-Fi、2.4G、测速节点、并发都会限制；要用有线千兆环境测。</p>
+<h5 id="s06-陷阱-5-测速不达标就换光猫">陷阱 5：“测速不达标就换光猫。”</h5>
+<p>错。先查网口/网线/测速方法/节点/设备，再查光功率/上游。没有证据换猫，问题可能还在。</p>
+<hr />
+<h4 id="s06-本课速查卡">本课速查卡</h4>
+<pre><code class="language-text">业务：
+  上网 / IPTV / 电话 分开走
+  IPTV 常绑专口/VLAN，插错口会黑屏
+  直播=组播，点播=单播
+
+IPTV 黑屏：
+  电视输入 → 电源/HDMI → 网线/IPTV 口 → 光猫灯 → 账号/平台 → 组播/VLAN
+
+Wi-Fi：
+  2.4G：穿墙好、干扰多、速度低
+  5G：速度快、穿墙差、干扰少
+  2.4G 信道优先 1/6/11，20 MHz
+  5G 常用 36–64、149–165，80 MHz
+  信号：-50 很强，-60 好，-70 弱，-75 很差
+
+测速：
+  1000 Mbps ÷ 8 = 125 MB/s
+  五个因素：有线/无线、网口、网线、服务器、并发
+  先有线直连，再谈 Wi-Fi
+
+一句话：
+  业务分开查，Wi-Fi 看频段/信道/信号，测速先排除方法问题。
+</code></pre>
+<hr />
+<h4 id="s06-作业-3-题-约-10-分钟">作业（3 题，约 10 分钟）</h4>
+<ol>
+<li>用户说“IPTV 黑屏，但手机上网正常”。写出你的 5 步排查顺序。</li>
+<li>用户家 2.4G 很卡、5G 正常。给出两个可能原因和两个处理办法。</li>
+<li>1000M 宽带，有线测速只有 95 Mbps。写出你的排查顺序（至少 4 步）。</li>
+</ol>
+<hr />
+<h4 id="s06-验收标准">验收标准</h4>
+<ul>
+<li class="task"><span class="box"></span>能说清上网/IPTV/电话业务分离，知道 IPTV 可能绑专口/VLAN。</li>
+<li class="task"><span class="box"></span>能按“电视→机顶盒→线→IPTV 口→账号/平台”的顺序查 IPTV 黑屏。</li>
+<li class="task"><span class="box"></span>能说出 2.4G/5G 的区别、1/6/11 信道、信号强度判断。</li>
+<li class="task"><span class="box"></span>能换算 Mbps 和 MB/s，能说出测速五个影响因素。</li>
+<li class="task"><span class="box"></span>能按“先有线、再无线”的顺序处理测速投诉。</li>
+</ul>
+</div>
+</section>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 学习进度 -->
+    <section class="section" id="progress">
+      <div class="container">
+        <h2 class="section-title">学习进度 <span class="title-star">✦</span></h2>
+        <p class="section-lead">
+          进度直接对应 <code>05-教学进度.md</code> 的当前状态；作业与错题记录之后接入。
+        </p>
+
+        <div class="card progress-card">
+          <div class="progress-head">
+            <h3>课程完成度</h3>
+            <span class="progress-num"><b>2</b> / 6 课</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="6" aria-valuenow="2" aria-label="课程完成度">
+            <div class="progress-fill"></div>
+          </div>
+          <p class="progress-note">S01、S02 已完成（掌握度 B，作业各 3/3）；S03 预告已发，待确认开课。</p>
+
+          <ul class="lesson-list">
+            <li class="lesson-row is-done">
+              <span class="code">S01</span>
+              <span class="name">地址四件套</span>
+              <span class="state">已完成 · 11-26/27</span>
+            </li>
+            <li class="lesson-row is-done">
+              <span class="code">S02</span>
+              <span class="name">谁在拨号</span>
+              <span class="state">已完成 · 11-29/30</span>
+            </li>
+            <li class="lesson-row is-current">
+              <span class="code">S03</span>
+              <span class="name">三条命令分段</span>
+              <span class="state">待确认开课</span>
+            </li>
+            <li class="lesson-row">
+              <span class="code">S04</span>
+              <span class="name">FTTH 链路与设备</span>
+              <span class="state">未开始</span>
+            </li>
+            <li class="lesson-row">
+              <span class="code">S05</span>
+              <span class="name">光功率与家庭组网</span>
+              <span class="state">未开始</span>
+            </li>
+            <li class="lesson-row">
+              <span class="code">S06</span>
+              <span class="name">业务、无线与测速</span>
+              <span class="state">未开始</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 速查卡 -->
+    <section class="section" id="cards">
+      <div class="container">
+        <h2 class="section-title">速查卡 <span class="title-star">✦</span></h2>
+        <p class="section-lead">
+          现场只看这一页纸。6 张卡从各课讲义末尾抽出，按课排列。
+        </p>
+
+<div class="quick-grid">
+          <article class="quick-card"><h3>S01 · 地址四件套</h3><pre>四件套：
+  IP   = 身份/门牌号
+  掩码 = 范围/小区边界
+  网关 = 出口/小区大门
+  DNS  = 查号台/域名转 IP
+
+私网段：
+  192.168.x.x
+  10.x.x.x
+  172.16.x.x – 172.31.x.x
+
+判断顺序：
+  1. 有没有地址？ 169.254/0.0.0.0 → DHCP/链路
+  2. ping 网关通不通？ 不通 → 网关/掩码/本地链路
+  3. ping 公网 IP 通不通？ 不通 → 光猫/光路/拨号
+  4. ping 域名/nslookup 通不通？ 不通 → DNS
+  5. 都通还打不开 → 浏览器/代理/应用
+
+一句话：
+  网关必须同网段；DNS 不要求。
+  先分段，再定因。</pre></article>
+          <article class="quick-card"><h3>S02 · 谁在拨号</h3><pre>三种方式：
+  PPPoE  = 账号密码拨号，家庭最常见
+  DHCP   = 自动拿地址，不是拨号
+  静态IP = 手动填四项，专线/政企多见
+
+谁拨号：
+  光猫路由   → 光猫拨号、光猫 NAT
+  光猫桥接   → 路由器拨号、路由器 NAT
+  光猫路由+二级路由 → 两层 NAT
+
+判断三招：
+  1. 看光猫 WAN 状态
+  2. 看路由器 WAN 状态/拿到的 IP
+  3. 电脑直连光猫，看要不要拨号
+
+691 → 先查账号/欠费/绑定/在线
+678 → 先查光路/光功率/VLAN/WAN/上游
+
+一层 NAT 最省事；
+两层 NAT 端口映射麻烦；
+二选一，不要两边都拨。</pre></article>
+          <article class="quick-card"><h3>S03 · 三条命令分段</h3><pre>ipconfig /all
+  → IP、掩码、网关、DNS、DHCP、MAC
+
+ping 网关
+  → 本机到家里出口
+
+ping 223.5.5.5
+  → 家里到公网
+
+ping www.baidu.com
+  → DNS + 目标可达性
+
+nslookup 域名
+  → 专门查 DNS
+  → 换 114.114.114.114 对比
+
+tracert 域名/IP
+  → 看路径在哪一跳异常
+  → 单个 * 不等于断
+
+结果对照：
+  网关不通             → 本地链路/地址
+  网关通、公网不通     → 光猫/光路/拨号/上游
+  公网通、域名不通     → DNS
+  全通、网页打不开     → 浏览器/代理/应用
+
+一句话：
+  先分段，再定因；命令是证据，不是结论。</pre></article>
+          <article class="quick-card"><h3>S04 · FTTH 链路与设备</h3><pre>链路：
+  OLT → 光交 → 分纤箱 → 分光器 → 皮线 → 光猫 → 路由器
+
+接口：
+  PON：皮线光口
+  LAN：网线/路由器/IPTV
+  POTS：电话
+  RESET：恢复出厂，慎按
+
+指示灯：
+  POWER 常亮 = 通电
+  PON 常亮 = 已注册；闪 = 注册中/注册不上；灭 = 无光/未注册
+  LOS 红 = 无光/收光低
+  LAN 闪 = 有数据
+  INTERNET 不亮 = WAN 没拨通
+
+分段：
+  局端：多户同时故障，PON 正常但拨不上
+  线路：单户/部分用户 LOS 红、收光低
+  用户侧：只有自己家，PON 正常，换线/换猫能好
+
+顺序：
+  问范围 → 看电源 → 看灯 → 测收光 → 看 WAN → 直连 → 换线/换口 → 后台
+
+一句话：
+  先看光，再看注册，再看拨号，最后看终端。</pre></article>
+          <article class="quick-card"><h3>S05 · 光功率与家庭组网</h3><pre>dBm：
+  0 dBm = 1 mW
+  -3 dB = 一半
+  -10 dB = 1/10
+  越负越弱
+
+收光：
+  合格约 -8 ～ -27 dBm
+  工程目标优于 -25 dBm
+  高于 -8 → 可能过载
+  低于 -27 → 不合格
+
+测收光：
+  光功率计选 1490 nm
+  测光猫 PON 口收光
+  先清洁，再读数
+
+光衰来源：
+  分光器 &gt; 接头/法兰 &gt; 弯折 &gt; 距离 &gt; 脏污
+  先清洁/换线，再查分光器，最后查主干
+
+组网：
+  光猫路由 + 二级路由 WAN = 双重 NAT（不推荐）
+  光猫路由 + AP = 一层 NAT（扩展 Wi-Fi 首选）
+  光猫桥接 + 路由器拨号 = 一层 NAT（功能完整）
+  Mesh/FTTR = 大户型（有线回程优先）
+
+一句话：
+  先看光，再谈网；能一层 NAT，不要两层。</pre></article>
+          <article class="quick-card"><h3>S06 · 业务、无线与测速</h3><pre>业务：
+  上网 / IPTV / 电话 分开走
+  IPTV 常绑专口/VLAN，插错口会黑屏
+  直播=组播，点播=单播
+
+IPTV 黑屏：
+  电视输入 → 电源/HDMI → 网线/IPTV 口 → 光猫灯 → 账号/平台 → 组播/VLAN
+
+Wi-Fi：
+  2.4G：穿墙好、干扰多、速度低
+  5G：速度快、穿墙差、干扰少
+  2.4G 信道优先 1/6/11，20 MHz
+  5G 常用 36–64、149–165，80 MHz
+  信号：-50 很强，-60 好，-70 弱，-75 很差
+
+测速：
+  1000 Mbps ÷ 8 = 125 MB/s
+  五个因素：有线/无线、网口、网线、服务器、并发
+  先有线直连，再谈 Wi-Fi
+
+一句话：
+  业务分开查，Wi-Fi 看频段/信道/信号，测速先排除方法问题。</pre></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 说明 -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section-title">关于这一页 <span class="title-star">✦</span></h2>
+
+        <div class="card about-card">
+          <p>
+            这是 <strong>宽带装维</strong> 课程的讲义页，从
+            <a href="/broadband.html">宽带装维</a> 分区进入。版式沿用
+            <code>web</code> 个人站的固定背景、左侧导航和毛玻璃卡片。
+          </p>
+          <p>
+            当前已接入<strong>6 份详解讲义</strong>和<strong>6 张速查卡</strong>；
+            作业与错题记录之后接入。
+          </p>
+          <p>
+            数据来源：<code>01-课程地图.md</code>、<code>05-教学进度.md</code>、<code>08-学习记录.md</code>、<code>讲义/</code>。
+          </p>
+          <p class="credit">
+            背景二创：《五人乐队 · 舞台 Live》 · 角色原设 ZipZipPipe · 来源：蓝色大肥鱼。版权归原作者，仅作个人学习展示。
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 tina · 宽带装维 · Made with ✦ under a starry night</p>
+    </div>
+  </footer>
+
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9dbc39219d9144c998ec463622b964f8"}'></script><!-- End Cloudflare Web Analytics -->
+  <script>
+    (function () {
+      var navToggle = document.getElementById('navToggle');
+      var navLinks = document.getElementById('navLinks');
+
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', function () {
+          var open = navLinks.classList.toggle('open');
+          navToggle.classList.toggle('open', open);
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+
+        navLinks.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            navLinks.classList.remove('open');
+            navToggle.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 讲义标签页
+      var lessonTabs = Array.prototype.slice.call(document.querySelectorAll('.lesson-tab'));
+      var lessonPanels = Array.prototype.slice.call(document.querySelectorAll('.lesson-panel'));
+
+      function activateLesson(id) {
+        lessonTabs.forEach(function (tab) {
+          var active = tab.getAttribute('data-tab') === id;
+          tab.classList.toggle('is-active', active);
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.tabIndex = active ? 0 : -1;
+        });
+        lessonPanels.forEach(function (panel) {
+          var active = panel.id === 'lesson-' + id;
+          panel.classList.toggle('is-active', active);
+          if (active) {
+            panel.removeAttribute('hidden');
+          } else {
+            panel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      lessonTabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () {
+          activateLesson(tab.getAttribute('data-tab'));
+        });
+        tab.addEventListener('keydown', function (event) {
+          if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+          event.preventDefault();
+          var nextIndex = (index + (event.key === 'ArrowRight' ? 1 : -1) + lessonTabs.length) % lessonTabs.length;
+          var next = lessonTabs[nextIndex];
+          activateLesson(next.getAttribute('data-tab'));
+          next.focus();
+        });
+      });
+
+      Array.prototype.slice.call(document.querySelectorAll('.lesson-link')).forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          event.preventDefault();
+          var id = link.getAttribute('data-lesson');
+          if (!id) return;
+          activateLesson(id);
+          var section = document.getElementById('lessons');
+          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // 滚动时高亮左侧导航；没有 IntersectionObserver 就保持「概览」常亮
+      var links = Array.prototype.slice.call(document.querySelectorAll('.side-index-link'));
+      if ('IntersectionObserver' in window && links.length) {
+        var sections = links.map(function (link) {
+          return document.querySelector(link.getAttribute('href'));
+        }).filter(Boolean);
+
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            links.forEach(function (link) {
+              var active = link.getAttribute('href') === '#' + entry.target.id;
+              link.classList.toggle('is-active', active);
+              if (active) {
+                link.setAttribute('aria-current', 'true');
+              } else {
+                link.removeAttribute('aria-current');
+              }
+            });
+          });
+        }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+        sections.forEach(function (section) { observer.observe(section); });
+      }
+    })();
+  </script>
+</body>
+</html>
